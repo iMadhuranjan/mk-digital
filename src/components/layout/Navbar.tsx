@@ -34,17 +34,13 @@ function LetsTalk() {
       href={WA_LINK}
       target="_blank"
       rel="noopener noreferrer"
-      style={{
-        x: sx,
-        y: sy,
-        boxShadow: "0 0 20px rgba(249,115,22,0.3)",
-      }}
+      style={{ x: sx, y: sy, boxShadow: "0 0 18px rgba(249,115,22,0.35)" }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       whileHover={{ scale: 1.05, backgroundColor: "#ea580c" }}
       whileTap={{ scale: 0.96 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      className="font-body hidden md:inline-flex items-center px-5 py-2 rounded-full bg-[#f97316] text-black text-sm font-semibold select-none shrink-0"
+      className="font-body hidden md:inline-flex items-center px-6 py-2 rounded-full bg-[#f97316] text-black text-[13px] font-bold select-none shrink-0"
     >
       Let&apos;s Talk
     </motion.a>
@@ -80,6 +76,7 @@ function Hamburger({ open, toggle }: { open: boolean; toggle: () => void }) {
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 30);
@@ -99,51 +96,72 @@ export function Navbar() {
 
   return (
     <>
-      {/* ── Fixed centered pill ── */}
-      <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-fit max-w-[calc(100vw-2rem)]">
+      {/* Floating pill — mobile: inset-x-4, desktop: centered auto-width */}
+      <div className="fixed top-5 left-4 right-4 z-50 md:top-6 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-fit md:max-w-[calc(100vw-3rem)]">
         <motion.nav
           initial={{ y: -56, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
           style={{
-            background: "rgba(10,10,10,0.6)",
-            backdropFilter: "blur(24px) saturate(180%)",
-            WebkitBackdropFilter: "blur(24px) saturate(180%)",
+            /* Glassmorphism */
+            background: "rgba(12,12,12,0.55)",
+            backdropFilter: "blur(32px) saturate(200%)",
+            WebkitBackdropFilter: "blur(32px) saturate(200%)",
             border: scrolled
-              ? "1px solid rgba(249,115,22,0.12)"
-              : "1px solid rgba(255,255,255,0.06)",
-            boxShadow:
-              "0 0 0 1px rgba(249,115,22,0.05), 0 20px 40px rgba(0,0,0,0.4)",
+              ? "1px solid rgba(249,115,22,0.2)"
+              : "1px solid rgba(255,255,255,0.1)",
+            boxShadow: scrolled
+              ? "0 0 0 1px rgba(249,115,22,0.06), 0 16px 48px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06)"
+              : "0 16px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06)",
             borderRadius: "9999px",
-            padding: "10px 20px",
           }}
-          className="flex items-center gap-5 whitespace-nowrap"
+          className="flex items-center gap-3 md:gap-10 whitespace-nowrap px-4 py-2.5 md:px-11 md:py-3"
         >
           {/* Logo */}
-          <a href="/" className="shrink-0 select-none font-heading font-black tracking-tight" style={{ fontSize: 18 }}>
+          <a
+            href="/"
+            className="shrink-0 select-none font-heading font-black tracking-tight text-[17px] md:text-[21px]"
+          >
             <span className="text-[#f97316]">MK</span>
             <span className="text-white">Digital</span>
           </a>
 
-          {/* Divider */}
-          <span className="hidden md:block w-px h-4 bg-white/10 shrink-0" />
+          {/* Divider — desktop only */}
+          <span className="hidden md:block w-px h-5 bg-white/10 shrink-0" />
 
-          {/* Links */}
-          <ul className="hidden md:flex items-center gap-5">
+          {/* Links — desktop only, with hover morphism */}
+          <ul
+            className="hidden md:flex items-center gap-1"
+            onMouseLeave={() => setHovered(null)}
+          >
             {NAV_LINKS.map((link, i) => (
-              <motion.li
+              <li
                 key={link.label}
-                initial={{ opacity: 0, y: -5 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.18 + i * 0.06, duration: 0.35 }}
+                className="relative"
+                onMouseEnter={() => setHovered(i)}
               >
-                <button
-                  onClick={() => scrollTo(link.href)}
-                  className="font-body text-[14px] text-[#71717a] hover:text-white transition-colors duration-200 cursor-pointer"
+                {/* Sliding pill highlight */}
+                {hovered === i && (
+                  <motion.div
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-full"
+                    style={{ background: "rgba(255,255,255,0.07)" }}
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <motion.li
+                  initial={{ opacity: 0, y: -5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.18 + i * 0.06, duration: 0.35 }}
                 >
-                  {link.label}
-                </button>
-              </motion.li>
+                  <button
+                    onClick={() => scrollTo(link.href)}
+                    className="relative z-10 font-body text-[14px] font-medium text-[#71717a] hover:text-white transition-colors duration-150 cursor-pointer px-4 py-1.5"
+                  >
+                    {link.label}
+                  </button>
+                </motion.li>
+              </li>
             ))}
           </ul>
 
@@ -161,7 +179,7 @@ export function Navbar() {
         </motion.nav>
       </div>
 
-      {/* ── Mobile fullscreen menu ── */}
+      {/* Mobile fullscreen menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
