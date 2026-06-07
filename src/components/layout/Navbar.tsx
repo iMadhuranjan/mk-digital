@@ -2,25 +2,49 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
+import GlassSurface from "@/src/components/ui/GlassSurface";
+import { FaWhatsapp } from "react-icons/fa";
 
 const NAV_LINKS = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
+  { label: "About Us",     href: "#about"        },
+  { label: "Services",     href: "#services"     },
+  { label: "Work",         href: "#work"         },
+  { label: "Process",      href: "#process"      },
   { label: "Testimonials", href: "#testimonials" },
-  { label: "FAQ", href: "#faq" },
+  { label: "FAQ",          href: "#faq"          },
 ];
 
 const WA_LINK = "https://wa.me/91XXXXXXXXXX";
 
+/* ── BeamBorder (shared with Hero) ──────────────────────── */
+function BeamBorder({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      className="relative inline-flex p-[1.5px] rounded-full overflow-hidden"
+      style={{ background: "rgba(255,255,255,0.18)" }}
+    >
+      <motion.div
+        className="absolute inset-[-120%]"
+        style={{
+          background: "conic-gradient(from 0deg, transparent 0deg, transparent 312deg, rgba(255,255,255,0.88) 356deg, transparent 360deg)",
+        }}
+        animate={{ rotate: 360 }}
+        transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+      />
+      {children}
+    </div>
+  );
+}
+
+/* ── Let's Talk CTA ──────────────────────────────────────── */
 function LetsTalk() {
-  const ref = useRef<HTMLAnchorElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 220, damping: 18 });
   const sy = useSpring(y, { stiffness: 220, damping: 18 });
 
-  function onMove(e: React.MouseEvent<HTMLAnchorElement>) {
+  function onMove(e: React.MouseEvent) {
     if (!ref.current) return;
     const r = ref.current.getBoundingClientRect();
     x.set((e.clientX - (r.left + r.width / 2)) * 0.28);
@@ -29,50 +53,65 @@ function LetsTalk() {
   function onLeave() { x.set(0); y.set(0); }
 
   return (
-    <motion.a
+    <motion.div
       ref={ref}
-      href={WA_LINK}
-      target="_blank"
-      rel="noopener noreferrer"
-      style={{ x: sx, y: sy, boxShadow: "0 0 18px rgba(249,115,22,0.35)" }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      whileHover={{ scale: 1.05, backgroundColor: "#ea580c" }}
+      style={{ x: sx, y: sy }}
+      whileHover={{ scale: 1.04 }}
       whileTap={{ scale: 0.96 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      className="font-body hidden md:inline-flex items-center px-6 py-2 rounded-full bg-[#f97316] text-black text-[13px] font-bold select-none shrink-0"
+      className="hidden md:inline-flex shrink-0"
     >
-      Let&apos;s Talk
-    </motion.a>
+      <BeamBorder>
+        <motion.a
+          href={WA_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          whileHover={{ filter: "brightness(1.12)" }}
+          transition={{ duration: 0.2 }}
+          className="relative z-10 font-body inline-flex items-center gap-2 px-6 py-2 rounded-full text-white text-[13px] font-bold select-none cursor-pointer"
+          style={{
+            background: "linear-gradient(135deg, #ff8c38 0%, #e05c00 100%)",
+            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.18)",
+          }}
+        >
+          <FaWhatsapp size={14} className="shrink-0" />
+          Let&apos;s Talk
+        </motion.a>
+      </BeamBorder>
+    </motion.div>
   );
 }
 
+/* ── Hamburger ───────────────────────────────────────────── */
 function Hamburger({ open, toggle }: { open: boolean; toggle: () => void }) {
   return (
     <button
       onClick={toggle}
       aria-label="Toggle menu"
-      className="md:hidden w-7 h-7 flex flex-col items-center justify-center gap-1.5"
+      className="md:hidden ml-auto w-8 h-8 flex flex-col items-center justify-center gap-1.25 outline-none focus:outline-none"
     >
       <motion.span
-        animate={open ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
+        animate={open ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="block w-5 h-px bg-[#f97316] origin-center"
+        className="block w-5 h-[1.5px] bg-[#f97316] origin-center rounded-full"
       />
       <motion.span
-        animate={open ? { opacity: 0 } : { opacity: 1 }}
+        animate={open ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
         transition={{ duration: 0.18 }}
-        className="block w-5 h-px bg-[#f97316]"
+        className="block w-5 h-[1.5px] bg-[#f97316] rounded-full"
       />
       <motion.span
-        animate={open ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
+        animate={open ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="block w-5 h-px bg-[#f97316] origin-center"
+        className="block w-5 h-[1.5px] bg-[#f97316] origin-center rounded-full"
       />
     </button>
   );
 }
 
+/* ── Navbar ──────────────────────────────────────────────── */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -96,90 +135,99 @@ export function Navbar() {
 
   return (
     <>
-      {/* Floating pill — mobile: inset-x-4, desktop: centered auto-width */}
+      {/* ── Floating pill ── */}
       <div className="fixed top-5 left-4 right-4 z-50 md:top-6 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-fit md:max-w-[calc(100vw-3rem)]">
-        <motion.nav
+        <motion.div
           initial={{ y: -56, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
-          style={{
-            /* Glassmorphism */
-            background: "rgba(12,12,12,0.55)",
-            backdropFilter: "blur(32px) saturate(200%)",
-            WebkitBackdropFilter: "blur(32px) saturate(200%)",
-            border: scrolled
-              ? "1px solid rgba(249,115,22,0.2)"
-              : "1px solid rgba(255,255,255,0.1)",
-            boxShadow: scrolled
-              ? "0 0 0 1px rgba(249,115,22,0.06), 0 16px 48px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06)"
-              : "0 16px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06)",
-            borderRadius: "9999px",
-          }}
-          className="flex items-center gap-3 md:gap-10 whitespace-nowrap px-4 py-2.5 md:px-11 md:py-3"
         >
-          {/* Logo */}
-          <a
-            href="/"
-            className="shrink-0 select-none font-heading font-black tracking-tight text-[17px] md:text-[21px]"
+          <GlassSurface
+            width="100%"
+            height="auto"
+            borderRadius={9999}
+            backgroundOpacity={0.08}
+            saturation={1.6}
+            distortionScale={-180}
+            redOffset={0}
+            greenOffset={10}
+            blueOffset={20}
+            brightness={50}
+            blur={11}
+            opacity={0.93}
+            displace={0.5}
+            mixBlendMode="screen"
+            className="glass-surface--nav"
+            style={{
+              border: scrolled ? "1px solid rgba(249,115,22,0.22)" : "1px solid rgba(255,255,255,0.12)",
+              boxShadow: scrolled
+                ? "0 0 0 1px rgba(249,115,22,0.06), 0 16px 48px rgba(0,0,0,0.6)"
+                : "0 16px 48px rgba(0,0,0,0.5)",
+              transition: "border-color 0.3s ease, box-shadow 0.3s ease",
+            }}
           >
-            <span className="text-[#f97316]">MK</span>
-            <span className="text-white">Digital</span>
-          </a>
+            <div className="flex items-center gap-3 md:gap-8 whitespace-nowrap px-4 py-2.5 md:px-10 md:py-3 w-full">
 
-          {/* Divider — desktop only */}
-          <span className="hidden md:block w-px h-5 bg-white/10 shrink-0" />
+              {/* Logo */}
+              <a href="/" className="shrink-0 select-none font-heading font-black tracking-tight text-[19px] md:text-[23px]">
+                <span className="text-[#f97316]">MK</span>
+                <span className="text-white">Digital</span>
+              </a>
 
-          {/* Links — desktop only, with hover morphism */}
-          <ul
-            className="hidden md:flex items-center gap-1"
-            onMouseLeave={() => setHovered(null)}
-          >
-            {NAV_LINKS.map((link, i) => (
-              <li
-                key={link.label}
-                className="relative"
-                onMouseEnter={() => setHovered(i)}
+              {/* Divider */}
+              <span className="hidden md:block w-px h-5 bg-white/10 shrink-0" />
+
+              {/* Desktop links with hover morphism */}
+              <ul className="hidden md:flex items-center gap-0.5" onMouseLeave={() => setHovered(null)}>
+                {NAV_LINKS.map((link, i) => (
+                  <li key={link.label} className="relative" onMouseEnter={() => setHovered(i)}>
+                    {hovered === i && (
+                      <motion.div
+                        layoutId="nav-pill"
+                        className="absolute inset-0 rounded-full"
+                        style={{
+                          background: "rgba(255,255,255,0.1)",
+                          backdropFilter: "blur(12px) saturate(1.6)",
+                          WebkitBackdropFilter: "blur(12px) saturate(1.6)",
+                          border: "1px solid rgba(255,255,255,0.18)",
+                          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.18), 0 4px 20px rgba(0,0,0,0.25)",
+                        }}
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                    <motion.div
+                      initial={{ opacity: 0, y: -5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.18 + i * 0.06, duration: 0.35 }}
+                    >
+                      <button
+                        onClick={() => scrollTo(link.href)}
+                        className="relative z-10 font-body text-[15px] font-medium text-white/65 hover:text-white transition-colors duration-150 cursor-pointer px-3.5 py-1.5"
+                      >
+                        {link.label}
+                      </button>
+                    </motion.div>
+                  </li>
+                ))}
+              </ul>
+
+              {/* CTA with BeamBorder */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.88 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.52, duration: 0.38 }}
               >
-                {/* Sliding pill highlight */}
-                {hovered === i && (
-                  <motion.div
-                    layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full"
-                    style={{ background: "rgba(255,255,255,0.07)" }}
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
-                <motion.li
-                  initial={{ opacity: 0, y: -5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.18 + i * 0.06, duration: 0.35 }}
-                >
-                  <button
-                    onClick={() => scrollTo(link.href)}
-                    className="relative z-10 font-body text-[14px] font-medium text-[#71717a] hover:text-white transition-colors duration-150 cursor-pointer px-4 py-1.5"
-                  >
-                    {link.label}
-                  </button>
-                </motion.li>
-              </li>
-            ))}
-          </ul>
+                <LetsTalk />
+              </motion.div>
 
-          {/* CTA */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.88 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.52, duration: 0.38 }}
-          >
-            <LetsTalk />
-          </motion.div>
-
-          {/* Mobile hamburger */}
-          <Hamburger open={mobileOpen} toggle={() => setMobileOpen(v => !v)} />
-        </motion.nav>
+              {/* Hamburger */}
+              <Hamburger open={mobileOpen} toggle={() => setMobileOpen(v => !v)} />
+            </div>
+          </GlassSurface>
+        </motion.div>
       </div>
 
-      {/* Mobile fullscreen menu */}
+      {/* ── Mobile fullscreen menu ── */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -187,36 +235,65 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-40 bg-[#0a0a0a]/96 backdrop-blur-xl flex flex-col items-center justify-center gap-8"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 flex flex-col overflow-hidden"
+            style={{ background: "rgba(6,6,6,0.97)", backdropFilter: "blur(24px)" }}
           >
-            {NAV_LINKS.map((link, i) => (
-              <motion.button
-                key={link.label}
-                initial={{ opacity: 0, y: 20 }}
+            {/* Subtle orange glow top-left */}
+            <div className="absolute top-0 left-0 w-64 h-64 pointer-events-none"
+              style={{ background: "radial-gradient(circle at 0% 0%, rgba(249,115,22,0.07) 0%, transparent 65%)" }} />
+
+            {/* Spacer for navbar */}
+            <div className="h-24 shrink-0" />
+
+            {/* Nav items */}
+            <div className="flex-1 flex flex-col justify-center px-7 gap-0">
+              {NAV_LINKS.map(({ label, href }, i) => (
+                <motion.button
+                  key={label}
+                  initial={{ opacity: 0, x: -24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -16 }}
+                  transition={{ delay: 0.06 + i * 0.055, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => scrollTo(href)}
+                  className="group flex items-center gap-4 py-4 border-b cursor-pointer text-left w-full"
+                  style={{ borderColor: "rgba(255,255,255,0.05)" }}
+                >
+                  <span className="font-body text-[10px] text-[#3a3a3a] w-5 shrink-0 tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-heading font-black text-[1.9rem] leading-none tracking-tight text-white/60 group-hover:text-white transition-colors duration-200">
+                    {label}
+                  </span>
+                  <span className="ml-auto text-[#f97316] opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-lg">
+                    →
+                  </span>
+                </motion.button>
+              ))}
+            </div>
+
+            {/* Bottom CTA */}
+            <div className="px-7 pb-10 pt-6 shrink-0">
+              <motion.a
+                href={WA_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 12 }}
-                transition={{ delay: 0.08 + i * 0.07, duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => scrollTo(link.href)}
-                className="font-heading text-4xl font-black text-white/80 hover:text-[#f97316] transition-colors duration-200 cursor-pointer tracking-tight"
+                exit={{ opacity: 0 }}
+                transition={{ delay: 0.08 + NAV_LINKS.length * 0.055, duration: 0.38 }}
+                onClick={() => setMobileOpen(false)}
+                whileTap={{ scale: 0.97 }}
+                className="font-body flex items-center justify-center gap-2.5 w-full py-4 rounded-full text-white font-bold text-[15px] tracking-wide"
+                style={{
+                  background: "linear-gradient(135deg, #ff8c38 0%, #e05c00 100%)",
+                  boxShadow: "0 0 40px rgba(249,115,22,0.38), inset 0 1px 0 rgba(255,255,255,0.18)",
+                }}
               >
-                {link.label}
-              </motion.button>
-            ))}
-            <motion.a
-              href={WA_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ delay: 0.08 + NAV_LINKS.length * 0.07, duration: 0.38 }}
-              className="font-body mt-2 px-8 py-3 rounded-full bg-[#f97316] text-black font-semibold text-sm"
-              onClick={() => setMobileOpen(false)}
-            >
-              Let&apos;s Talk
-            </motion.a>
-            <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#f97316]/5 to-transparent pointer-events-none" />
+                <FaWhatsapp size={17} className="shrink-0" />
+                Let&apos;s Talk
+              </motion.a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
