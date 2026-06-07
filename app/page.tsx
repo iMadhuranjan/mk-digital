@@ -1,9 +1,11 @@
-import Image from "next/image";
+import { Navbar } from "@/src/components/layout/Navbar";
+import { Hero } from "@/src/components/sections/Hero";
 
 export default function Home() {
   return (
-    <div className="">
-      HelloW orld
-    </div>
+    <main className="bg-[#0a0a0a]">
+      <Navbar />
+      <Hero />
+    </main>
   );
 }
