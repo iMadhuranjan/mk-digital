@@ -154,6 +154,24 @@
   animation-play-state: paused;
 }
 
+/* ── Service card button beam border ──────────────────────── */
+@keyframes btn-beam {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.btn-beam {
+  background: linear-gradient(
+    90deg,
+    rgba(249,115,22,0.18) 0%,
+    rgba(249,115,22,0.9)  20%,
+    rgba(249,115,22,0.18) 40%,
+    rgba(249,115,22,0.9)  60%,
+    rgba(249,115,22,0.18) 80%
+  );
+  background-size: 200% 100%;
+  animation: btn-beam 2s linear infinite;
+}
+
 /* ── Ticker band: JS-driven scroll-velocity scroll (see TickerBand.tsx) ── */
 
 /* ── Navbar GlassSurface: only fix content height, let glass render naturally ── */

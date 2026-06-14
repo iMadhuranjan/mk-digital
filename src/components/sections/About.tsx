@@ -253,7 +253,7 @@ function BrandReveal() {
 /* ── About section ───────────────────────────────────────── */
 export function About() {
   return (
-    <section className="relative bg-[#0a0a0a] py-20 md:py-30 overflow-hidden">
+    <section className="relative bg-[#0a0a0a] py-14 md:py-20 overflow-hidden">
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"
