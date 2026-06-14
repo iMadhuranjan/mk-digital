@@ -252,8 +252,32 @@ function BrandReveal() {
 
 /* ── About section ───────────────────────────────────────── */
 export function About() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const sectionInView = useInView(sectionRef, { once: true, amount: 0.3 });
+
+  // phase: "logo" → logo plays → "fadeout" → logo fades → "robot" → gif shown
+  const [phase, setPhase] = useState<"logo" | "fadeout" | "robot">("logo");
+  const [robotSrc, setRobotSrc] = useState<string | null>(null);
+  const [robotLoaded, setRobotLoaded] = useState(false);
+
+  useEffect(() => {
+    if (!sectionInView) return;
+
+    // Logo animation takes ~1.5s — start fade-out after it's done
+    const t1 = setTimeout(() => {
+      setPhase("fadeout");
+      // Inject gif src immediately so it downloads during fade-out (500ms window)
+      setRobotSrc("/images/hello-ai.gif");
+    }, 1500);
+
+    // After fade-out (500ms), switch container to robot
+    const t2 = setTimeout(() => setPhase("robot"), 2000);
+
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [sectionInView]);
+
   return (
-    <section className="relative bg-[#0a0a0a] py-14 md:py-20 overflow-hidden">
+    <section ref={sectionRef} className="relative bg-[#0a0a0a] py-14 md:py-20 overflow-hidden">
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"
@@ -265,9 +289,43 @@ export function About() {
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 lg:px-14">
         <div className="flex flex-row gap-12 md:gap-20 items-center">
-          {/* Left — brand logo animation, hidden on mobile */}
-          <div className="hidden md:flex shrink-0 items-center justify-center w-52 md:w-64">
-            <BrandReveal />
+          {/* Left — logo animates, then cross-fades to robot gif (desktop only) */}
+          <div className="hidden md:flex shrink-0 items-center justify-center w-52 md:w-64" style={{ minHeight: 320 }}>
+            <div className="relative w-full h-full flex items-center justify-center">
+
+              {/* Logo — fades out after animation completes */}
+              <div
+                style={{
+                  position: phase === "robot" ? "absolute" : "relative",
+                  opacity: phase === "logo" ? 1 : 0,
+                  transition: "opacity 0.5s ease",
+                  pointerEvents: "none",
+                }}
+              >
+                <BrandReveal />
+              </div>
+
+              {/* Robot gif — fades in after logo fades out */}
+              {robotSrc && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={robotSrc}
+                  alt="AI assistant"
+                  loading="lazy"
+                  decoding="async"
+                  onLoad={() => setRobotLoaded(true)}
+                  style={{
+                    width: "100%",
+                    height: "320px",
+                    objectFit: "contain",
+                    opacity: robotLoaded && phase === "robot" ? 1 : 0,
+                    transition: "opacity 0.6s ease",
+                    position: phase === "robot" ? "relative" : "absolute",
+                  }}
+                />
+              )}
+
+            </div>
           </div>
 
           {/* Right — heading + text */}
