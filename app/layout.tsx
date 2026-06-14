@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { CustomCursor } from "@/src/components/ui/CustomCursor";
+import SmoothScroll from "@/src/components/ui/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "MK Digital",
@@ -14,7 +15,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="font-body antialiased cursor-none">
         <CustomCursor />
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

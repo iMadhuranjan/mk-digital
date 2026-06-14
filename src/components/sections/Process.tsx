@@ -103,7 +103,7 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: typeof S
               right: "clamp(1rem, 2.5vw, 2rem)",
               fontSize: "clamp(5.5rem, 9vw, 9rem)",
               color: "transparent",
-              WebkitTextStroke: "1.5px rgba(255,255,255,0.08)",
+              WebkitTextStroke: "2px rgba(255,255,255,0.22)",
               zIndex: 1,
             }}
           >
