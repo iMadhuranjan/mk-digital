@@ -287,15 +287,15 @@ export function About() {
             <div className="space-y-6">
               {[
                 {
-                  text: "MK Digital is a results-driven digital agency for businesses that want real growth — not just a beautiful website. With 5+ years in web development and SEO, we build custom websites engineered to rank, convert, and scale.",
+                  text: "MK Digital is a results-driven digital agency for businesses that want real growth not just a beautiful website. With 5+ years in web development and SEO, we build custom websites engineered to rank, convert, and scale.",
                   delay: 0.1,
                 },
                 {
-                  text: "AI is reshaping how the world searches — and we are ahead of it. We deliver AI-ready websites, Chatbots, and Management Systems optimised for ChatGPT, Claude, Gemini, and beyond. Every site we build is both SEO and AEO optimised.",
+                  text: "AI is reshaping how the world searches and we are ahead of it. We deliver AI-ready websites, Chatbots, and Management Systems optimised for ChatGPT, Claude, Gemini, and beyond. Every site we build is both SEO and AEO optimised.",
                   delay: 0.18,
                 },
                 {
-                  text: "From launch day, we work alongside you — capturing organic traffic through SEO and paid clicks through Google Ads. One agency. One goal. Your complete online growth.",
+                  text: "From launch day, we work alongside you capturing organic traffic through SEO and paid clicks through Google Ads. One agency. One goal. Your complete online growth.",
                   delay: 0.26,
                 },
               ].map(({ text, delay }, i) => (
