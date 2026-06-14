@@ -140,6 +140,22 @@
   }
 }
 
+/* ── Scrolling marquee (logos) ────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Ticker band: JS-driven scroll-velocity scroll (see TickerBand.tsx) ── */
+
 /* ── Navbar GlassSurface: only fix content height, let glass render naturally ── */
 .glass-surface--nav .glass-surface__content {
   height: auto;
@@ -153,4 +169,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  /* hide system cursor site-wide — CustomCursor renders instead */
+  *, *::before, *::after { cursor: none !important; }
 }

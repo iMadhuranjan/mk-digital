@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { CustomCursor } from "@/src/components/ui/CustomCursor";
 
 export const metadata: Metadata = {
   title: "MK Digital",
@@ -11,7 +12,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased cursor-none">
+        <CustomCursor />
+        {children}
+      </body>
     </html>
   );
 }
