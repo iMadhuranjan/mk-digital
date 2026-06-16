@@ -140,19 +140,41 @@
   }
 }
 
+/* ── Hyperspeed Three.js container ─────────────────────────── */
+#hyperspeed-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#hyperspeed-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 /* ── Scrolling marquee (logos) ────────────────────────────── */
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
+@keyframes marquee-rev {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 30s linear infinite;
+  animation: marquee 40s linear infinite;
 }
-.marquee-track:hover {
-  animation-play-state: paused;
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-track-rev {
+  display: flex;
+  width: max-content;
+  animation: marquee-rev 40s linear infinite;
 }
+.marquee-track-rev:hover { animation-play-state: paused; }
 
 /* ── Service card button beam border ──────────────────────── */
 @keyframes btn-beam {
@@ -170,6 +192,15 @@
   );
   background-size: 200% 100%;
   animation: btn-beam 2s linear infinite;
+}
+
+/* ── WorldEvolving: cycling word animation ──────────────────── */
+@keyframes cycleWord {
+  0%        { opacity: 0; transform: translateY(8px);  }
+  8%        { opacity: 1; transform: translateY(0);    }
+  28%       { opacity: 1; transform: translateY(0);    }
+  36%       { opacity: 0; transform: translateY(-8px); }
+  100%      { opacity: 0; transform: translateY(-8px); }
 }
 
 /* ── Ticker band: JS-driven scroll-velocity scroll (see TickerBand.tsx) ── */
