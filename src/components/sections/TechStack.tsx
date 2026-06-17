@@ -6,23 +6,23 @@ import { motion } from "framer-motion";
 const si = (slug: string) => `https://cdn.simpleicons.org/${slug}/ffffff`;
 
 const ROW1 = [
-  { name: "HTML5",        icon: si("html5")       },
-  { name: "CSS3",         icon: si("css3")        },
-  { name: "JavaScript",   icon: si("javascript")  },
-  { name: "React",        icon: si("react")       },
-  { name: "Next.js",      icon: si("nextdotjs")   },
+  { name: "HTML5", icon: si("html5") },
+  { name: "CSS3", icon: si("css3") },
+  { name: "JavaScript", icon: si("javascript") },
+  { name: "React", icon: si("react") },
+  { name: "Next.js", icon: si("nextdotjs") },
   { name: "Tailwind CSS", icon: si("tailwindcss") },
-  { name: "TypeScript",   icon: si("typescript")  },
+  { name: "TypeScript", icon: si("typescript") },
 ];
 
 const ROW2 = [
-  { name: "WordPress",   icon: si("wordpress")          },
-  { name: "Node.js",     icon: si("nodedotjs")          },
-  { name: "AI / OpenAI", icon: si("openai")             },
-  { name: "Shopify",     icon: si("shopify")            },
-  { name: "SEO",         icon: si("semrush")            },
-  { name: "WooCommerce", icon: si("woocommerce")        },
-  { name: "Figma",       icon: si("figma")              },
+  { name: "WordPress", icon: si("wordpress") },
+  { name: "Node.js", icon: si("nodedotjs") },
+  { name: "AI / OpenAI", icon: si("openai") },
+  { name: "Shopify", icon: si("shopify") },
+  { name: "SEO", icon: si("semrush") },
+  { name: "WooCommerce", icon: si("woocommerce") },
+  { name: "Figma", icon: si("figma") },
 ];
 
 function TechBadge({ name, icon }: { name: string; icon: string }) {

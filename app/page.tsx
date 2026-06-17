@@ -6,6 +6,7 @@ import { Services } from "@/src/components/sections/Services";
 import { Process } from "@/src/components/sections/Process";
 import { WorldEvolving } from "@/src/components/sections/WorldEvolving";
 import { TechStack } from "@/src/components/sections/TechStack";
+import { Testimonials } from "@/src/components/sections/Testimonials";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Process />
       <WorldEvolving />
       <TechStack />
+      <Testimonials />
     </main>
   );
 }
