@@ -50,7 +50,7 @@ function Field({
     display: "flex",
     alignItems: textarea ? "flex-start" : "center",
     gap: 12,
-    background: focused ? "rgba(249,115,22,0.045)" : "rgba(255,255,255,0.03)",
+    background: focused ? "rgba(249,115,22,0.045)" : "rgba(255,255,255,0.035)",
     border: `1.5px solid ${focused ? "rgba(249,115,22,0.55)" : "rgba(255,255,255,0.08)"}`,
     borderRadius: 12,
     padding: textarea ? "14px 16px" : "0 16px",
@@ -79,7 +79,7 @@ function Field({
           fontSize: 10,
           letterSpacing: "0.12em",
           textTransform: "uppercase",
-          color: focused ? "#f97316" : "rgba(255,255,255,0.32)",
+          color: focused ? "#f97316" : "rgba(255,255,255,0.88)",
           transition: "color 0.22s ease",
           fontWeight: 600,
         }}
@@ -281,24 +281,99 @@ export function Contact() {
                 {status === "sent" ? (
                   <motion.div
                     key="success"
-                    initial={{ opacity: 0, scale: 0.94 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.45, ease: EASE }}
-                    style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: 360, textAlign: "center", gap: 18 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.4, ease: EASE }}
+                    style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: 360, textAlign: "center", padding: "20px 0" }}
                   >
-                    <div style={{ width: 68, height: 68, borderRadius: 18, background: "rgba(249,115,22,0.1)", border: "1px solid rgba(249,115,22,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width={28} height={28} viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h3 className="font-heading font-black" style={{ fontSize: "clamp(1.6rem,2.5vw,2.2rem)", color: "#fff", marginBottom: 10 }}>
+                    {/* Icon + pulse rings */}
+                    <motion.div
+                      initial={{ scale: 0.4, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.55, ease: [0.34, 1.56, 0.64, 1] }}
+                      style={{ position: "relative", marginBottom: 32 }}
+                    >
+                      {/* Outer pulse ring */}
+                      <motion.div
+                        animate={{ scale: [1, 1.55], opacity: [0.5, 0] }}
+                        transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut", delay: 0.3 }}
+                        style={{ position: "absolute", inset: -10, borderRadius: 24, border: "1.5px solid rgba(249,115,22,0.4)", pointerEvents: "none" }}
+                      />
+                      {/* Inner pulse ring */}
+                      <motion.div
+                        animate={{ scale: [1, 1.3], opacity: [0.6, 0] }}
+                        transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut", delay: 0.6 }}
+                        style={{ position: "absolute", inset: -4, borderRadius: 22, border: "1px solid rgba(249,115,22,0.3)", pointerEvents: "none" }}
+                      />
+                      {/* Icon box */}
+                      <div
+                        style={{
+                          width: 76, height: 76, borderRadius: 20,
+                          background: "linear-gradient(145deg, rgba(249,115,22,0.18) 0%, rgba(249,115,22,0.08) 100%)",
+                          border: "1.5px solid rgba(249,115,22,0.4)",
+                          boxShadow: "0 0 40px rgba(249,115,22,0.2), inset 0 1px 0 rgba(255,255,255,0.08)",
+                          display: "flex", alignItems: "center", justifyContent: "center",
+                        }}
+                      >
+                        <svg width={32} height={32} viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                          <motion.path
+                            d="M20 6 9 17 4 12"
+                            stroke="#f97316"
+                            strokeWidth={2.2}
+                            initial={{ pathLength: 0, opacity: 0 }}
+                            animate={{ pathLength: 1, opacity: 1 }}
+                            transition={{ duration: 0.5, delay: 0.35, ease: "easeOut" }}
+                          />
+                        </svg>
+                      </div>
+                    </motion.div>
+
+                    {/* Heading */}
+                    <div style={{ overflow: "hidden", marginBottom: 12 }}>
+                      <motion.h3
+                        className="font-heading font-black"
+                        initial={{ y: 40, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        transition={{ duration: 0.5, delay: 0.25, ease: EASE }}
+                        style={{ fontSize: "clamp(1.7rem,2.8vw,2.4rem)", color: "#fff" }}
+                      >
                         Message sent!
-                      </h3>
-                      <p className="font-body" style={{ fontSize: 14, color: "rgba(255,255,255,0.4)", lineHeight: 1.72 }}>
-                        We&apos;ll get back to you within 24 hours with a custom proposal.
-                      </p>
+                      </motion.h3>
                     </div>
+
+                    {/* Subtext */}
+                    <motion.p
+                      className="font-body"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, delay: 0.42, ease: EASE }}
+                      style={{ fontSize: 14, color: "rgba(255,255,255,0.4)", lineHeight: 1.75, maxWidth: 320 }}
+                    >
+                      We&apos;ll get back to you within 24 hours with a custom proposal.
+                    </motion.p>
+
+                    {/* Floating dots */}
+                    {[
+                      { top: "10%", left: "15%", size: 5, delay: 0.5 },
+                      { top: "20%", right: "18%", size: 4, delay: 0.65 },
+                      { bottom: "18%", left: "20%", size: 3, delay: 0.8 },
+                      { bottom: "12%", right: "14%", size: 5, delay: 0.55 },
+                    ].map((dot, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ duration: 0.4, delay: dot.delay, ease: [0.34, 1.56, 0.64, 1] }}
+                        style={{
+                          position: "absolute",
+                          width: dot.size, height: dot.size,
+                          borderRadius: "50%",
+                          background: "#f97316",
+                          opacity: 0.35,
+                          ...dot,
+                        }}
+                      />
+                    ))}
                   </motion.div>
                 ) : (
                   <motion.form

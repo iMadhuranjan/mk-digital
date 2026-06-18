@@ -234,7 +234,7 @@
 /* Contact form input placeholders */
 .mk-input::placeholder,
 .mk-textarea::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.38);
   font-family: var(--font-body);
 }
 .mk-input,

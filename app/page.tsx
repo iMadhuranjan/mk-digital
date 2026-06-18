@@ -9,6 +9,7 @@ import { TechStack } from "@/src/components/sections/TechStack";
 import { Testimonials } from "@/src/components/sections/Testimonials";
 import { FAQ } from "@/src/components/sections/FAQ";
 import { Contact } from "@/src/components/sections/Contact";
+import { Footer } from "@/src/components/sections/Footer";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
       <Testimonials />
       <FAQ />
       <Contact />
+      <Footer />
     </main>
   );
 }
