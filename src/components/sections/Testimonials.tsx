@@ -179,7 +179,6 @@ export function Testimonials() {
         style={{
           maxWidth: "clamp(340px, 70%, 820px)",
           padding: "40px clamp(20px,6vw,96px)",
-          zIndex: 10,
         }}
       >
         {/* Section eyebrow */}

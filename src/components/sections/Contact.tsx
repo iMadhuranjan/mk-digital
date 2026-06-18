@@ -1,0 +1,400 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/* ── Icon paths ──────────────────────────────────── */
+const ICONS = {
+  user: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
+  mail: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+  phone: "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z",
+  msg: "M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z",
+};
+
+function FieldIcon({ path, focused }: { path: string; focused: boolean }) {
+  return (
+    <svg
+      width={15} height={15} viewBox="0 0 24 24" fill="none"
+      stroke={focused ? "#f97316" : "rgba(255,255,255,0.28)"}
+      strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"
+      style={{ transition: "stroke 0.22s ease", flexShrink: 0 }}
+    >
+      <path d={path} />
+    </svg>
+  );
+}
+
+function Field({
+  label,
+  type = "text",
+  placeholder,
+  value,
+  onChange,
+  textarea,
+  iconPath,
+}: {
+  label: string;
+  type?: string;
+  placeholder: string;
+  value: string;
+  onChange: (v: string) => void;
+  textarea?: boolean;
+  iconPath: string;
+}) {
+  const [focused, setFocused] = useState(false);
+
+  const wrapStyle: React.CSSProperties = {
+    position: "relative",
+    display: "flex",
+    alignItems: textarea ? "flex-start" : "center",
+    gap: 12,
+    background: focused ? "rgba(249,115,22,0.045)" : "rgba(255,255,255,0.03)",
+    border: `1.5px solid ${focused ? "rgba(249,115,22,0.55)" : "rgba(255,255,255,0.08)"}`,
+    borderRadius: 12,
+    padding: textarea ? "14px 16px" : "0 16px",
+    boxShadow: focused ? "0 0 0 3px rgba(249,115,22,0.1)" : "none",
+    transition: "border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease",
+  };
+
+  const inputStyle: React.CSSProperties = {
+    flex: 1,
+    background: "transparent",
+    border: "none",
+    outline: "none",
+    fontSize: 14,
+    fontFamily: "var(--font-body)",
+    color: "#fff",
+    padding: textarea ? "0" : "14px 0",
+    resize: "none" as const,
+    lineHeight: 1.6,
+  };
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <label
+        className="font-body"
+        style={{
+          fontSize: 10,
+          letterSpacing: "0.12em",
+          textTransform: "uppercase",
+          color: focused ? "#f97316" : "rgba(255,255,255,0.32)",
+          transition: "color 0.22s ease",
+          fontWeight: 600,
+        }}
+      >
+        {label}
+      </label>
+      <div style={wrapStyle}>
+        <div style={{ paddingTop: textarea ? 2 : 0, flexShrink: 0 }}>
+          <FieldIcon path={iconPath} focused={focused} />
+        </div>
+        {textarea ? (
+          <textarea
+            className="mk-textarea"
+            rows={4}
+            placeholder={placeholder}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            style={{ ...inputStyle, paddingTop: 2 }}
+          />
+        ) : (
+          <input
+            className="mk-input"
+            type={type}
+            placeholder={placeholder}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            style={inputStyle}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+const TRUST = [
+  { label: "Free discovery call", icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" },
+  { label: "Response within 24h", icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" },
+  { label: "No commitment required", icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" },
+];
+
+export function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [hov, setHov] = useState(false);
+  const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
+    setStatus("sending");
+    setTimeout(() => setStatus("sent"), 1600);
+  };
+
+  return (
+    <section style={{ background: "#080808", position: "relative", overflow: "hidden" }}>
+
+      {/* ── DARK ORANGE TOP BAND ─────────────────────────────────── */}
+      <div
+        style={{
+          position: "relative",
+          background: "linear-gradient(145deg, #2d0f05 0%, #5c1d0a 30%, #7c2d12 65%, #9a3412 100%)",
+          padding: "clamp(72px,9vw,110px) clamp(20px,7vw,80px) clamp(100px,14vw,160px)",
+          overflow: "hidden",
+        }}
+      >
+        <div aria-hidden style={{ position: "absolute", top: -100, right: -100, width: 420, height: 420, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+        <div aria-hidden style={{ position: "absolute", top: -40, right: -40, width: 240, height: 240, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.05)", pointerEvents: "none" }} />
+        <div aria-hidden style={{ position: "absolute", bottom: -60, left: -60, width: 280, height: 280, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.04)", pointerEvents: "none" }} />
+
+        <div style={{ maxWidth: 1260, margin: "0 auto", position: "relative", zIndex: 1 }}>
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="font-body uppercase"
+            style={{ fontSize: 9, letterSpacing: "0.38em", color: "rgba(255,255,255,0.45)", marginBottom: 20 }}
+          >
+            Get in touch
+          </motion.p>
+          {["Let's build", "something great."].map((line, i) => (
+            <motion.div
+              key={line}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: EASE, delay: i * 0.1 }}
+            >
+              <h2
+                className="font-heading font-black leading-none tracking-tight"
+                style={{ fontSize: "clamp(2.8rem,6.5vw,7.5rem)", color: "#fff", wordSpacing: "0.12em" }}
+              >
+                {line}
+              </h2>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── FORM CARD — straddles the transition ─────────────────── */}
+      <div
+        style={{
+          maxWidth: 1260,
+          margin: "0 auto",
+          padding: "0 clamp(20px,7vw,80px)",
+          position: "relative",
+          zIndex: 10,
+          marginTop: "clamp(-80px,-10vw,-120px)",
+        }}
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          style={{
+            background: "#111010",
+            borderRadius: 20,
+            border: "1px solid rgba(249,115,22,0.16)",
+            boxShadow: "0 -6px 48px rgba(249,115,22,0.1), 0 40px 100px rgba(0,0,0,0.75)",
+            overflow: "hidden",
+          }}
+        >
+          {/* Thin orange line at very top of card */}
+          <div style={{ height: 2, background: "linear-gradient(to right, rgba(249,115,22,0.6), rgba(249,115,22,0.15), rgba(249,115,22,0))" }} />
+
+          <div className="flex flex-col lg:flex-row">
+
+            {/* ── Left panel ─────────────────── */}
+            <div
+              className="hidden lg:flex w-full lg:w-[38%]"
+              style={{
+                background: "linear-gradient(160deg, rgba(249,115,22,0.06) 0%, rgba(14,13,13,0) 100%)",
+                borderRight: "1px solid rgba(249,115,22,0.08)",
+                padding: "clamp(36px,4.5vw,56px) clamp(28px,3.5vw,48px)",
+                flexDirection: "column",
+                gap: 28,
+                alignSelf: "flex-start",
+              }}
+            >
+              <div>
+                <p className="font-body uppercase" style={{ fontSize: 9, letterSpacing: "0.32em", color: "rgba(249,115,22,0.65)", marginBottom: 14 }}>
+                  Start a project
+                </p>
+                <h3
+                  className="font-heading font-black leading-[1.12]"
+                  style={{ fontSize: "clamp(1.5rem,2.6vw,2.4rem)", color: "#fff", marginBottom: 16 }}
+                >
+                  Ready to grow<br />your business?
+                </h3>
+                <p className="font-body" style={{ fontSize: 13.5, color: "rgba(255,255,255,0.38)", lineHeight: 1.78 }}>
+                  Fill in the form and we&apos;ll send you a custom proposal within 24 hours — no fluff, no pushy sales.
+                </p>
+              </div>
+
+              {/* Divider */}
+              <div style={{ height: 1, background: "rgba(255,255,255,0.06)" }} />
+
+              {/* Trust items */}
+              <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+                {TRUST.map(({ label, icon }) => (
+                  <div key={label} style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                    <div
+                      style={{
+                        width: 34,
+                        height: 34,
+                        borderRadius: 10,
+                        background: "rgba(249,115,22,0.08)",
+                        border: "1px solid rgba(249,115,22,0.18)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                        <path d={icon} />
+                      </svg>
+                    </div>
+                    <span className="font-body" style={{ fontSize: 13.5, color: "rgba(255,255,255,0.5)", lineHeight: 1.4 }}>
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+
+            {/* ── Right panel — form ─────────── */}
+            <div
+              className="w-full lg:w-[62%]"
+              style={{ padding: "clamp(36px,4.5vw,56px) clamp(28px,3.5vw,48px)" }}
+            >
+              <AnimatePresence mode="wait">
+                {status === "sent" ? (
+                  <motion.div
+                    key="success"
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                    style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: 360, textAlign: "center", gap: 18 }}
+                  >
+                    <div style={{ width: 68, height: 68, borderRadius: 18, background: "rgba(249,115,22,0.1)", border: "1px solid rgba(249,115,22,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={28} height={28} viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 className="font-heading font-black" style={{ fontSize: "clamp(1.6rem,2.5vw,2.2rem)", color: "#fff", marginBottom: 10 }}>
+                        Message sent!
+                      </h3>
+                      <p className="font-body" style={{ fontSize: 14, color: "rgba(255,255,255,0.4)", lineHeight: 1.72 }}>
+                        We&apos;ll get back to you within 24 hours with a custom proposal.
+                      </p>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="form"
+                    onSubmit={handleSubmit}
+                    style={{ display: "flex", flexDirection: "column", gap: 20 }}
+                  >
+                    {/* Name + Email row */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 16 }}>
+                      <Field label="Your name" placeholder="e.g. Raj Sharma" value={form.name} onChange={set("name")} iconPath={ICONS.user} />
+                      <Field label="Email address" type="email" placeholder="you@company.com" value={form.email} onChange={set("email")} iconPath={ICONS.mail} />
+                    </div>
+
+                    {/* Phone */}
+                    <Field label="Phone number" type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={set("phone")} iconPath={ICONS.phone} />
+
+                    {/* Message */}
+                    <Field label="Tell us about your project" placeholder="What are you looking to build or improve? Share as much or as little as you like." value={form.message} onChange={set("message")} textarea iconPath={ICONS.msg} />
+
+                    {/* Submit */}
+                    {/* Beam-border button — same style as Navbar "Let's Talk" */}
+                    <div style={{ marginTop: 6 }}>
+                      <motion.div
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.97 }}
+                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                        style={{ display: "inline-flex", position: "relative", padding: "1.5px", borderRadius: 999, background: "rgba(255,255,255,0.14)", overflow: "hidden", opacity: status === "sending" ? 0.75 : 1 }}
+                      >
+                        {/* Rotating beam */}
+                        <motion.div
+                          style={{
+                            position: "absolute",
+                            inset: "-120%",
+                            background: "conic-gradient(from 0deg, transparent 0deg, transparent 312deg, rgba(255,255,255,0.88) 356deg, transparent 360deg)",
+                          }}
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                        />
+                        <button
+                          type="submit"
+                          onMouseEnter={() => setHov(true)}
+                          onMouseLeave={() => setHov(false)}
+                          disabled={status === "sending"}
+                          style={{
+                            position: "relative",
+                            zIndex: 1,
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 10,
+                            padding: "10px 24px",
+                            borderRadius: 999,
+                            background: "linear-gradient(135deg, #ff8c38 0%, #e05c00 100%)",
+                            border: "none",
+                            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.18)",
+                            cursor: "pointer",
+                          }}
+                        >
+                          {status === "sending" ? (
+                            <>
+                              <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.2} strokeLinecap="round" style={{ animation: "spin 0.85s linear infinite" }}>
+                                <path d="M12 2a10 10 0 0 1 10 10" />
+                              </svg>
+                              <span className="font-body font-bold" style={{ fontSize: 14, color: "#fff", letterSpacing: "0.02em" }}>
+                                Sending…
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <span className="font-body font-bold" style={{ fontSize: 14, color: "#fff", letterSpacing: "0.02em" }}>
+                                Send Message
+                              </span>
+                              <motion.span
+                                animate={{ x: hov ? 4 : 0 }}
+                                transition={{ duration: 0.2, ease: EASE }}
+                              >
+                                <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+                                  <line x1="5" y1="12" x2="19" y2="12" />
+                                  <polyline points="12 5 19 12 12 19" />
+                                </svg>
+                              </motion.span>
+                            </>
+                          )}
+                        </button>
+                      </motion.div>
+                    </div>
+
+                  </motion.form>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Bottom spacing */}
+      <div style={{ height: "clamp(64px,8vw,100px)" }} />
+    </section>
+  );
+}

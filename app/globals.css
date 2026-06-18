@@ -221,3 +221,23 @@
   /* hide system cursor site-wide — CustomCursor renders instead */
   *, *::before, *::after { cursor: none !important; }
 }
+
+/* Contact form spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(0.85); }
+}
+
+/* Contact form input placeholders */
+.mk-input::placeholder,
+.mk-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+  font-family: var(--font-body);
+}
+.mk-input,
+.mk-textarea {
+  color-scheme: dark;
+}
