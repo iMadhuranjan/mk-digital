@@ -60,7 +60,7 @@ function LinkItem({ label, href, small }: { label: string; href: string; small?:
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
       style={{
-        fontSize: small ? 12.5 : 13.5,
+        fontSize: small ? 13 : 15,
         fontFamily: "var(--font-body)",
         color: hov ? "#f97316" : "rgba(255,255,255,0.62)",
         transition: "color 0.18s ease",
@@ -127,13 +127,13 @@ export function Footer() {
         <div aria-hidden style={{ position: "absolute", left: 0, top: "50%", transform: "translateY(-50%)", width: 400, height: 300, background: "radial-gradient(ellipse at left, rgba(249,115,22,0.06) 0%, transparent 70%)", pointerEvents: "none" }} />
 
         {/* LEFT — Logo + tagline + desc + stats + socials */}
-        <div style={{ position: "relative", zIndex: 1, flexShrink: 0, maxWidth: 380 }}>
+        <div style={{ position: "relative", zIndex: 1, flexShrink: 0, maxWidth: 400 }}>
           <a href="/" style={{ display: "block", textDecoration: "none", marginBottom: 16 }}>
             <span className="font-heading font-black tracking-tight" style={{ fontSize: "clamp(2.6rem,6vw,7rem)", color: "#f97316", lineHeight: 1 }}>MK</span>
             <span className="font-heading font-black tracking-tight" style={{ fontSize: "clamp(2.6rem,6vw,7rem)", color: "#fff", lineHeight: 1 }}>Digital</span>
           </a>
-          <p className="font-body" style={{ fontSize: 13.5, color: "rgba(255,255,255,0.35)", lineHeight: 1.8, marginBottom: 28 }}>
-            We design and build digital experiences that help businesses scale — from stunning websites to AI-powered solutions, all under one roof.
+          <p className="font-body" style={{ fontSize: 15, color: "rgba(255,255,255,0.7)", lineHeight: 1.8, marginBottom: 28 }}>
+            We design and build digital experiences that help businesses scale from stunning websites to AI-powered solutions, all under one roof.
           </p>
 
           <div style={{ display: "flex", gap: 8 }}>
@@ -145,46 +145,46 @@ export function Footer() {
         <div className="hidden lg:block" style={{ width: 1, alignSelf: "stretch", background: "rgba(255,255,255,0.05)", flexShrink: 0 }} />
 
         {/* RIGHT — Services + Contact */}
-        <div style={{ display: "flex", gap: "clamp(40px,6vw,100px)", flexWrap: "wrap", flex: 1, position: "relative", zIndex: 1, alignItems: "flex-start" }}>
+        <div style={{ display: "flex", gap: "clamp(48px,7vw,120px)", flexWrap: "wrap", flex: 1, position: "relative", zIndex: 1, alignItems: "flex-start" }}>
 
           {/* Services */}
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 18 }}>
-              <span style={{ width: 18, height: 1.5, background: "#f97316", borderRadius: 2, display: "inline-block" }} />
-              <p className="font-body" style={{ fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "#f97316", fontWeight: 700, margin: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 22 }}>
+              <span style={{ width: 22, height: 2, background: "#f97316", borderRadius: 2, display: "inline-block" }} />
+              <p className="font-body" style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "#f97316", fontWeight: 700, margin: 0 }}>
                 Services
               </p>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              {SERVICES.map((s) => <LinkItem key={s} label={s} href="#services" small />)}
+            <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+              {SERVICES.map((s) => <LinkItem key={s} label={s} href="#services" />)}
             </div>
           </div>
 
           {/* Thin separator */}
-          <div className="hidden sm:block" style={{ width: 1, alignSelf: "stretch", background: "rgba(255,255,255,0.05)", flexShrink: 0 }} />
+          <div className="hidden sm:block" style={{ width: 1, alignSelf: "stretch", background: "rgba(255,255,255,0.06)", flexShrink: 0 }} />
 
           {/* Contact */}
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 18 }}>
-              <span style={{ width: 18, height: 1.5, background: "#f97316", borderRadius: 2, display: "inline-block" }} />
-              <p className="font-body" style={{ fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "#f97316", fontWeight: 700, margin: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 22 }}>
+              <span style={{ width: 22, height: 2, background: "#f97316", borderRadius: 2, display: "inline-block" }} />
+              <p className="font-body" style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "#f97316", fontWeight: 700, margin: 0 }}>
                 Contact
               </p>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               {CONTACT.map(({ icon, text }) => (
-                <div key={text} style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <div key={text} style={{ display: "flex", alignItems: "center", gap: 14 }}>
                   <div style={{
-                    width: 32, height: 32, borderRadius: 8, flexShrink: 0,
+                    width: 40, height: 40, borderRadius: 10, flexShrink: 0,
                     background: "rgba(249,115,22,0.07)",
-                    border: "1px solid rgba(249,115,22,0.18)",
+                    border: "1px solid rgba(249,115,22,0.2)",
                     display: "flex", alignItems: "center", justifyContent: "center",
                   }}>
-                    <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                    <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                       <path d={icon} />
                     </svg>
                   </div>
-                  <span className="font-body" style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.4 }}>{text}</span>
+                  <span className="font-body" style={{ fontSize: 14.5, color: "rgba(255,255,255,0.65)", lineHeight: 1.4 }}>{text}</span>
                 </div>
               ))}
             </div>
@@ -194,10 +194,10 @@ export function Footer() {
 
       {/* ── Bottom bar ─────────────────────────────────── */}
       <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", padding: "20px clamp(28px,8vw,120px)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10, position: "relative", zIndex: 1 }}>
-        <p className="font-body" style={{ fontSize: 12, color: "rgba(255,255,255,0.18)" }}>
+        <p className="font-body" style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>
           © {new Date().getFullYear()} MK Digital. All rights reserved.
         </p>
-        <p className="font-body" style={{ fontSize: 12, color: "rgba(255,255,255,0.18)" }}>
+        <p className="font-body" style={{ fontSize: 12, color: "rgba(255,255,255,0.68)" }}>
           Designed &amp; built by <span style={{ color: "rgba(249,115,22,0.55)" }}>MK Digital</span>
         </p>
       </div>
