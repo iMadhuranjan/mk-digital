@@ -213,6 +213,10 @@
 
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
+  html {
+    /* offset scrollIntoView so content lands below the fixed navbar (~72px tall + 20px top offset) */
+    scroll-padding-top: 96px;
+  }
   body {
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;

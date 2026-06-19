@@ -1,17 +1,18 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
 import GlassSurface from "@/src/components/ui/GlassSurface";
 import { FaWhatsapp } from "react-icons/fa";
 
 const NAV_LINKS = [
-  { label: "About Us",     href: "#about"        },
-  { label: "Services",     href: "#services"     },
-  { label: "Work",         href: "#work"         },
-  { label: "Process",      href: "#process"      },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "FAQ",          href: "#faq"          },
+  { label: "About Us",     href: "#about",        page: false },
+  { label: "Services",     href: "#services",     page: false },
+  { label: "Work",         href: "/work",         page: true  },
+  { label: "Process",      href: "#process",      page: false },
+  { label: "Testimonials", href: "#testimonials", page: false },
+  { label: "FAQ",          href: "#faq",          page: false },
 ];
 
 const WA_LINK = "https://wa.me/91XXXXXXXXXX";
@@ -113,6 +114,7 @@ function Hamburger({ open, toggle }: { open: boolean; toggle: () => void }) {
 
 /* ── Navbar ──────────────────────────────────────────────── */
 export function Navbar() {
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -128,9 +130,13 @@ export function Navbar() {
     return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
-  function scrollTo(href: string) {
+  function handleNav(link: typeof NAV_LINKS[number]) {
     setMobileOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    if (link.page) {
+      router.push(link.href);
+    } else {
+      document.querySelector(link.href)?.scrollIntoView({ behavior: "smooth" });
+    }
   }
 
   return (
@@ -201,7 +207,7 @@ export function Navbar() {
                       transition={{ delay: 0.18 + i * 0.06, duration: 0.35 }}
                     >
                       <button
-                        onClick={() => scrollTo(link.href)}
+                        onClick={() => handleNav(link)}
                         className="relative z-10 font-body text-[15px] font-medium text-white/65 hover:text-white transition-colors duration-150 cursor-pointer px-3.5 py-1.5"
                       >
                         {link.label}
@@ -248,14 +254,14 @@ export function Navbar() {
 
             {/* Nav items */}
             <div className="flex-1 flex flex-col justify-center px-7 gap-0">
-              {NAV_LINKS.map(({ label, href }, i) => (
+              {NAV_LINKS.map((link, i) => (
                 <motion.button
-                  key={label}
+                  key={link.label}
                   initial={{ opacity: 0, x: -24 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -16 }}
                   transition={{ delay: 0.06 + i * 0.055, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  onClick={() => scrollTo(href)}
+                  onClick={() => handleNav(link)}
                   className="group flex items-center gap-4 py-4 border-b cursor-pointer text-left w-full"
                   style={{ borderColor: "rgba(255,255,255,0.05)" }}
                 >
@@ -263,7 +269,7 @@ export function Navbar() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="font-heading font-black text-[1.9rem] leading-none tracking-tight text-white/60 group-hover:text-white transition-colors duration-200">
-                    {label}
+                    {link.label}
                   </span>
                   <span className="ml-auto text-[#f97316] opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-lg">
                     →

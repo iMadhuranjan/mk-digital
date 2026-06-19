@@ -15,16 +15,16 @@ export default function Home() {
   return (
     <main className="bg-[#0a0a0a]">
       <Navbar />
-      <Hero />
+      <div id="hero"><Hero /></div>
       <ClientLogos />
-      <About />
-      <Services />
-      <Process />
-      <WorldEvolving />
-      <TechStack />
-      <Testimonials />
-      <FAQ />
-      <Contact />
+      <div id="about"><About /></div>
+      <div id="services"><Services /></div>
+      <div id="process"><Process /></div>
+      <div id="worldevolving"><WorldEvolving /></div>
+      <div id="techstack"><TechStack /></div>
+      <div id="testimonials"><Testimonials /></div>
+      <div id="faq"><FAQ /></div>
+      <div id="contact"><Contact /></div>
       <Footer />
     </main>
   );
