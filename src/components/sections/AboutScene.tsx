@@ -32,7 +32,7 @@ export function AboutScene() {
     return () => { io.disconnect(); cleanup?.(); };
   }, []);
 
-  return <div ref={ref} style={{ position: "absolute", inset: 0, cursor: "grab" }} />;
+  return <div ref={ref} style={{ width: "100%", height: "100%", cursor: "grab" }} />;
 }
 
 function init(el: HTMLDivElement): () => void {

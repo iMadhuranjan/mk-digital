@@ -45,17 +45,16 @@ function Field({
 }) {
   const [focused, setFocused] = useState(false);
 
+  // Inner content — beam wrapper provides the revolving border
   const wrapStyle: React.CSSProperties = {
     position: "relative",
+    zIndex: 1,
     display: "flex",
     alignItems: textarea ? "flex-start" : "center",
     gap: 12,
-    background: focused ? "rgba(249,115,22,0.045)" : "rgba(255,255,255,0.035)",
-    border: `1.5px solid ${focused ? "rgba(249,115,22,0.55)" : "rgba(255,255,255,0.08)"}`,
-    borderRadius: 12,
+    background: "#141212",
+    borderRadius: "11.5px",
     padding: textarea ? "14px 16px" : "0 16px",
-    boxShadow: focused ? "0 0 0 3px rgba(249,115,22,0.1)" : "none",
-    transition: "border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease",
   };
 
   const inputStyle: React.CSSProperties = {
@@ -86,33 +85,37 @@ function Field({
       >
         {label}
       </label>
-      <div style={wrapStyle}>
-        <div style={{ paddingTop: textarea ? 2 : 0, flexShrink: 0 }}>
-          <FieldIcon path={iconPath} focused={focused} />
+      {/* Beam outer — rotating gradient border */}
+      <div className="field-beam-outer">
+        <div className="field-beam-rotator" />
+        <div style={wrapStyle}>
+          <div style={{ paddingTop: textarea ? 2 : 0, flexShrink: 0 }}>
+            <FieldIcon path={iconPath} focused={focused} />
+          </div>
+          {textarea ? (
+            <textarea
+              className="mk-textarea"
+              rows={4}
+              placeholder={placeholder}
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
+              style={{ ...inputStyle, paddingTop: 2 }}
+            />
+          ) : (
+            <input
+              className="mk-input"
+              type={type}
+              placeholder={placeholder}
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
+              style={inputStyle}
+            />
+          )}
         </div>
-        {textarea ? (
-          <textarea
-            className="mk-textarea"
-            rows={4}
-            placeholder={placeholder}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
-            style={{ ...inputStyle, paddingTop: 2 }}
-          />
-        ) : (
-          <input
-            className="mk-input"
-            type={type}
-            placeholder={placeholder}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
-            style={inputStyle}
-          />
-        )}
       </div>
     </div>
   );
@@ -145,7 +148,7 @@ export function Contact() {
         style={{
           position: "relative",
           background: "linear-gradient(145deg, #2d0f05 0%, #5c1d0a 30%, #7c2d12 65%, #9a3412 100%)",
-          padding: "clamp(72px,9vw,110px) clamp(20px,7vw,80px) clamp(100px,14vw,160px)",
+          padding: "clamp(40px,9vw,110px) clamp(20px,7vw,80px) clamp(64px,14vw,160px)",
           overflow: "hidden",
         }}
       >
@@ -185,13 +188,10 @@ export function Contact() {
 
       {/* ── FORM CARD — straddles the transition ─────────────────── */}
       <div
+        className="mx-auto relative z-10 -mt-10 lg:-mt-24"
         style={{
           maxWidth: 1260,
-          margin: "0 auto",
           padding: "0 clamp(20px,7vw,80px)",
-          position: "relative",
-          zIndex: 10,
-          marginTop: "clamp(-80px,-10vw,-120px)",
         }}
       >
         <motion.div

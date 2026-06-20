@@ -4,15 +4,12 @@ import { motion } from "framer-motion";
 import { AboutScene } from "./AboutScene";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const VP   = { once: true, amount: 0.3 } as const;
+const VP   = { once: true, amount: 0.2 } as const;
 
 export function About() {
   return (
-    <section
-      className="relative bg-[#0a0a0a] overflow-hidden"
-      style={{ minHeight: "clamp(560px, 82vh, 860px)" }}
-    >
-      {/* Orange ambient glow left */}
+    <section className="relative bg-[#0a0a0a] overflow-hidden">
+      {/* Ambient orange glow */}
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"
@@ -22,24 +19,15 @@ export function About() {
         }}
       />
 
-      <div
-        className="relative z-10 flex flex-row items-stretch"
-        style={{ minHeight: "clamp(560px, 82vh, 860px)" }}
-      >
-        {/* ── LEFT — Earth panel ──────────────────────────── */}
-        <div
-          className="hidden lg:block relative shrink-0"
-          style={{ width: "clamp(340px, 44%, 580px)", alignSelf: "stretch" }}
-        >
-          <AboutScene />
-        </div>
+      {/* Layout: column on mobile (text → Earth), row on desktop (Earth | text) */}
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-stretch">
 
-        {/* ── RIGHT — text, min-w-0 prevents overflow ──────── */}
+        {/* Text — top on mobile, right on desktop */}
         <div
-          className="flex-1 min-w-0 flex flex-col justify-center"
+          className="flex-1 min-w-0 flex flex-col justify-center order-1 lg:order-2"
           style={{
             padding:
-              "clamp(56px,8vw,100px) clamp(28px,6vw,80px) clamp(56px,8vw,100px) clamp(20px,4vw,60px)",
+              "clamp(56px,8vw,100px) clamp(28px,6vw,80px) clamp(40px,5vw,72px) clamp(20px,4vw,60px)",
           }}
         >
           <motion.h2
@@ -83,6 +71,12 @@ export function About() {
             ))}
           </div>
         </div>
+
+        {/* Earth — below text on mobile, left on desktop */}
+        <div className="about-earth-panel shrink-0 order-2 lg:order-1">
+          <AboutScene />
+        </div>
+
       </div>
     </section>
   );

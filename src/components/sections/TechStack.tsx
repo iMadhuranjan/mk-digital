@@ -115,8 +115,8 @@ function MarqueeRow({ items, reverse }: { items: typeof ROW1; reverse?: boolean 
 export function TechStack() {
   return (
     <section
-      className="relative w-full overflow-hidden"
-      style={{ background: "#080808", paddingTop: "96px", paddingBottom: "108px" }}
+      className="relative w-full overflow-hidden pt-10 pb-10 md:pt-24 md:pb-28"
+      style={{ background: "#080808" }}
     >
       {/* Left / right fade masks */}
       <div

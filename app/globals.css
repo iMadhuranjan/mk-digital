@@ -211,6 +211,24 @@
   padding: 0;
 }
 
+/* ── About section Earth panel — responsive sizing ─────── */
+.about-earth-panel {
+  width: 100%;
+  /* Almost full viewport width, square-ish so the globe fills it */
+  height: clamp(340px, 92vw, 500px);
+  position: relative;
+  /* Side breathing room on mobile */
+  padding: 0 clamp(12px, 4vw, 20px);
+}
+@media (min-width: 1024px) {
+  .about-earth-panel {
+    width: clamp(340px, 44%, 580px);
+    height: auto;
+    align-self: stretch;
+    padding: 0;
+  }
+}
+
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
   html {
@@ -224,6 +242,49 @@
   }
   /* hide system cursor site-wide — CustomCursor renders instead */
   *, *::before, *::after { cursor: none !important; }
+}
+
+/* ── Contact form — light orange border + beam only when typing ── */
+.field-beam-outer {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: rgba(249,115,22,0.25);  /* plain light-orange border always */
+  transition: background 0.3s ease;
+}
+.field-beam-rotator {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent    0deg,
+    rgba(249,115,22,0.55) 28deg,
+    rgba(249,115,22,1.0)  52deg,
+    rgba(249,115,22,0.55) 76deg,
+    transparent   105deg
+  );
+  pointer-events: none;
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.35s ease;
+}
+/* Beam activates only when the field has content */
+.field-beam-outer:has(input:not(:placeholder-shown)) .field-beam-rotator,
+.field-beam-outer:has(textarea:not(:placeholder-shown)) .field-beam-rotator {
+  opacity: 1;
+  animation: field-beam-spin 1.6s linear infinite;
+}
+.field-beam-outer:has(input:not(:placeholder-shown)),
+.field-beam-outer:has(textarea:not(:placeholder-shown)) {
+  background: rgba(249,115,22,0.5);
+}
+@keyframes field-beam-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 /* Contact form spinner */

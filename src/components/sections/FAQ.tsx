@@ -213,7 +213,7 @@ export function FAQ() {
     <section
       style={{
         background: "#0a0a0a",
-        padding: "clamp(80px,10vw,140px) clamp(20px,7vw,96px)",
+        padding: "clamp(40px,10vw,140px) clamp(20px,7vw,96px)",
         position: "relative",
         overflow: "hidden",
       }}

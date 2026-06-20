@@ -86,7 +86,7 @@ export function WorldEvolving() {
       />
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center text-center w-full px-5 pt-28 md:pt-24">
+      <div className="relative z-10 flex flex-col items-center text-center w-full px-5 pt-10 md:pt-24">
 
         {/* Label */}
         <motion.p

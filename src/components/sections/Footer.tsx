@@ -193,7 +193,10 @@ export function Footer() {
       </motion.div>
 
       {/* ── Bottom bar ─────────────────────────────────── */}
-      <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", padding: "20px clamp(28px,8vw,120px)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10, position: "relative", zIndex: 1 }}>
+      <div
+        className="relative z-1 flex flex-col items-center gap-2 text-center md:flex-row md:justify-between md:text-left"
+        style={{ borderTop: "1px solid rgba(255,255,255,0.05)", padding: "20px clamp(28px,8vw,120px)" }}
+      >
         <p className="font-body" style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>
           © {new Date().getFullYear()} MK Digital. All rights reserved.
         </p>

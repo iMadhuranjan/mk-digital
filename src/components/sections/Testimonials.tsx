@@ -72,11 +72,10 @@ export function Testimonials() {
 
   return (
     <section
-      className="flex flex-col lg:flex-row lg:items-center"
+      className="flex flex-col lg:flex-row lg:items-center lg:min-h-[90vh]"
       style={{
         position: "relative",
         background: "#0a0a0a",
-        minHeight: "90vh",
         overflow: "hidden",
       }}
       onMouseEnter={() => setPaused(true)}
@@ -178,7 +177,7 @@ export function Testimonials() {
         className="relative flex flex-col w-full lg:min-h-[90vh] lg:justify-center"
         style={{
           maxWidth: "clamp(340px, 70%, 820px)",
-          padding: "40px clamp(20px,6vw,96px)",
+          padding: "clamp(40px,5vw,40px) clamp(20px,6vw,96px)",
         }}
       >
         {/* Section eyebrow */}
