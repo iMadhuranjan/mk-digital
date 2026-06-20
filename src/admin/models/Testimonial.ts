@@ -6,6 +6,7 @@ export interface ITestimonial extends Document {
   role: string;
   photo: string;
   accent: string;
+  sort_order: number;
   is_active: boolean;
   is_deleted: boolean;
   createdAt: Date;
@@ -19,6 +20,7 @@ const TestimonialSchema = new Schema<ITestimonial>(
     role: { type: String, required: true },
     photo: { type: String, default: "" },
     accent: { type: String, default: "#f97316" },
+    sort_order: { type: Number, default: 0 },
     is_active: { type: Boolean, default: true },
     is_deleted: { type: Boolean, default: false },
   },

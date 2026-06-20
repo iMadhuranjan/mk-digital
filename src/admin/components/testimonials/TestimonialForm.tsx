@@ -8,6 +8,7 @@ export interface TestimonialFormData {
   role: string;
   photo: string;
   accent: string;
+  sort_order: number;
   is_active: boolean;
 }
 
@@ -31,12 +32,13 @@ const inputClass = "h-11 w-full rounded-xl border border-gray-200 bg-white px-4 
 
 export default function TestimonialForm({ initial, onSubmit, submitLabel = "Save" }: Props) {
   const [form, setForm] = useState<TestimonialFormData>({
-    quote:     initial?.quote     ?? "",
-    name:      initial?.name      ?? "",
-    role:      initial?.role      ?? "",
-    photo:     initial?.photo     ?? "",
-    accent:    initial?.accent    ?? "#f97316",
-    is_active: initial?.is_active ?? true,
+    quote:      initial?.quote      ?? "",
+    name:       initial?.name       ?? "",
+    role:       initial?.role       ?? "",
+    photo:      initial?.photo      ?? "",
+    accent:     initial?.accent     ?? "#f97316",
+    sort_order: initial?.sort_order ?? 0,
+    is_active:  initial?.is_active  ?? true,
   });
   const [saving, setSaving]   = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -135,12 +137,22 @@ export default function TestimonialForm({ initial, onSubmit, submitLabel = "Save
         </div>
       </Field>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         <Field label="Accent Color">
           <div className="flex items-center gap-3">
             <input type="color" value={form.accent} onChange={(e) => set("accent", e.target.value)} className="h-11 w-14 cursor-pointer rounded-lg border border-gray-200 p-1" />
             <input type="text" value={form.accent} onChange={(e) => set("accent", e.target.value)} className={inputClass} />
           </div>
+        </Field>
+
+        <Field label="Sort Order" hint="Lower = shown first (1, 2, 3…)">
+          <input
+            type="number"
+            value={form.sort_order}
+            onChange={(e) => setForm((p) => ({ ...p, sort_order: Number(e.target.value) }))}
+            min={0}
+            className={inputClass}
+          />
         </Field>
 
         <Field label="Status">

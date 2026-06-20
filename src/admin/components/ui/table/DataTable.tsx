@@ -23,9 +23,11 @@ interface Props<T extends { _id?: string }> {
   emptyMessage?: string;
 }
 
+const DROPDOWN_HEIGHT = 148; // approximate height of 3-item menu
+
 function ThreeDotMenu<T>({ row, actions }: { row: T; actions: RowAction<T>[] }) {
-  const [open, setOpen] = useState(false);
-  const [pos, setPos]   = useState({ top: 0, right: 0 });
+  const [open, setOpen]     = useState(false);
+  const [style, setStyle]   = useState<React.CSSProperties>({});
   const btnRef  = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -43,8 +45,16 @@ function ThreeDotMenu<T>({ row, actions }: { row: T; actions: RowAction<T>[] }) 
 
   const handleOpen = () => {
     if (!btnRef.current) return;
-    const rect = btnRef.current.getBoundingClientRect();
-    setPos({ top: rect.bottom + 4, right: window.innerWidth - rect.right });
+    const rect  = btnRef.current.getBoundingClientRect();
+    const right = window.innerWidth - rect.right;
+    const spaceBelow = window.innerHeight - rect.bottom;
+
+    if (spaceBelow < DROPDOWN_HEIGHT) {
+      // Flip upward
+      setStyle({ position: "fixed", bottom: window.innerHeight - rect.top + 4, right, zIndex: 9999 });
+    } else {
+      setStyle({ position: "fixed", top: rect.bottom + 4, right, zIndex: 9999 });
+    }
     setOpen((p) => !p);
   };
 
@@ -67,7 +77,7 @@ function ThreeDotMenu<T>({ row, actions }: { row: T; actions: RowAction<T>[] }) 
       {open && (
         <div
           ref={menuRef}
-          style={{ position: "fixed", top: pos.top, right: pos.right, zIndex: 9999 }}
+          style={style}
           className="min-w-44 rounded-2xl border border-gray-100 bg-white p-1.5 shadow-xl shadow-gray-200/60"
         >
           {actions.map((action, i) => (
@@ -97,7 +107,7 @@ export function DataTable<T extends { _id?: string }>({
 }: Props<T>) {
   return (
     <div className="w-full overflow-x-auto">
-      <table className="w-full text-left">
+      <table className="w-full min-w-120 text-left">
         <thead>
           <tr className="border-b border-gray-100">
             {columns.map((col) => (

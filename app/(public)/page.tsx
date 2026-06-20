@@ -10,8 +10,11 @@ import { Testimonials } from "@/src/components/sections/Testimonials";
 import { FAQ } from "@/src/components/sections/FAQ";
 import { Contact } from "@/src/components/sections/Contact";
 import { Footer } from "@/src/components/sections/Footer";
+import { getActiveTestimonials } from "@/src/libs/getTestimonials";
 
-export default function Home() {
+export default async function Home() {
+  const testimonials = await getActiveTestimonials();
+
   return (
     <main className="bg-[#0a0a0a]">
       <Navbar />
@@ -22,7 +25,7 @@ export default function Home() {
       <div id="process"><Process /></div>
       <div id="worldevolving"><WorldEvolving /></div>
       <div id="techstack"><TechStack /></div>
-      <div id="testimonials"><Testimonials /></div>
+      <div id="testimonials"><Testimonials slides={testimonials} /></div>
       <div id="faq"><FAQ /></div>
       <div id="contact"><Contact /></div>
       <Footer />
