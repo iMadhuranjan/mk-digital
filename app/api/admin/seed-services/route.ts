@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { dbConnect } from "@/src/libs/dbConnect";
 import { ServicePage } from "@/src/admin/models/ServicePage";
+import { getAuthenticatedAdmin } from "@/src/admin/lib/adminAuth";
 
 const SERVICES = [
   /* ─────────────────────────────────────────────────────────
@@ -427,6 +428,8 @@ const SERVICES = [
 ];
 
 export async function POST() {
+  const auth = await getAuthenticatedAdmin();
+  if (!auth) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   await dbConnect();
 
   const results = [];

@@ -1,5 +1,6 @@
 import { dbConnect } from "@/src/libs/dbConnect";
 import { ProcessStep } from "@/src/admin/models/ProcessStep";
+import { getAuthenticatedAdmin } from "@/src/admin/lib/adminAuth";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET() {
@@ -11,6 +12,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await getAuthenticatedAdmin();
+  if (!auth) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   await dbConnect();
   const body = await req.json();
   const { title, subtitle, desc, extra_desc, tags, img, sort_order, is_active } = body;

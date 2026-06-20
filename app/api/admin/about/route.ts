@@ -1,5 +1,6 @@
 import { dbConnect } from "@/src/libs/dbConnect";
 import { AboutContent } from "@/src/admin/models/AboutContent";
+import { getAuthenticatedAdmin } from "@/src/admin/lib/adminAuth";
 import { NextRequest, NextResponse } from "next/server";
 
 const DEFAULT = {
@@ -17,6 +18,8 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
+  const auth = await getAuthenticatedAdmin();
+  if (!auth) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   await dbConnect();
   const body = await req.json();
   const { heading_white, heading_orange, paragraphs, cta_text, cta_link } = body;

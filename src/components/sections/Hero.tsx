@@ -199,7 +199,6 @@ export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: strin
             >
               <BeamBorder>
                 <motion.button
-                  onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
                   whileHover={{ backgroundColor: "#1e1e1e" }}
                   transition={{ duration: 0.2 }}
                   className="relative z-10 font-body inline-flex items-center justify-center gap-2 rounded-full text-white font-bold cursor-pointer px-5 py-3 text-[13px] sm:px-7 sm:py-3.5 sm:text-[14px]"

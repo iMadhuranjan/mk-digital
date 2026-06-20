@@ -48,7 +48,8 @@ export async function PATCH(req: NextRequest) {
     await admin.save();
   } catch (err: unknown) {
     if (typeof err === "object" && err !== null && "code" in err && (err as { code: number }).code === 11000) {
-      const key = Object.keys((err as { keyPattern: Record<string, unknown> }).keyPattern ?? {})[0] ?? "field";
+      const mongoErr = err as unknown as { keyPattern?: Record<string, unknown> };
+      const key = Object.keys(mongoErr.keyPattern ?? {})[0] ?? "field";
       return NextResponse.json({ error: `That ${key} is already taken.` }, { status: 409 });
     }
     throw err;

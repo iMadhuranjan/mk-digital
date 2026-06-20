@@ -26,6 +26,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 export default function ProjectsPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading]   = useState(true);
+  const [seeding, setSeeding]   = useState(false);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -53,6 +54,17 @@ export default function ProjectsPage() {
     });
   };
 
+  const runSeed = async () => {
+    if (!confirm("Add 4 sample projects? Your existing projects will NOT be touched.")) return;
+    setSeeding(true);
+    const res  = await fetch("/api/admin/seed-projects", { method: "POST" });
+    const data = await res.json();
+    const created = data.results?.filter((r: any) => r.status === "created").length ?? 0;
+    alert(`Done! ${created} sample project(s) added.`);
+    load();
+    setSeeding(false);
+  };
+
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
@@ -60,11 +72,22 @@ export default function ProjectsPage() {
           <h1 className="text-xl font-bold text-gray-900">Projects</h1>
           <p className="text-sm text-gray-400 mt-0.5">{projects.length} projects in portfolio</p>
         </div>
-        <Link href="/admin/projects/create"
-          className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-600 transition-colors">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Add Project
-        </Link>
+        <div className="flex items-center gap-2">
+          <button onClick={runSeed} disabled={seeding}
+            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50 transition-colors disabled:opacity-50 cursor-pointer">
+            {seeding ? (
+              <span className="h-3.5 w-3.5 rounded-full border-2 border-gray-400 border-t-transparent animate-spin" />
+            ) : (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            )}
+            Seed Samples
+          </button>
+          <Link href="/admin/projects/create"
+            className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-600 transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Project
+          </Link>
+        </div>
       </div>
 
       <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
@@ -88,7 +111,6 @@ export default function ProjectsPage() {
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Project</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Category</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Order</th>
                   <th className="px-4 py-3 w-28" />
                 </tr>
               </thead>
@@ -132,7 +154,6 @@ export default function ProjectsPage() {
                         )}
                       </button>
                     </td>
-                    <td className="px-4 py-3.5 text-sm text-gray-400">{p.order}</td>
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-1 justify-end">
                         <Link href={`/admin/projects/${p._id}/edit`}

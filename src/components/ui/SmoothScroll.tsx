@@ -26,8 +26,16 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     }
     rafId = requestAnimationFrame(raf);
 
+    // Stop/start Lenis when a modal opens/closes
+    const onModalOpen  = () => lenis.stop();
+    const onModalClose = () => lenis.start();
+    window.addEventListener("modal:open",  onModalOpen);
+    window.addEventListener("modal:close", onModalClose);
+
     return () => {
       cancelAnimationFrame(rafId);
+      window.removeEventListener("modal:open",  onModalOpen);
+      window.removeEventListener("modal:close", onModalClose);
       lenis.destroy();
       lenisRef.current = null;
     };
