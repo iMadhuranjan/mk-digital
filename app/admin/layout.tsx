@@ -2,6 +2,7 @@
 
 import "./admin.css";
 import "flatpickr/dist/flatpickr.css";
+import { usePathname } from "next/navigation";
 import { SidebarProvider } from "@/src/admin/context/SidebarContext";
 import { ThemeProvider } from "@/src/admin/context/ThemeContext";
 import { useSidebar } from "@/src/admin/context/SidebarContext";
@@ -32,6 +33,13 @@ function AdminShell({ children }: { children: React.ReactNode }) {
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isAuthPage = pathname.startsWith("/admin/signin");
+
+  if (isAuthPage) {
+    return <ThemeProvider>{children}</ThemeProvider>;
+  }
+
   return (
     <ThemeProvider>
       <SidebarProvider>
