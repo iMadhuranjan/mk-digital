@@ -6,8 +6,8 @@ export async function GET() {
   if (!admin) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const a = admin as { name: string; email: string; photo: string; role: string };
+  const a = admin as { name: string; username: string; email: string; photo: string; role: string };
   return NextResponse.json({
-    admin: { name: a.name, email: a.email, photo: a.photo, role: a.role },
+    admin: { name: a.name, username: a.username, email: a.email, photo: a.photo, role: a.role },
   });
 }

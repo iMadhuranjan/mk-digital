@@ -5,6 +5,7 @@ import "flatpickr/dist/flatpickr.css";
 import { usePathname } from "next/navigation";
 import { SidebarProvider } from "@/src/admin/context/SidebarContext";
 import { ThemeProvider } from "@/src/admin/context/ThemeContext";
+import { AdminUserProvider } from "@/src/admin/context/AdminUserContext";
 import { useSidebar } from "@/src/admin/context/SidebarContext";
 import AppHeader from "@/src/admin/layout/AppHeader";
 import AppSidebar from "@/src/admin/layout/AppSidebar";
@@ -42,9 +43,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <ThemeProvider>
-      <SidebarProvider>
-        <AdminShell>{children}</AdminShell>
-      </SidebarProvider>
+      <AdminUserProvider>
+        <SidebarProvider>
+          <AdminShell>{children}</AdminShell>
+        </SidebarProvider>
+      </AdminUserProvider>
     </ThemeProvider>
   );
 }

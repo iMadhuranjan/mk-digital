@@ -29,17 +29,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
     }
 
-    const passwordMatchesEnv = password.trim() === envPassword;
-    if (!passwordMatchesEnv) {
-      return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
-    }
-
     // Step 2: Check DB
     await dbConnect();
     let admin = await Admin.findOne({ email: envEmail });
 
     if (!admin) {
-      // First ever login — create the admin entry
+      // First ever login — verify against ENV password, then seed the DB entry
+      if (password.trim() !== envPassword) {
+        return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
+      }
       const hashedPassword = await bcrypt.hash(envPassword, 12);
       admin = await Admin.create({
         name:     "MK Admin",
@@ -50,7 +48,7 @@ export async function POST(req: NextRequest) {
         role:     "admin",
       });
     } else {
-      // Admin exists — verify stored password hash
+      // Admin exists — always verify against the DB hash so profile password changes work
       const passwordValid = await bcrypt.compare(password.trim(), admin.password);
       if (!passwordValid) {
         return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
