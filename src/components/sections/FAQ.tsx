@@ -2,46 +2,9 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import type { FAQItem } from "@/src/libs/getFAQs";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-const FAQS = [
-  {
-    q: "What services does MK Digital offer?",
-    a: "We specialize in web design & development, Shopify e-commerce, SEO & digital marketing, brand identity, and AI-powered solutions — everything your business needs to grow online, under one roof.",
-  },
-  {
-    q: "How long does a typical project take?",
-    a: "A standard website takes 2–4 weeks. Complex e-commerce or custom platforms typically take 4–8 weeks. We always provide a clear timeline upfront — no surprises, ever.",
-  },
-  {
-    q: "What does MK Digital charge for a website?",
-    a: "Our projects start from ₹25,000 for simple websites and scale with complexity. We offer flexible payment plans and 100% transparent pricing — zero hidden fees, guaranteed.",
-  },
-  {
-    q: "Do you work with international clients?",
-    a: "Absolutely. We work with clients across India, UAE, UK, USA, and beyond. All communication and delivery is handled seamlessly online — no disruption to quality or timelines.",
-  },
-  {
-    q: "Can you redesign my existing website?",
-    a: "Yes. We regularly take over existing websites, audit what's hurting conversions, and rebuild them to load faster and perform better — from day one.",
-  },
-  {
-    q: "Do you provide support after launch?",
-    a: "Every project includes a 30-day post-launch support window. We also offer monthly retainer packages for ongoing updates, SEO, and performance monitoring.",
-  },
-  {
-    q: "How do I get started with MK Digital?",
-    a: "Reach out via our contact form or WhatsApp. We'll schedule a free discovery call, understand your goals, and deliver a custom proposal within 24 hours.",
-  },
-  {
-    q: "What sets MK Digital apart from other agencies?",
-    a: "We blend deep technical skill with genuine business understanding. Every project is custom-built — no templates, no shortcuts. Our success is measured by your results.",
-  },
-];
-
-const COL_A = FAQS.slice(0, 4);
-const COL_B = FAQS.slice(4, 8);
 
 function PlusIcon({ isOpen }: { isOpen: boolean }) {
   return (
@@ -69,14 +32,14 @@ function PlusIcon({ isOpen }: { isOpen: boolean }) {
   );
 }
 
-function FAQItem({
+function FAQRow({
   item,
   globalIndex,
   colIndex,
   isOpen,
   onClick,
 }: {
-  item: { q: string; a: string };
+  item: FAQItem;
   globalIndex: number;
   colIndex: number;
   isOpen: boolean;
@@ -167,7 +130,7 @@ function FAQItem({
               transition: "color 0.22s ease",
             }}
           >
-            {item.q}
+            {item.question}
           </p>
 
           <PlusIcon isOpen={isOpen} />
@@ -195,7 +158,7 @@ function FAQItem({
                   paddingRight: 4,
                 }}
               >
-                {item.a}
+                {item.answer}
               </p>
             </motion.div>
           )}
@@ -205,9 +168,13 @@ function FAQItem({
   );
 }
 
-export function FAQ() {
-  const [open, setOpen] = useState<number | null>(null);
-  const toggle = (i: number) => setOpen(open === i ? null : i);
+export function FAQ({ faqs }: { faqs: FAQItem[] }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const toggle = (id: string) => setOpen(open === id ? null : id);
+
+  const half  = Math.ceil(faqs.length / 2);
+  const colA  = faqs.slice(0, half);
+  const colB  = faqs.slice(half);
 
   return (
     <section
@@ -218,89 +185,47 @@ export function FAQ() {
         overflow: "hidden",
       }}
     >
-      {/* Ambient top glow */}
-      <div
-        aria-hidden
-        style={{
-          position: "absolute",
-          top: "5%",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "65%",
-          height: "55%",
-          background: "radial-gradient(ellipse at 50% 20%, rgba(249,115,22,0.05) 0%, transparent 65%)",
-          filter: "blur(48px)",
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      />
+      {/* Ambient glow */}
+      <div aria-hidden style={{
+        position: "absolute", top: "5%", left: "50%", transform: "translateX(-50%)",
+        width: "65%", height: "55%",
+        background: "radial-gradient(ellipse at 50% 20%, rgba(249,115,22,0.05) 0%, transparent 65%)",
+        filter: "blur(48px)", pointerEvents: "none", zIndex: 0,
+      }} />
 
       <div style={{ maxWidth: 1260, margin: "0 auto", position: "relative", zIndex: 1 }}>
-
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.62, ease: EASE }}
+          initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.62, ease: EASE }}
           style={{ textAlign: "center", marginBottom: "clamp(40px,6.5vw,80px)" }}
         >
-          <p
-            className="font-body uppercase"
-            style={{ fontSize: 9, letterSpacing: "0.38em", color: "rgba(255,255,255,0.28)", marginBottom: 16 }}
-          >
+          <p className="font-body uppercase"
+            style={{ fontSize: 9, letterSpacing: "0.38em", color: "rgba(255,255,255,0.28)", marginBottom: 16 }}>
             Frequently Asked
           </p>
-
-          <h2
-            className="font-heading font-black leading-[1.06] tracking-tight"
-            style={{ fontSize: "clamp(1.9rem,5vw,4.8rem)" }}
-          >
-            <span style={{ color: "#fff" }}>Got questions?</span>
-            <br />
-            <span
-              style={{
-                background: "linear-gradient(135deg, #fb923c 0%, #f97316 55%, #ea580c 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
+          <h2 className="font-heading font-black leading-[1.06] tracking-tight"
+            style={{ fontSize: "clamp(1.9rem,5vw,4.8rem)" }}>
+            <span style={{ color: "#fff" }}>Got questions?</span><br />
+            <span style={{ background: "linear-gradient(135deg, #fb923c 0%, #f97316 55%, #ea580c 100%)",
+              WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
               We&apos;ve got answers.
             </span>
           </h2>
         </motion.div>
 
-        {/* Two-column grid — 1 col mobile, 2 cols desktop */}
-        <div
-          className="grid grid-cols-1 lg:grid-cols-2"
-          style={{
-            gap: "0 clamp(10px,2.5vw,36px)",
-            alignItems: "start",
-          }}
-        >
+        {/* Two-column grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2" style={{ gap: "0 clamp(10px,2.5vw,36px)", alignItems: "start" }}>
           <div>
-            {COL_A.map((item, i) => (
-              <FAQItem
-                key={i}
-                item={item}
-                globalIndex={i}
-                colIndex={i}
-                isOpen={open === i}
-                onClick={() => toggle(i)}
-              />
+            {colA.map((item, i) => (
+              <FAQRow key={item._id} item={item} globalIndex={i} colIndex={i}
+                isOpen={open === item._id} onClick={() => toggle(item._id)} />
             ))}
           </div>
           <div>
-            {COL_B.map((item, i) => (
-              <FAQItem
-                key={i + 4}
-                item={item}
-                globalIndex={i + 4}
-                colIndex={i}
-                isOpen={open === i + 4}
-                onClick={() => toggle(i + 4)}
-              />
+            {colB.map((item, i) => (
+              <FAQRow key={item._id} item={item} globalIndex={half + i} colIndex={i}
+                isOpen={open === item._id} onClick={() => toggle(item._id)} />
             ))}
           </div>
         </div>

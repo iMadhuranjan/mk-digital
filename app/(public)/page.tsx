@@ -11,9 +11,13 @@ import { FAQ } from "@/src/components/sections/FAQ";
 import { Contact } from "@/src/components/sections/Contact";
 import { Footer } from "@/src/components/sections/Footer";
 import { getActiveTestimonials } from "@/src/libs/getTestimonials";
+import { getActiveFAQs } from "@/src/libs/getFAQs";
 
 export default async function Home() {
-  const testimonials = await getActiveTestimonials();
+  const [testimonials, faqs] = await Promise.all([
+    getActiveTestimonials(),
+    getActiveFAQs(),
+  ]);
 
   return (
     <main className="bg-[#0a0a0a]">
@@ -26,7 +30,7 @@ export default async function Home() {
       <div id="worldevolving"><WorldEvolving /></div>
       <div id="techstack"><TechStack /></div>
       <div id="testimonials"><Testimonials slides={testimonials} /></div>
-      <div id="faq"><FAQ /></div>
+      <div id="faq"><FAQ faqs={faqs} /></div>
       <div id="contact"><Contact /></div>
       <Footer />
     </main>
