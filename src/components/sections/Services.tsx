@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import type { ServiceItem } from "@/src/libs/getServices";
 
@@ -25,8 +26,17 @@ function ServiceIcon({ icon }: { icon: string }) {
 }
 
 /* ── Beam border button ──────────────────────────────────── */
-function LearnMoreBtn() {
-  return (
+function LearnMoreBtn({ link }: { link: string }) {
+  const inner = (
+    <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-body text-[12px] tracking-[0.04em] text-[#f97316] bg-[#0c0c0c]">
+      Learn More
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+        <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+
+  const wrap = (children: React.ReactNode) => (
     <motion.div
       className="btn-beam self-start mt-6 p-px rounded-full inline-block"
       whileHover={{ scale: 1.12 }}
@@ -42,21 +52,19 @@ function LearnMoreBtn() {
         el.classList.add("btn-beam");
       }}
     >
-      <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-body text-[12px] tracking-[0.04em] text-[#f97316] bg-[#0c0c0c]">
-        Learn More
-        <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
-          <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
+      {children}
     </motion.div>
   );
+
+  if (link) return wrap(<Link href={link}>{inner}</Link>);
+  return wrap(inner);
 }
 
 /* ── Glass tilt card ─────────────────────────────────────── */
 function TiltCard({
-  title, desc, features, icon, index,
+  title, desc, features, icon, link, index,
 }: {
-  title: string; desc: string; features: string[]; icon: string; index: number;
+  title: string; desc: string; features: string[]; icon: string; link: string; index: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const num = String(index + 1).padStart(2, "0");
@@ -169,7 +177,7 @@ function TiltCard({
             ))}
           </ul>
 
-          <LearnMoreBtn />
+          <LearnMoreBtn link={link} />
         </div>
       </div>
     </motion.div>
@@ -222,7 +230,7 @@ export function Services({ services }: { services: ServiceItem[] }) {
           viewport={VP}
         >
           {services.map((s: ServiceItem, i: number) => (
-            <TiltCard key={s._id} title={s.title} desc={s.desc} features={s.features} icon={s.icon} index={i} />
+            <TiltCard key={s._id} title={s.title} desc={s.desc} features={s.features} icon={s.icon} link={s.link} index={i} />
           ))}
         </motion.div>
       </div>

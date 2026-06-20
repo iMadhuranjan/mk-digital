@@ -8,6 +8,7 @@ export interface ServiceItem {
   desc: string;
   features: string[];
   icon: string;
+  link: string;
   sort_order: number;
 }
 
@@ -16,7 +17,7 @@ export async function getActiveServices(): Promise<ServiceItem[]> {
   await dbConnect();
   const docs = await Service.find({ is_active: true, is_deleted: false })
     .sort({ sort_order: 1, createdAt: 1 })
-    .select("title desc features icon sort_order")
+    .select("title desc features icon link sort_order")
     .lean();
 
   return docs.map((d: any) => ({
@@ -25,6 +26,7 @@ export async function getActiveServices(): Promise<ServiceItem[]> {
     desc:       d.desc,
     features:   d.features ?? [],
     icon:       d.icon ?? "",
+    link:       d.link ?? "",
     sort_order: d.sort_order ?? 0,
   }));
 }

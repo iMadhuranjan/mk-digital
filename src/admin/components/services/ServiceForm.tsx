@@ -7,6 +7,7 @@ export interface ServiceFormData {
   desc: string;
   features: string[];
   icon: string;
+  link: string;
   sort_order: number;
   is_active: boolean;
 }
@@ -52,6 +53,7 @@ export default function ServiceForm({ initial, onSubmit, submitLabel = "Save" }:
     desc:       initial?.desc       ?? "",
     features:   initial?.features   ?? [""],
     icon:       initial?.icon       ?? "",
+    link:       initial?.link       ?? "",
     sort_order: initial?.sort_order ?? 0,
     is_active:  initial?.is_active  ?? true,
   });
@@ -123,6 +125,11 @@ export default function ServiceForm({ initial, onSubmit, submitLabel = "Save" }:
             onChange={(e) => set("sort_order", Number(e.target.value))} className={inputClass} />
         </Field>
       </div>
+
+      <Field label="Page Link" hint="e.g. /services/web-design — opens on Learn More click (same page, no reload)">
+        <input type="text" value={form.link} onChange={(e) => set("link", e.target.value)}
+          placeholder="/services/web-design" className={inputClass} />
+      </Field>
 
       <Field label="Description *">
         <textarea value={form.desc} onChange={(e) => set("desc", e.target.value)} rows={3}

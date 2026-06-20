@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   if (!auth) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   await dbConnect();
-  const { title, desc, features, icon, sort_order, is_active } = await req.json();
+  const { title, desc, features, icon, link, sort_order, is_active } = await req.json();
 
   if (!title?.trim() || !desc?.trim()) {
     return NextResponse.json({ error: "Title and description are required" }, { status: 400 });
@@ -27,6 +27,7 @@ export async function POST(req: NextRequest) {
     title, desc,
     features: Array.isArray(features) ? features.filter(Boolean) : [],
     icon: icon ?? "",
+    link: link ?? "",
     sort_order: sort_order ?? 0,
     is_active,
   });

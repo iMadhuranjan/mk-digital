@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
   motion,
-  animate,
   useMotionValue,
   useSpring,
   useScroll,
@@ -13,6 +12,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import { ArrowDown } from "lucide-react";
 import DarkVeil from "@/src/components/ui/DarkVeil";
+import { MobileStats } from "@/src/components/ui/MobileStats";
 import type { HeroData } from "@/src/libs/getHero";
 
 /* ── SplitText (desktop one-liner) ──────────────────────── */
@@ -58,51 +58,6 @@ function useMagnetic() {
   }
   function onLeave() { x.set(0); y.set(0); }
   return { ref, sx, sy, onMove, onLeave };
-}
-
-/* ── Mobile stat count-up ────────────────────────────────── */
-function StatCount({ to, suffix = "+" }: { to: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const ctrl = animate(0, to, {
-      duration: 1.8,
-      ease: "easeOut",
-      onUpdate(v) { node.textContent = Math.round(v) + suffix; },
-    });
-    return () => ctrl.stop();
-  }, [to, suffix]);
-  return <span ref={ref}>0{suffix}</span>;
-}
-
-function MobileStats({ stats }: { stats: HeroData["stats"] }) {
-  const items = stats.map((s) => ({ to: s.value, suffix: s.suffix, label: s.label }));
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: 1.3, ease: [0.22, 1, 0.36, 1] }}
-      className="md:hidden pt-11 flex items-start"
-    >
-      {items.map(({ to, suffix, label }, i) => (
-        <motion.div
-          key={label}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 1.4 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="flex-1 flex flex-col"
-        >
-          <span className="font-heading font-black text-white text-[1.75rem] leading-none">
-            <StatCount to={to} suffix={suffix} />
-          </span>
-          <span className="font-body text-[#555] text-[11px] mt-1.5 leading-tight tracking-wide uppercase">
-            {label}
-          </span>
-        </motion.div>
-      ))}
-    </motion.div>
-  );
 }
 
 /* ── BeamBorder ──────────────────────────────────────────── */
