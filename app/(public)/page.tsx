@@ -20,9 +20,11 @@ import { getTechStack } from "@/src/libs/getTechStack";
 import { getActiveClientLogos } from "@/src/libs/getClientLogos";
 import { getHero } from "@/src/libs/getHero";
 import { getGeneralSettings } from "@/src/libs/getGeneralSettings";
+import { getProjects } from "@/src/libs/getProjects";
+import { WorkSection } from "@/src/components/sections/WorkSection";
 
 export default async function Home() {
-  const [testimonials, faqs, services, processSteps, about, techStack, clientLogos, hero, settings] =
+  const [testimonials, faqs, services, processSteps, about, techStack, clientLogos, hero, settings, allProjects] =
     await Promise.all([
       getActiveTestimonials(),
       getActiveFAQs(),
@@ -33,7 +35,10 @@ export default async function Home() {
       getActiveClientLogos(),
       getHero(),
       getGeneralSettings(),
+      getProjects(),
     ]);
+
+  const featuredProjects = allProjects.filter((p) => p.is_featured).slice(0, 3);
 
   return (
     <main className="bg-[#0a0a0a]">
@@ -42,6 +47,7 @@ export default async function Home() {
       <ClientLogos clients={clientLogos} />
       <div id="about"><About about={about} /></div>
       <div id="services"><Services services={services} /></div>
+      <div id="work"><WorkSection projects={featuredProjects} /></div>
       <div id="process"><Process steps={processSteps} /></div>
       <div id="worldevolving"><WorldEvolving /></div>
       <div id="techstack"><TechStack row1={techStack.row1} row2={techStack.row2} /></div>

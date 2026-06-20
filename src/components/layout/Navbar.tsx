@@ -168,11 +168,11 @@ export function Navbar({ whatsapp = "" }: { whatsapp?: string }) {
             mixBlendMode="screen"
             className="glass-surface--nav"
             style={{
-              border: scrolled ? "1px solid rgba(249,115,22,0.22)" : "1px solid rgba(255,255,255,0.12)",
+              border: scrolled ? "1px solid rgba(249,115,22,0.45)" : "1px solid rgba(255,255,255,0.13)",
               boxShadow: scrolled
-                ? "0 0 0 1px rgba(249,115,22,0.06), 0 16px 48px rgba(0,0,0,0.6)"
+                ? "0 0 0 1px rgba(249,115,22,0.08), 0 0 24px rgba(249,115,22,0.18), 0 16px 48px rgba(0,0,0,0.7)"
                 : "0 16px 48px rgba(0,0,0,0.5)",
-              transition: "border-color 0.3s ease, box-shadow 0.3s ease",
+              transition: "border-color 0.35s ease, box-shadow 0.35s ease",
             }}
           >
             <div className="flex items-center gap-3 md:gap-8 whitespace-nowrap px-4 py-2.5 md:px-10 md:py-3 w-full">
@@ -245,15 +245,30 @@ export function Navbar({ whatsapp = "" }: { whatsapp?: string }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 flex flex-col overflow-hidden"
+            className="fixed inset-0 z-[9998] flex flex-col overflow-hidden"
             style={{ background: "rgba(6,6,6,0.97)", backdropFilter: "blur(24px)" }}
           >
             {/* Subtle orange glow top-left */}
             <div className="absolute top-0 left-0 w-64 h-64 pointer-events-none"
-              style={{ background: "radial-gradient(circle at 0% 0%, rgba(249,115,22,0.07) 0%, transparent 65%)" }} />
+              style={{ background: "radial-gradient(circle at 0% 0%, rgba(249,115,22,0.09) 0%, transparent 65%)" }} />
 
-            {/* Spacer for navbar */}
-            <div className="h-24 shrink-0" />
+            {/* Top bar — logo + always-visible close button */}
+            <div className="flex items-center justify-between px-5 pt-5 pb-2 shrink-0">
+              <span className="font-heading font-black tracking-tight text-[19px] select-none">
+                <span className="text-[#f97316]">MK</span>
+                <span className="text-white">Digital</span>
+              </span>
+              <motion.button
+                onClick={() => setMobileOpen(false)}
+                whileTap={{ scale: 0.9 }}
+                className="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer"
+                style={{ background: "#1a1a1a", border: "1px solid rgba(249,115,22,0.35)" }}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="2.2" strokeLinecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </motion.button>
+            </div>
 
             {/* Nav items */}
             <div className="flex-1 flex flex-col justify-center px-7 gap-0">
