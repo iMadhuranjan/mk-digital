@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { dbConnect } from "@/src/libs/dbConnect";
 import { Project } from "@/src/admin/models/Project";
+import { getAuthenticatedAdmin } from "@/src/admin/lib/adminAuth";
 
 /* ─────────────────────────────────────────────────────────────
    Sample projects — shows the PROPER way to add a project.
@@ -98,6 +99,8 @@ const SAMPLE_PROJECTS = [
 ];
 
 export async function POST() {
+  const auth = await getAuthenticatedAdmin();
+  if (!auth) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   await dbConnect();
   const results = [];
 

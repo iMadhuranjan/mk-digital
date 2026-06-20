@@ -1,5 +1,6 @@
 import { dbConnect } from "@/src/libs/dbConnect";
 import { HeroContent } from "@/src/admin/models/HeroContent";
+import { getAuthenticatedAdmin } from "@/src/admin/lib/adminAuth";
 import { NextRequest, NextResponse } from "next/server";
 
 const DEFAULTS = {
@@ -25,6 +26,8 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
+  const auth = await getAuthenticatedAdmin();
+  if (!auth) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   await dbConnect();
   const body = await req.json();
   const hero = await HeroContent.findOneAndUpdate(

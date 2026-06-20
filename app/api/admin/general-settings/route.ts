@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbConnect } from "@/src/libs/dbConnect";
 import { GeneralSettings } from "@/src/admin/models/GeneralSettings";
+import { getAuthenticatedAdmin } from "@/src/admin/lib/adminAuth";
 
 export async function GET() {
   await dbConnect();
@@ -9,6 +10,8 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
+  const auth = await getAuthenticatedAdmin();
+  if (!auth) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   await dbConnect();
   const body = await req.json();
   const allowed = ["phone","email","address","whatsapp","instagram","linkedin","facebook","twitter","youtube"];

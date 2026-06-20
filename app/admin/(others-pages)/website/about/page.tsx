@@ -96,18 +96,6 @@ export default function AboutAdminPage() {
 
       <form onSubmit={handleSubmit} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-xs space-y-6">
 
-        {/* Heading preview */}
-        <div className="rounded-2xl bg-gray-950 px-10 py-16">
-          <p className="text-xs uppercase tracking-widest text-white/25 mb-3 font-semibold">Live Preview</p>
-          <p
-            className="font-heading font-black leading-[1.04]"
-            style={{ fontSize: "clamp(2.4rem, 5vw, 4.5rem)", letterSpacing: "0.02em", wordSpacing: "0.06em" }}
-          >
-            <span className="text-white">{(form.heading_white || "Who We").trim()}{" "}</span>
-            <span style={{ color: "#f97316" }}>{form.heading_orange || "Are."}</span>
-          </p>
-        </div>
-
         {/* Heading fields */}
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Heading</p>

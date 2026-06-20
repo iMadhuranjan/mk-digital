@@ -102,57 +102,11 @@ export default function HeroAdminPage() {
     </div>
   );
 
-  /* Inline preview */
-  const line1Words = form.headline_line1.split(" ");
-  const line2Words = form.headline_line2.split(" ");
-
   return (
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-bold text-gray-900">Hero Section</h1>
         <p className="text-sm text-gray-400 mt-0.5">Edit the main homepage hero content.</p>
-      </div>
-
-      {/* Preview */}
-      <div className="rounded-2xl overflow-hidden" style={{ background: "#0a0a0a" }}>
-        <div className="px-8 py-10">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 mb-5 rounded-full px-3.5 py-1"
-            style={{ background: "rgba(249,115,22,0.06)", border: "1px solid rgba(249,115,22,0.18)", fontSize: 9, letterSpacing: "0.14em", color: "#f97316" }}>
-            {form.badge}
-          </div>
-          {/* Headline */}
-          <h2 className="font-heading font-black leading-[1.04] mb-4" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}>
-            <span className="block">
-              {line1Words.map((w, i) => (
-                <span key={i} className={`mr-[0.16em] ${w === form.headline_orange_word ? "text-[#f97316]" : "text-white"}`}>{w}</span>
-              ))}
-            </span>
-            <span className="block text-white">{form.headline_line2}</span>
-          </h2>
-          {/* Subtext */}
-          <p className="text-sm mb-6 max-w-xl" style={{ color: "#c0c0c2", lineHeight: 1.72 }}>{form.subtext}</p>
-          {/* Buttons */}
-          <div className="flex items-center gap-3 flex-wrap mb-6">
-            <span className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white"
-              style={{ background: "#131313", border: "1px solid rgba(255,255,255,0.2)" }}>
-              {form.primary_btn_label}
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
-              style={{ background: "#131313", border: "1px solid rgba(255,255,255,0.2)" }}>
-              <span style={{ color: "#25D366" }}>●</span> WhatsApp Us
-            </span>
-          </div>
-          {/* Stats */}
-          <div className="flex items-start gap-8">
-            {form.stats.map((s, i) => (
-              <div key={i} className="flex flex-col">
-                <span className="font-heading font-black text-white text-2xl leading-none">{s.value}{s.suffix}</span>
-                <span className="text-[#555] text-[10px] mt-1 uppercase tracking-wide">{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
 
       <form onSubmit={handleSubmit} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-xs space-y-7">

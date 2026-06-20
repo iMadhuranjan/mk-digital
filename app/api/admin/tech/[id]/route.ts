@@ -1,5 +1,6 @@
 import { dbConnect } from "@/src/libs/dbConnect";
 import { TechItem } from "@/src/admin/models/TechItem";
+import { getAuthenticatedAdmin } from "@/src/admin/lib/adminAuth";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -11,6 +12,8 @@ export async function GET(_: NextRequest, { params }: { params: Promise<{ id: st
 }
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const auth = await getAuthenticatedAdmin();
+  if (!auth) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await params;
   await dbConnect();
   const body = await req.json();
@@ -31,6 +34,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 }
 
 export async function DELETE(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const auth = await getAuthenticatedAdmin();
+  if (!auth) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await params;
   await dbConnect();
   await TechItem.findByIdAndUpdate(id, { is_deleted: true });
