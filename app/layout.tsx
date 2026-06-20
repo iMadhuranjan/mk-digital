@@ -13,7 +13,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className="font-body antialiased cursor-none">
+      <body className="font-body antialiased">
         <CustomCursor />
         <SmoothScroll>{children}</SmoothScroll>
       </body>

@@ -240,8 +240,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  /* hide system cursor site-wide — CustomCursor renders instead */
-  *, *::before, *::after { cursor: none !important; }
 }
 
 /* ── Contact form — light orange border + beam only when typing ── */

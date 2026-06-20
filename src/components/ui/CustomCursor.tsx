@@ -1,10 +1,28 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 export function CustomCursor() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin")) return null;
   const dotRef  = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Hide the native cursor on the public site
+    document.documentElement.style.cursor = "none";
+    document.body.style.cursor = "none";
+    const hideStyle = document.createElement("style");
+    hideStyle.id = "public-cursor-none";
+    hideStyle.textContent = "*, *::before, *::after { cursor: none !important; }";
+    document.head.appendChild(hideStyle);
+    return () => {
+      document.documentElement.style.cursor = "";
+      document.body.style.cursor = "";
+      document.getElementById("public-cursor-none")?.remove();
+    };
+  }, []);
 
   useEffect(() => {
     const mouse = { x: -200, y: -200 };
