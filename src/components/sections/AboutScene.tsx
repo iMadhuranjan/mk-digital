@@ -178,17 +178,23 @@ function init(el: HTMLDivElement): () => void {
 
       scene.add(earth);
 
-      /* Cloud layer (loads when the file is present) */
-      const cloudTex = tl.load(TEX_CLOUDS);
-      cloudTex.colorSpace = THREE.SRGBColorSpace;
-      clouds = new THREE.Mesh(
-        new THREE.SphereGeometry((1.7 / 2) * 1.018, 64, 64),
-        new THREE.MeshStandardMaterial({
-          map: cloudTex, transparent: true, opacity: 0.35, depthWrite: false,
-          roughness: 1, metalness: 0,
-        })
+      /* Cloud layer — only added if the texture file actually exists */
+      tl.load(
+        TEX_CLOUDS,
+        (cloudTex) => {
+          cloudTex.colorSpace = THREE.SRGBColorSpace;
+          clouds = new THREE.Mesh(
+            new THREE.SphereGeometry((1.7 / 2) * 1.018, 32, 32),
+            new THREE.MeshStandardMaterial({
+              map: cloudTex, transparent: true, opacity: 0.35, depthWrite: false,
+              roughness: 1, metalness: 0,
+            })
+          );
+          scene.add(clouds);
+        },
+        undefined,
+        () => { /* texture missing — skip cloud layer silently */ }
       );
-      scene.add(clouds);
 
       if (gltf.animations.length) {
         const mixer = new THREE.AnimationMixer(earth);

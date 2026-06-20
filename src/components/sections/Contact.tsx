@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -129,15 +129,50 @@ const TRUST = [
 
 export function Contact() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
   const [hov, setHov] = useState(false);
+  const hpRef = useRef<HTMLInputElement>(null);
   const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [utms, setUtms] = useState({ utm_source: "", utm_medium: "", utm_campaign: "", utm_term: "", utm_content: "" });
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    setUtms({
+      utm_source: p.get("utm_source") ?? "",
+      utm_medium: p.get("utm_medium") ?? "",
+      utm_campaign: p.get("utm_campaign") ?? "",
+      utm_term: p.get("utm_term") ?? "",
+      utm_content: p.get("utm_content") ?? "",
+    });
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
+    if (!form.name.trim() || !form.email.trim()) return;
     setStatus("sending");
-    setTimeout(() => setStatus("sent"), 1600);
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          _hp: hpRef.current?.value ?? "",
+          source: "homepage-contact",
+          referrer: document.referrer,
+          ...utms,
+        }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        throw new Error(d.error ?? "Something went wrong. Please try again.");
+      }
+      setStatus("sent");
+    } catch (err: any) {
+      setStatus("error");
+      setErrorMsg(err?.message ?? "Something went wrong. Please try again.");
+    }
   };
 
   return (
@@ -381,6 +416,11 @@ export function Contact() {
                     onSubmit={handleSubmit}
                     style={{ display: "flex", flexDirection: "column", gap: 20 }}
                   >
+                    {/* Honeypot — off-screen, bots fill it, humans don't */}
+                    <div style={{ position: "absolute", left: "-9999px", height: 0, overflow: "hidden" }} aria-hidden="true">
+                      <input ref={hpRef} type="text" name="_hp" tabIndex={-1} autoComplete="off" />
+                    </div>
+
                     {/* Name + Email row */}
                     <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 16 }}>
                       <Field label="Your name" placeholder="e.g. Raj Sharma" value={form.name} onChange={set("name")} iconPath={ICONS.user} />
@@ -459,6 +499,29 @@ export function Contact() {
                         </button>
                       </motion.div>
                     </div>
+
+                    {/* Error message */}
+                    {status === "error" && errorMsg && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, ease: EASE }}
+                        style={{
+                          display: "flex", alignItems: "center", gap: 10,
+                          background: "rgba(239,68,68,0.08)",
+                          border: "1px solid rgba(239,68,68,0.25)",
+                          borderRadius: 12,
+                          padding: "12px 16px",
+                        }}
+                      >
+                        <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth={2} strokeLinecap="round" style={{ flexShrink: 0 }}>
+                          <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <span className="font-body" style={{ fontSize: 13, color: "rgba(239,68,68,0.9)", lineHeight: 1.5 }}>
+                          {errorMsg}
+                        </span>
+                      </motion.div>
+                    )}
 
                   </motion.form>
                 )}

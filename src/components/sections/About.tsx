@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { AboutScene } from "./AboutScene";
 import type { AboutData } from "@/src/libs/getAbout";
 
@@ -8,8 +9,12 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const VP   = { once: true, amount: 0.2 } as const;
 
 export function About({ about }: { about: AboutData }) {
+  const ref = useRef<HTMLElement>(null);
+  // Mount the 3D Earth once when section first enters viewport — avoids loading during Hero
+  const sceneReady = useInView(ref, { once: true, amount: 0.05 });
+
   return (
-    <section className="relative bg-[#0a0a0a] overflow-hidden">
+    <section ref={ref} className="relative bg-[#0a0a0a] overflow-hidden">
       {/* Ambient orange glow */}
       <div
         aria-hidden
@@ -80,9 +85,9 @@ export function About({ about }: { about: AboutData }) {
           </div>
         </div>
 
-        {/* Earth — below text on mobile, left on desktop */}
+        {/* Earth — only mounted once section is visible */}
         <div className="about-earth-panel shrink-0 order-2 lg:order-1">
-          <AboutScene />
+          {sceneReady && <AboutScene />}
         </div>
 
       </div>

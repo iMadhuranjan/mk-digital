@@ -20,6 +20,7 @@ import { getTechStack } from "@/src/libs/getTechStack";
 import { getActiveClientLogos } from "@/src/libs/getClientLogos";
 import { getHero } from "@/src/libs/getHero";
 import { getPageOrder } from "@/src/libs/getPageOrder";
+import { WhatsAppFloat } from "@/src/components/ui/WhatsAppFloat";
 
 export default async function Home() {
   const [testimonials, faqs, services, processSteps, about, techStack, clientLogos, hero, sectionOrder] =
@@ -49,12 +50,15 @@ export default async function Home() {
   };
 
   return (
-    <main className="bg-[#0a0a0a]">
-      <Navbar />
-      {sectionOrder.map((key) =>
-        SECTIONS[key] ? <React.Fragment key={key}>{SECTIONS[key]}</React.Fragment> : null
-      )}
-      <Footer />
-    </main>
+    <>
+      <main className="bg-[#0a0a0a]">
+        <Navbar />
+        {sectionOrder.map((key) =>
+          SECTIONS[key] ? <React.Fragment key={key}>{SECTIONS[key]}</React.Fragment> : null
+        )}
+        <Footer />
+      </main>
+      <WhatsAppFloat href={hero.whatsapp_link} />
+    </>
   );
 }
