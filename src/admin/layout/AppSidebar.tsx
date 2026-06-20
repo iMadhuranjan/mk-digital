@@ -34,10 +34,10 @@ const navItems: NavItem[] = [
     ),
     name: "Website",
     subItems: [
-      { name: "Services",     path: "/website/services" },
-      { name: "Testimonials", path: "/website/testimonials" },
-      { name: "FAQ",          path: "/website/faq" },
-      { name: "Enquiries",    path: "/website/enquiries" },
+      { name: "Services",     path: "/admin/website/services" },
+      { name: "Testimonials", path: "/admin/website/testimonials" },
+      { name: "FAQ",          path: "/admin/website/faq" },
+      { name: "Enquiries",    path: "/admin/website/enquiries" },
     ],
   },
 ];
@@ -132,18 +132,18 @@ const AppSidebar: React.FC = () => {
                     <Link
                       href={subItem.path}
                       className={`menu-dropdown-item ${
-                        isActive(subItem.path)
+                        isActiveGroup(subItem.path)
                           ? "menu-dropdown-item-active"
                           : "menu-dropdown-item-inactive"
                       }`}
                     >
-                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isActive(subItem.path) ? "bg-brand-500" : "bg-gray-400"}`} />
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isActiveGroup(subItem.path) ? "bg-brand-500" : "bg-gray-400"}`} />
                       {subItem.name}
                       <span className="flex items-center gap-1 ml-auto">
                         {subItem.new && (
                           <span
                             className={`ml-auto ${
-                              isActive(subItem.path)
+                              isActiveGroup(subItem.path)
                                 ? "menu-dropdown-badge-active"
                                 : "menu-dropdown-badge-inactive"
                             } menu-dropdown-badge `}
@@ -154,7 +154,7 @@ const AppSidebar: React.FC = () => {
                         {subItem.pro && (
                           <span
                             className={`ml-auto ${
-                              isActive(subItem.path)
+                              isActiveGroup(subItem.path)
                                 ? "menu-dropdown-badge-active"
                                 : "menu-dropdown-badge-inactive"
                             } menu-dropdown-badge `}
@@ -183,18 +183,18 @@ const AppSidebar: React.FC = () => {
   );
   const subMenuRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
-  // const isActive = (path: string) => path === pathname;
-   const isActive = useCallback((path: string) => path === pathname, [pathname]);
+  const isActive      = useCallback((path: string) => pathname === path, [pathname]);
+  const isActiveGroup = useCallback((path: string) => pathname === path || pathname.startsWith(path + "/"), [pathname]);
 
   useEffect(() => {
-    // Check if the current path matches any submenu item
+    // Open submenu if any sub-item's path matches or is a parent of current path
     let submenuMatched = false;
     ["main"].forEach((menuType) => {
       const items = navItems;
       items.forEach((nav: NavItem, index: number) => {
         if (nav.subItems) {
           nav.subItems.forEach((subItem: { name: string; path: string }) => {
-            if (isActive(subItem.path)) {
+            if (isActiveGroup(subItem.path)) {
               setOpenSubmenu({
                 type: menuType as "main",
                 index,
