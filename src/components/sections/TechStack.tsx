@@ -2,28 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-
-const si = (slug: string) => `https://cdn.simpleicons.org/${slug}/ffffff`;
-
-const ROW1 = [
-  { name: "HTML5", icon: si("html5") },
-  { name: "CSS3", icon: si("css3") },
-  { name: "JavaScript", icon: si("javascript") },
-  { name: "React", icon: si("react") },
-  { name: "Next.js", icon: si("nextdotjs") },
-  { name: "Tailwind CSS", icon: si("tailwindcss") },
-  { name: "TypeScript", icon: si("typescript") },
-];
-
-const ROW2 = [
-  { name: "WordPress", icon: si("wordpress") },
-  { name: "Node.js", icon: si("nodedotjs") },
-  { name: "AI / OpenAI", icon: si("openai") },
-  { name: "Shopify", icon: si("shopify") },
-  { name: "SEO", icon: si("semrush") },
-  { name: "WooCommerce", icon: si("woocommerce") },
-  { name: "Figma", icon: si("figma") },
-];
+import type { TechBadgeItem } from "@/src/libs/getTechStack";
 
 function TechBadge({ name, icon }: { name: string; icon: string }) {
   const [hovered, setHovered] = useState(false);
@@ -95,7 +74,7 @@ function TechBadge({ name, icon }: { name: string; icon: string }) {
   );
 }
 
-function MarqueeRow({ items, reverse }: { items: typeof ROW1; reverse?: boolean }) {
+function MarqueeRow({ items, reverse }: { items: TechBadgeItem[]; reverse?: boolean }) {
   const doubled = [...items, ...items];
   return (
     /* padding-block creates space for the hover lift + glow; negative margin keeps layout tight */
@@ -112,7 +91,7 @@ function MarqueeRow({ items, reverse }: { items: typeof ROW1; reverse?: boolean 
   );
 }
 
-export function TechStack() {
+export function TechStack({ row1, row2 }: { row1: TechBadgeItem[]; row2: TechBadgeItem[] }) {
   return (
     <section
       className="relative w-full overflow-hidden pt-10 pb-10 md:pt-24 md:pb-28"
@@ -171,8 +150,8 @@ export function TechStack() {
 
       {/* Marquee rows */}
       <div className="relative z-10 flex flex-col gap-4">
-        <MarqueeRow items={ROW1} />
-        <MarqueeRow items={ROW2} reverse />
+        <MarqueeRow items={row1} />
+        <MarqueeRow items={row2} reverse />
       </div>
     </section>
   );

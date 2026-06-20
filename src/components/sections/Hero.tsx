@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import {
   motion,
   animate,
@@ -12,8 +13,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import { ArrowDown } from "lucide-react";
 import DarkVeil from "@/src/components/ui/DarkVeil";
-
-const WA_LINK = "https://wa.me/91XXXXXXXXXX";
+import type { HeroData } from "@/src/libs/getHero";
 
 /* ── SplitText (desktop one-liner) ──────────────────────── */
 function SplitText({
@@ -76,12 +76,8 @@ function StatCount({ to, suffix = "+" }: { to: number; suffix?: string }) {
   return <span ref={ref}>0{suffix}</span>;
 }
 
-function MobileStats() {
-  const items = [
-    { to: 10, suffix: "+", label: "Happy Clients" },
-    { to: 23, suffix: "+", label: "Projects Done" },
-    { to: 2, suffix: "+", label: "Yrs Experience" },
-  ];
+function MobileStats({ stats }: { stats: HeroData["stats"] }) {
+  const items = stats.map((s) => ({ to: s.value, suffix: s.suffix, label: s.label }));
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -130,7 +126,8 @@ function BeamBorder({ children }: { children: React.ReactNode }) {
 }
 
 /* ── Hero ────────────────────────────────────────────────── */
-export function Hero() {
+export function Hero({ hero }: { hero: HeroData }) {
+  const router = useRouter();
   const { scrollY } = useScroll();
   const indicatorOpacity = useTransform(scrollY, [0, 100], [1, 0]);
   const primaryMag = useMagnetic();
@@ -170,41 +167,48 @@ export function Hero() {
               color: "#f97316",
             }}
           >
-            DIGITAL MARKETING AGENCY ✦
+            {hero.badge}
           </motion.div>
 
-          {/* ── MOBILE headline: 3 stacked lines with descending size (hidden md+) ── */}
-          <div className="md:hidden mb-5">
-            <h2 className="font-heading font-black leading-[1.08] tracking-tight">
-              {[
-                { text: "We Build.", orange: false, delay: 0.18, size: "4rem" },
-                { text: "We Rank.", orange: true, delay: 0.30, size: "3.5rem" },
-                { text: "We Grow.", orange: false, delay: 0.42, size: "3rem" },
-              ].map(({ text, orange, delay, size }) => (
-                <motion.span
-                  key={text}
-                  className={`block ${orange ? "text-[#f97316]" : "text-white"}`}
-                  style={{ fontSize: size }}
-                  initial={{ opacity: 0, y: 22 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {text}
-                </motion.span>
-              ))}
-            </h2>
-          </div>
+          {/* ── MOBILE headline ── */}
+          {(() => {
+            const allWords = [...hero.headline_line1.split(" "), ...hero.headline_line2.split(" ")];
+            const mobileLines: string[] = [];
+            let cur = "";
+            allWords.forEach((w) => {
+              cur = cur ? cur + " " + w : w;
+              if (w.endsWith(".") || w.endsWith("!") || w.endsWith("?")) { mobileLines.push(cur); cur = ""; }
+            });
+            if (cur) mobileLines.push(cur);
+            const sizes = ["4rem", "3.5rem", "3rem", "2.6rem"];
+            const delays = [0.18, 0.30, 0.42, 0.54];
+            return (
+              <div className="md:hidden mb-5">
+                <h2 className="font-heading font-black leading-[1.08] tracking-tight">
+                  {mobileLines.map((line, i) => (
+                    <motion.span key={i}
+                      className={`block ${line.includes(hero.headline_orange_word) ? "text-[#f97316]" : "text-white"}`}
+                      style={{ fontSize: sizes[i] ?? "2.4rem" }}
+                      initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.55, delay: delays[i] ?? 0.6, ease: [0.22, 1, 0.36, 1] }}>
+                      {line}
+                    </motion.span>
+                  ))}
+                </h2>
+              </div>
+            );
+          })()}
 
-          {/* ── DESKTOP headline: two lines (hidden below md) ── */}
+          {/* ── DESKTOP headline ── */}
           <h2
             className="hidden md:block font-heading font-black leading-[1.04] tracking-tight mb-7"
             style={{ fontSize: "clamp(2.8rem, 5.5vw, 5.5rem)" }}
           >
             <span className="block">
-              <SplitText words={["We", "Build.", "We", "Rank."]} orangeWord="Rank." delay={0.18} />
+              <SplitText words={hero.headline_line1.split(" ")} orangeWord={hero.headline_orange_word} delay={0.18} />
             </span>
             <span className="block">
-              <SplitText words={["We", "Grow."]} orangeWord="__none__" delay={0.54} />
+              <SplitText words={hero.headline_line2.split(" ")} orangeWord={hero.headline_orange_word} delay={0.54} />
             </span>
           </h2>
 
@@ -216,7 +220,7 @@ export function Hero() {
             className="font-body text-[#c0c0c2] mb-8 sm:mb-10 max-w-2xl font-normal md:font-bold md:-mt-5 text-[13px] md:text-[15px]"
             style={{ lineHeight: 1.72 }}
           >
-            Your website should be your best salesperson. We build high-converting websites that attract customers and turn traffic into revenue. More than a website. A growth engine for your business. Built to rank, designed to convert, and optimized to scale.
+            {hero.subtext}
           </motion.p>
 
           {/* Buttons */}
@@ -244,8 +248,13 @@ export function Hero() {
                   transition={{ duration: 0.2 }}
                   className="relative z-10 font-body inline-flex items-center justify-center gap-2 rounded-full text-white font-bold cursor-pointer px-5 py-3 text-[13px] sm:px-7 sm:py-3.5 sm:text-[14px]"
                   style={{ background: "#131313" }}
+                  onClick={() => {
+                    const href = hero.primary_btn_href;
+                    if (href.startsWith("#")) document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+                    else router.push(href);
+                  }}
                 >
-                  See Our Work
+                  {hero.primary_btn_label}
                 </motion.button>
               </BeamBorder>
             </motion.div>
@@ -263,7 +272,7 @@ export function Hero() {
             >
               <BeamBorder>
                 <motion.a
-                  href={WA_LINK}
+                  href={hero.whatsapp_link || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ backgroundColor: "#1e1e1e" }}
@@ -278,7 +287,7 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          <MobileStats />
+          <MobileStats stats={hero.stats} />
 
         </div>
 

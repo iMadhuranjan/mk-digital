@@ -111,3 +111,35 @@ db.processsteps.insertMany([
   { title: "Build", subtitle: "Crafted with precision.", desc: "Our team designs and builds your digital assets — fast, pixel-perfect, and performance-first. Every decision prioritises conversion, every line of code is optimised for speed, and every page is built to rank on Google from day one.", extra_desc: "Whether it's a full website, a landing page, or a campaign set — we build it to represent your brand at its absolute best.", tags: ["UI / UX Design", "Performance Dev", "SEO Architecture"], img: "/images/icons/3.webp", sort_order: 3, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
   { title: "Launch & Grow", subtitle: "We don't just ship — we scale.", desc: "After launch we monitor results in real time, run continuous optimisations, and make data-driven improvements every month. You receive clear, honest performance reports with forward-looking next steps.", extra_desc: "The best digital results compound — and we're with you every step of the way to make sure they do, month after month.", tags: ["Live Monitoring", "Monthly Reports", "Continuous Growth"], img: "/images/icons/4.webp", sort_order: 4, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() }
 ]);
+
+// --- Tech Stack ---
+// Collection: techitems
+
+db.techitems.insertMany([
+  { name: "HTML5",         icon: "https://cdn.simpleicons.org/html5/ffffff",       row: 1, sort_order: 1, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "CSS3",          icon: "https://cdn.simpleicons.org/css3/ffffff",        row: 1, sort_order: 2, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "JavaScript",    icon: "https://cdn.simpleicons.org/javascript/ffffff",  row: 1, sort_order: 3, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "React",         icon: "https://cdn.simpleicons.org/react/ffffff",       row: 1, sort_order: 4, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "Next.js",       icon: "https://cdn.simpleicons.org/nextdotjs/ffffff",   row: 1, sort_order: 5, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "Tailwind CSS",  icon: "https://cdn.simpleicons.org/tailwindcss/ffffff", row: 1, sort_order: 6, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "TypeScript",    icon: "https://cdn.simpleicons.org/typescript/ffffff",  row: 1, sort_order: 7, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "WordPress",     icon: "https://cdn.simpleicons.org/wordpress/ffffff",   row: 2, sort_order: 1, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "Node.js",       icon: "https://cdn.simpleicons.org/nodedotjs/ffffff",   row: 2, sort_order: 2, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "AI / OpenAI",   icon: "https://cdn.simpleicons.org/openai/ffffff",      row: 2, sort_order: 3, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "Shopify",       icon: "https://cdn.simpleicons.org/shopify/ffffff",     row: 2, sort_order: 4, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "SEO",           icon: "https://cdn.simpleicons.org/semrush/ffffff",     row: 2, sort_order: 5, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "WooCommerce",   icon: "https://cdn.simpleicons.org/woocommerce/ffffff", row: 2, sort_order: 6, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "Figma",         icon: "https://cdn.simpleicons.org/figma/ffffff",       row: 2, sort_order: 7, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() }
+]);
+
+// --- Client Logos ---
+// Collection: clientlogos
+
+db.clientlogos.insertMany([
+  { name: "Baklol Store",         logo: "/images/client/1.webp", logo_height: 82,  sort_order: 1, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "Shaadi Biodata Maker", logo: "/images/client/2.webp", logo_height: 104, sort_order: 2, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "Dream Den Realty",     logo: "/images/client/3.webp", logo_height: 78,  sort_order: 3, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "Cjp Member",          logo: "/images/client/4.webp", logo_height: 70,  sort_order: 4, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "Rail One",             logo: "/images/client/5.webp", logo_height: 74,  sort_order: 5, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() },
+  { name: "Kobra Store",          logo: "/images/client/6.webp", logo_height: 60,  sort_order: 6, is_active: true, is_deleted: false, createdAt: new Date(), updatedAt: new Date() }
+]);

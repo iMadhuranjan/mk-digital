@@ -1,22 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { ClientLogoItem } from "@/src/libs/getClientLogos";
 
-const CLIENTS = [
-  { name: "Baklol Store", logo: "/images/client/1.webp", h: 82 },
-  { name: "Shaadi Biodata Maker", logo: "/images/client/2.webp", h: 104 },
-  { name: "Dream Den Realty", logo: "/images/client/3.webp", h: 78 },
-  { name: "Cjp Member", logo: "/images/client/4.webp", h: 70 },
-  { name: "Rail One", logo: "/images/client/5.webp", h: 74 },
-  { name: "Kobra Store", logo: "/images/client/6.webp", h: 60 },
-  // { name: "Inkling Pharama", logo: "/images/client/7.webp", h: 70 },
-];
-
-const ITEMS = [...CLIENTS, ...CLIENTS, ...CLIENTS, ...CLIENTS];
 const BASE_SPEED = 0.5;
 
 /* ── Single logo item ────────────────────────────────────── */
-function LogoItem({ name, logo, h }: { name: string; logo: string; h: number }) {
+function LogoItem({ name, logo, h }: { name: string; logo: string; h: number; }) {
   const [err, setErr] = useState(false);
 
   return (
@@ -66,7 +56,8 @@ function LogoItem({ name, logo, h }: { name: string; logo: string; h: number }) 
 }
 
 /* ── Scroll-velocity ticker ──────────────────────────────── */
-function LogoTicker() {
+function LogoTicker({ clients }: { clients: ClientLogoItem[] }) {
+  const ITEMS = [...clients, ...clients, ...clients, ...clients];
   const trackRef = useRef<HTMLDivElement>(null);
   const posRef = useRef(0);
   const velRef = useRef(BASE_SPEED);
@@ -116,14 +107,14 @@ function LogoTicker() {
       style={{ width: "max-content" }}
     >
       {ITEMS.map((c, i) => (
-        <LogoItem key={i} name={c.name} logo={c.logo} h={c.h} />
+        <LogoItem key={i} name={c.name} logo={c.logo} h={c.logo_height} />
       ))}
     </div>
   );
 }
 
 /* ── Section ─────────────────────────────────────────────── */
-export function ClientLogos() {
+export function ClientLogos({ clients }: { clients: ClientLogoItem[] }) {
   return (
     <section
       className="relative overflow-hidden"
@@ -190,7 +181,7 @@ export function ClientLogos() {
             className="absolute inset-y-0 right-0 z-10 w-16 pointer-events-none"
             style={{ background: "linear-gradient(to left, #0a0a0a 0%, transparent 100%)" }}
           />
-          <LogoTicker />
+          <LogoTicker clients={clients} />
         </div>
 
       </div>

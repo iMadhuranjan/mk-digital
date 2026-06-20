@@ -26,6 +26,16 @@ const navItems: NavItem[] = [
   {
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+    ),
+    name: "Enquiries",
+    path: "/admin/enquiries",
+  },
+  {
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="3" width="20" height="18" rx="2" />
         <line x1="2" y1="9" x2="22" y2="9" />
         <circle cx="6" cy="6" r="1" fill="currentColor" stroke="none" />
@@ -34,12 +44,15 @@ const navItems: NavItem[] = [
     ),
     name: "Website",
     subItems: [
+      { name: "Page Order",   path: "/admin/website/page-order" },
+      { name: "Hero",         path: "/admin/website/hero" },
       { name: "About",        path: "/admin/website/about" },
       { name: "Services",     path: "/admin/website/services" },
       { name: "Process",      path: "/admin/website/process" },
+      { name: "Tech Stack",   path: "/admin/website/tech" },
+      { name: "Clients",      path: "/admin/website/clients" },
       { name: "Testimonials", path: "/admin/website/testimonials" },
       { name: "FAQ",          path: "/admin/website/faq" },
-      { name: "Enquiries",    path: "/admin/website/enquiries" },
     ],
   },
 ];
