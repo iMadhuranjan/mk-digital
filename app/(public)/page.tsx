@@ -1,4 +1,3 @@
-import React from "react";
 import { Navbar } from "@/src/components/layout/Navbar";
 import { Hero } from "@/src/components/sections/Hero";
 import { ClientLogos } from "@/src/components/sections/ClientLogos";
@@ -11,6 +10,7 @@ import { Testimonials } from "@/src/components/sections/Testimonials";
 import { FAQ } from "@/src/components/sections/FAQ";
 import { Contact } from "@/src/components/sections/Contact";
 import { Footer } from "@/src/components/sections/Footer";
+import { WhatsAppFloat } from "@/src/components/ui/WhatsAppFloat";
 import { getActiveTestimonials } from "@/src/libs/getTestimonials";
 import { getActiveFAQs } from "@/src/libs/getFAQs";
 import { getActiveServices } from "@/src/libs/getServices";
@@ -19,11 +19,9 @@ import { getAbout } from "@/src/libs/getAbout";
 import { getTechStack } from "@/src/libs/getTechStack";
 import { getActiveClientLogos } from "@/src/libs/getClientLogos";
 import { getHero } from "@/src/libs/getHero";
-import { getPageOrder } from "@/src/libs/getPageOrder";
-import { WhatsAppFloat } from "@/src/components/ui/WhatsAppFloat";
 
 export default async function Home() {
-  const [testimonials, faqs, services, processSteps, about, techStack, clientLogos, hero, sectionOrder] =
+  const [testimonials, faqs, services, processSteps, about, techStack, clientLogos, hero] =
     await Promise.all([
       getActiveTestimonials(),
       getActiveFAQs(),
@@ -33,32 +31,23 @@ export default async function Home() {
       getTechStack(),
       getActiveClientLogos(),
       getHero(),
-      getPageOrder(),
     ]);
 
-  const SECTIONS: Record<string, React.ReactNode> = {
-    hero:          <div id="hero"><Hero hero={hero} /></div>,
-    clients:       <ClientLogos clients={clientLogos} />,
-    about:         <div id="about"><About about={about} /></div>,
-    services:      <div id="services"><Services services={services} /></div>,
-    process:       <div id="process"><Process steps={processSteps} /></div>,
-    world_evolving:<div id="worldevolving"><WorldEvolving /></div>,
-    techstack:     <div id="techstack"><TechStack row1={techStack.row1} row2={techStack.row2} /></div>,
-    testimonials:  <div id="testimonials"><Testimonials slides={testimonials} /></div>,
-    faq:           <div id="faq"><FAQ faqs={faqs} /></div>,
-    contact:       <div id="contact"><Contact /></div>,
-  };
-
   return (
-    <>
-      <main className="bg-[#0a0a0a]">
-        <Navbar />
-        {sectionOrder.map((key) =>
-          SECTIONS[key] ? <React.Fragment key={key}>{SECTIONS[key]}</React.Fragment> : null
-        )}
-        <Footer />
-      </main>
+    <main className="bg-[#0a0a0a]">
+      <Navbar />
+      <div id="hero"><Hero hero={hero} /></div>
+      <ClientLogos clients={clientLogos} />
+      <div id="about"><About about={about} /></div>
+      <div id="services"><Services services={services} /></div>
+      <div id="process"><Process steps={processSteps} /></div>
+      <div id="worldevolving"><WorldEvolving /></div>
+      <div id="techstack"><TechStack row1={techStack.row1} row2={techStack.row2} /></div>
+      <div id="testimonials"><Testimonials slides={testimonials} /></div>
+      <div id="faq"><FAQ faqs={faqs} /></div>
+      <div id="contact"><Contact /></div>
+      <Footer />
       <WhatsAppFloat href={hero.whatsapp_link} />
-    </>
+    </main>
   );
 }

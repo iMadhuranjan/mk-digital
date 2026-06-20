@@ -1,16 +1,21 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { AboutScene } from "./AboutScene";
 import type { AboutData } from "@/src/libs/getAbout";
+
+const AboutScene = dynamic(
+  () => import("./AboutScene").then((m) => ({ default: m.AboutScene })),
+  { ssr: false, loading: () => null }
+);
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VP   = { once: true, amount: 0.2 } as const;
 
 export function About({ about }: { about: AboutData }) {
   const ref = useRef<HTMLElement>(null);
-  // Mount the 3D Earth once when section first enters viewport — avoids loading during Hero
+  // Mount Earth once when section first enters viewport — never remount (avoids shader recompile)
   const sceneReady = useInView(ref, { once: true, amount: 0.05 });
 
   return (

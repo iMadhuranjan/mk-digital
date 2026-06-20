@@ -40,14 +40,13 @@ function init(el: HTMLDivElement): () => void {
   const H = el.clientHeight || 600;
 
   /* ── Renderer ─────────────────────────────────────────── */
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "low-power" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1));
   renderer.setSize(W, H);
-  renderer.outputColorSpace   = THREE.SRGBColorSpace;
-  renderer.toneMapping        = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.shadowMap.enabled  = true;
-  renderer.shadowMap.type     = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace    = THREE.SRGBColorSpace;
+  renderer.toneMapping         = THREE.LinearToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled   = false;
   el.innerHTML = "";
   el.appendChild(renderer.domElement);
 
@@ -57,7 +56,7 @@ function init(el: HTMLDivElement): () => void {
   camera.position.z = 3.8;
 
   /* ── Stars ────────────────────────────────────────────── */
-  const starPos = new Float32Array(3000 * 3);
+  const starPos = new Float32Array(800 * 3);
   for (let i = 0; i < starPos.length; i++) starPos[i] = (Math.random() - 0.5) * 200;
   const starGeo = new THREE.BufferGeometry();
   starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
@@ -70,7 +69,7 @@ function init(el: HTMLDivElement): () => void {
   /* ── Lights ───────────────────────────────────────────── */
   const sun = new THREE.DirectionalLight(0xfff8e8, 2.5);
   sun.position.set(5, 3, 4);
-  sun.castShadow = true;
+  sun.castShadow = false;
   scene.add(sun);
 
   scene.add(new THREE.AmbientLight(0x334466, 0.85));
