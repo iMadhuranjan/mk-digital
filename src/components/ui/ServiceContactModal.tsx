@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ICONS = {
   user:  "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
@@ -12,16 +13,38 @@ const ICONS = {
   msg:   "M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z",
 };
 
-function Field({ label, type = "text", placeholder, value, onChange, textarea, iconPath }: {
+function FieldError({ msg }: { msg: string }) {
+  return (
+    <AnimatePresence>
+      {msg && (
+        <motion.p
+          key={msg}
+          initial={{ opacity: 0, y: -4, height: 0 }}
+          animate={{ opacity: 1, y: 0, height: "auto" }}
+          exit={{ opacity: 0, y: -4, height: 0 }}
+          transition={{ duration: 0.2 }}
+          className="font-body flex items-center gap-1.5"
+          style={{ fontSize: 11.5, color: "#f87171", marginTop: 4 }}>
+          <svg width={11} height={11} viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth={2.5} strokeLinecap="round" style={{ flexShrink: 0 }}>
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          {msg}
+        </motion.p>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function Field({ label, type = "text", placeholder, value, onChange, textarea, iconPath, error }: {
   label: string; type?: string; placeholder: string;
   value: string; onChange: (v: string) => void;
-  textarea?: boolean; iconPath: string;
+  textarea?: boolean; iconPath: string; error?: string;
 }) {
   const [focused, setFocused] = useState(false);
   return (
-    <div className="flex flex-col gap-1.5">
-      <label style={{ fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: focused ? "#f97316" : "rgba(255,255,255,0.7)", fontWeight: 600, transition: "color 0.2s", fontFamily: "var(--font-body)" }}>
-        {label}
+    <div className="flex flex-col">
+      <label style={{ fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 6, color: focused ? "#f97316" : "rgba(255,255,255,0.7)", fontWeight: 600, transition: "color 0.2s", fontFamily: "var(--font-body)" }}>
+        {label} <span style={{ color: "#f97316", opacity: 0.7 }}>*</span>
       </label>
       <div className="field-beam-outer">
         <div className="field-beam-rotator" />
@@ -44,9 +67,27 @@ function Field({ label, type = "text", placeholder, value, onChange, textarea, i
           )}
         </div>
       </div>
+      <FieldError msg={error ?? ""} />
     </div>
   );
 }
+
+type FormKey = "name" | "email" | "phone" | "message";
+type Errors = Record<FormKey, string>;
+
+function validate(form: Record<FormKey, string>): Errors {
+  const e: Errors = { name: "", email: "", phone: "", message: "" };
+  if (!form.name.trim())                            e.name    = "Your name is required.";
+  if (!form.email.trim())                           e.email   = "Email address is required.";
+  else if (!EMAIL_RE.test(form.email.trim()))       e.email   = "Enter a valid email address.";
+  if (!form.phone.trim())                           e.phone   = "Phone number is required.";
+  else if (form.phone.replace(/\D/g,"").length < 10) e.phone  = "Enter a valid phone number (min 10 digits).";
+  if (!form.message.trim())                         e.message = "Tell us about your project.";
+  else if (form.message.trim().length < 10)         e.message = "Message must be at least 10 characters.";
+  return e;
+}
+
+function hasErrors(e: Errors) { return Object.values(e).some(Boolean); }
 
 interface Props {
   open: boolean;
@@ -57,12 +98,12 @@ interface Props {
 }
 
 export function ServiceContactModal({ open, onClose, plan = "", service = "", source = "service-page" }: Props) {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [form, setForm]     = useState<Record<FormKey, string>>({ name: "", email: "", phone: "", message: "" });
+  const [errors, setErrors] = useState<Errors>({ name: "", email: "", phone: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
-  const [hov, setHov] = useState(false);
+  const [globalErr, setGlobalErr] = useState("");
+  const [hov, setHov]       = useState(false);
   const hpRef = useRef<HTMLInputElement>(null);
-  const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
 
   const [utms, setUtms] = useState({ utm_source: "", utm_medium: "", utm_campaign: "", utm_term: "", utm_content: "" });
   useEffect(() => {
@@ -70,30 +111,62 @@ export function ServiceContactModal({ open, onClose, plan = "", service = "", so
     setUtms({ utm_source: p.get("utm_source") ?? "", utm_medium: p.get("utm_medium") ?? "", utm_campaign: p.get("utm_campaign") ?? "", utm_term: p.get("utm_term") ?? "", utm_content: p.get("utm_content") ?? "" });
   }, []);
 
-  // Lock body scroll when open
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  // Reset form when closed
   useEffect(() => {
-    if (!open) { setTimeout(() => { setForm({ name: "", email: "", phone: "", message: "" }); setStatus("idle"); setErrorMsg(""); }, 300); }
+    if (!open) {
+      setTimeout(() => {
+        setForm({ name: "", email: "", phone: "", message: "" });
+        setErrors({ name: "", email: "", phone: "", message: "" });
+        setStatus("idle"); setGlobalErr("");
+      }, 300);
+    }
   }, [open]);
+
+  function set(k: FormKey) {
+    return (v: string) => {
+      setForm((f) => ({ ...f, [k]: v }));
+      if (errors[k]) setErrors((e) => ({ ...e, [k]: "" }));
+    };
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim()) return;
-    setStatus("sending"); setErrorMsg("");
+    const errs = validate(form);
+    if (hasErrors(errs)) { setErrors(errs); return; }
+
+    setStatus("sending"); setGlobalErr("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, _hp: hpRef.current?.value ?? "", source, referrer: document.referrer, selected_plan: plan, service_name: service, ...utms }),
+        body: JSON.stringify({
+          ...form,
+          company_website_url: hpRef.current?.value ?? "",
+          source,
+          referrer: document.referrer,
+          selected_plan: plan,
+          service_name: service,
+          ...utms,
+        }),
       });
-      if (!res.ok) { const d = await res.json().catch(() => ({})); throw new Error(d.error ?? "Something went wrong."); }
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        if (d.field && d.error) {
+          setErrors((prev) => ({ ...prev, [d.field]: d.error }));
+          setStatus("idle");
+          return;
+        }
+        throw new Error(d.error ?? "Something went wrong.");
+      }
       setStatus("sent");
-    } catch (err: any) { setStatus("error"); setErrorMsg(err?.message ?? "Something went wrong."); }
+    } catch (err: any) {
+      setStatus("error");
+      setGlobalErr(err?.message ?? "Something went wrong. Please try again.");
+    }
   }
 
   return (
@@ -114,17 +187,17 @@ export function ServiceContactModal({ open, onClose, plan = "", service = "", so
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.32, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
-            style={{ background: "#111010", borderRadius: 20, border: "1px solid rgba(249,115,22,0.18)", boxShadow: "0 32px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(249,115,22,0.06)", width: "100%", maxWidth: 520, overflow: "hidden" }}
+            style={{ background: "#111010", borderRadius: 20, border: "1px solid rgba(249,115,22,0.18)", boxShadow: "0 32px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(249,115,22,0.06)", width: "100%", maxWidth: 520, maxHeight: "90svh", overflowY: "auto" }}
           >
             {/* Top line */}
             <div style={{ height: 2, background: "linear-gradient(to right, rgba(249,115,22,0.7), rgba(249,115,22,0.2), transparent)" }} />
 
-            <div style={{ padding: "clamp(24px,4vw,36px)" }}>
+            <div style={{ padding: "clamp(22px,4vw,34px)" }}>
               {/* Header */}
-              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 24 }}>
+              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 22 }}>
                 <div>
                   <p className="font-body" style={{ fontSize: 9, letterSpacing: "0.32em", textTransform: "uppercase", color: "rgba(249,115,22,0.7)", marginBottom: 8 }}>
-                    {plan ? `Selected: ${plan}` : "Get a Free Quote"}
+                    {plan ? `Plan: ${plan}` : "Get a Free Quote"}
                   </p>
                   <h3 className="font-heading font-black" style={{ fontSize: "clamp(1.4rem,3vw,1.9rem)", color: "#fff", lineHeight: 1.1 }}>
                     Let&apos;s get started
@@ -138,49 +211,75 @@ export function ServiceContactModal({ open, onClose, plan = "", service = "", so
 
               <AnimatePresence mode="wait">
                 {status === "sent" ? (
-                  <motion.div key="success" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}
-                    style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "24px 0" }}>
-                    <motion.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.55, ease: [0.34, 1.56, 0.64, 1] }} style={{ position: "relative", marginBottom: 24 }}>
-                      <motion.div animate={{ scale: [1, 1.55], opacity: [0.5, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut", delay: 0.3 }} style={{ position: "absolute", inset: -10, borderRadius: 24, border: "1.5px solid rgba(249,115,22,0.4)" }} />
-                      <div style={{ width: 72, height: 72, borderRadius: 18, background: "linear-gradient(145deg, rgba(249,115,22,0.18), rgba(249,115,22,0.08))", border: "1.5px solid rgba(249,115,22,0.4)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                        <svg width={30} height={30} viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                          <motion.path d="M20 6 9 17 4 12" stroke="#f97316" strokeWidth={2.2} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 0.5, delay: 0.35 }} />
+                  <motion.div key="success" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}
+                    style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "32px 16px 16px" }}>
+
+                    {/* Icon */}
+                    <motion.div
+                      initial={{ scale: 0.5, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}
+                      style={{ marginBottom: 32, position: "relative" }}>
+                      {/* Soft glow behind */}
+                      <div style={{ position: "absolute", inset: -20, borderRadius: "50%", background: "radial-gradient(circle, rgba(249,115,22,0.18) 0%, transparent 70%)", pointerEvents: "none" }} />
+                      {/* Circle */}
+                      <div style={{ width: 80, height: 80, borderRadius: "50%", background: "linear-gradient(135deg, rgba(249,115,22,0.15), rgba(249,115,22,0.06))", border: "1.5px solid rgba(249,115,22,0.35)", display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
+                        <svg width={34} height={34} viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                          <motion.path d="M20 6 9 17 4 12" stroke="#f97316" strokeWidth={2.5}
+                            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+                            transition={{ duration: 0.55, delay: 0.3, ease: "easeOut" }} />
                         </svg>
                       </div>
                     </motion.div>
-                    <h3 className="font-heading font-black" style={{ fontSize: "1.6rem", color: "#fff", marginBottom: 10 }}>Message sent!</h3>
-                    <p className="font-body" style={{ fontSize: 13.5, color: "rgba(255,255,255,0.4)", lineHeight: 1.7, maxWidth: 280 }}>We&apos;ll get back to you within 24 hours with a custom proposal.</p>
-                    <button onClick={onClose} style={{ marginTop: 24, padding: "10px 28px", borderRadius: 999, background: "rgba(249,115,22,0.12)", border: "1px solid rgba(249,115,22,0.3)", color: "#f97316", fontFamily: "var(--font-body)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Close</button>
+
+                    {/* Text */}
+                    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.35 }}>
+                      <h3 className="font-heading font-black" style={{ fontSize: "clamp(1.5rem,3vw,2rem)", color: "#fff", marginBottom: 10, letterSpacing: "-0.02em" }}>
+                        Message sent!
+                      </h3>
+                      <p className="font-body" style={{ fontSize: 14, color: "rgba(255,255,255,0.42)", lineHeight: 1.75, maxWidth: 300, margin: "0 auto" }}>
+                        We&apos;ll get back to you within 24 hours with a custom proposal.
+                      </p>
+                    </motion.div>
+
+                    <motion.button
+                      initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: 0.55 }}
+                      onClick={onClose}
+                      style={{ marginTop: 28, padding: "11px 32px", borderRadius: 999, background: "linear-gradient(135deg,#ff8c38,#e05c00)", border: "none", color: "#fff", fontFamily: "var(--font-body)", fontSize: 13.5, fontWeight: 700, cursor: "pointer", boxShadow: "0 8px 24px rgba(249,115,22,0.25)" }}>
+                      Done
+                    </motion.button>
                   </motion.div>
                 ) : (
-                  <motion.form key="form" onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                    {/* Honeypot */}
-                    <div style={{ position: "absolute", left: "-9999px", height: 0, overflow: "hidden" }} aria-hidden="true">
-                      <input ref={hpRef} type="text" name="_hp" tabIndex={-1} autoComplete="off" />
+                  <motion.form key="form" onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                    {/* Honeypot — hidden from users, only bots fill this */}
+                    <div style={{ position: "absolute", width: 0, height: 0, opacity: 0, overflow: "hidden", pointerEvents: "none" }} aria-hidden="true" tabIndex={-1}>
+                      <input ref={hpRef} type="text" name="company_website_url" tabIndex={-1} autoComplete="new-password" style={{ display: "none" }} />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <Field label="Your name" placeholder="Raj Sharma" value={form.name} onChange={set("name")} iconPath={ICONS.user} />
-                      <Field label="Email" type="email" placeholder="you@company.com" value={form.email} onChange={set("email")} iconPath={ICONS.mail} />
+                      <Field label="Your name" placeholder="Raj Sharma" value={form.name} onChange={set("name")} iconPath={ICONS.user} error={errors.name} />
+                      <Field label="Email" type="email" placeholder="you@company.com" value={form.email} onChange={set("email")} iconPath={ICONS.mail} error={errors.email} />
                     </div>
-                    <Field label="Phone" type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={set("phone")} iconPath={ICONS.phone} />
-                    <Field label="Tell us about your project" placeholder="What do you need help with? Any specific requirements…" value={form.message} onChange={set("message")} textarea iconPath={ICONS.msg} />
+                    <Field label="Phone" type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={set("phone")} iconPath={ICONS.phone} error={errors.phone} />
+                    <Field label="Tell us about your project" placeholder="What do you need help with? Any specific requirements…" value={form.message} onChange={set("message")} textarea iconPath={ICONS.msg} error={errors.message} />
 
-                    {status === "error" && errorMsg && (
-                      <div style={{ display: "flex", alignItems: "center", gap: 10, background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", borderRadius: 12, padding: "10px 14px" }}>
+                    {status === "error" && globalErr && (
+                      <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}
+                        style={{ display: "flex", alignItems: "center", gap: 10, background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", borderRadius: 12, padding: "10px 14px" }}>
                         <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth={2} strokeLinecap="round" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                        <span className="font-body" style={{ fontSize: 13, color: "rgba(239,68,68,0.9)" }}>{errorMsg}</span>
-                      </div>
+                        <span className="font-body" style={{ fontSize: 13, color: "rgba(239,68,68,0.9)" }}>{globalErr}</span>
+                      </motion.div>
                     )}
 
                     {/* Submit */}
-                    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} style={{ display: "inline-flex", alignSelf: "flex-start", position: "relative", padding: "1.5px", borderRadius: 999, background: "rgba(255,255,255,0.14)", overflow: "hidden", opacity: status === "sending" ? 0.7 : 1 }}>
+                    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} style={{ display: "inline-flex", alignSelf: "flex-start", position: "relative", padding: "1.5px", borderRadius: 999, background: "rgba(255,255,255,0.14)", overflow: "hidden", opacity: status === "sending" ? 0.7 : 1, marginTop: 2 }}>
                       <motion.div style={{ position: "absolute", inset: "-120%", background: "conic-gradient(from 0deg, transparent 0deg, transparent 312deg, rgba(255,255,255,0.88) 356deg, transparent 360deg)" }} animate={{ rotate: 360 }} transition={{ duration: 4, repeat: Infinity, ease: "linear" }} />
                       <button type="submit" disabled={status === "sending"} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
                         style={{ position: "relative", zIndex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, padding: "12px 28px", borderRadius: 999, background: "linear-gradient(135deg, #ff8c38 0%, #e05c00 100%)", border: "none", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.18)", cursor: "pointer" }}>
-                        {status === "sending" ? (
+                        {status === "sending" && (
                           <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.2} strokeLinecap="round" style={{ animation: "spin 0.85s linear infinite" }}><path d="M12 2a10 10 0 0 1 10 10"/></svg>
-                        ) : null}
+                        )}
                         <span className="font-body font-bold" style={{ fontSize: 14, color: "#fff" }}>
                           {status === "sending" ? "Sending…" : "Send Message"}
                         </span>

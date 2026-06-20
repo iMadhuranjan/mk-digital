@@ -34,7 +34,21 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   }, []);
 
   useEffect(() => {
-    lenisRef.current?.scrollTo(0, { immediate: true });
+    const hash = window.location.hash;
+    if (hash) {
+      // Give the page sections time to mount, then scroll to the hash
+      const timer = setTimeout(() => {
+        const el = document.querySelector(hash);
+        if (el) {
+          lenisRef.current?.scrollTo(el as HTMLElement, { duration: 1.2 });
+        } else {
+          lenisRef.current?.scrollTo(0, { immediate: true });
+        }
+      }, 200);
+      return () => clearTimeout(timer);
+    } else {
+      lenisRef.current?.scrollTo(0, { immediate: true });
+    }
   }, [pathname]);
 
   return <>{children}</>;

@@ -132,8 +132,13 @@ export function Navbar({ whatsapp = "" }: { whatsapp?: string }) {
     setMobileOpen(false);
     if (link.page) {
       router.push(link.href);
+      return;
+    }
+    // If the section exists on this page, scroll to it; otherwise go home with hash
+    if (document.querySelector(link.href)) {
+      document.querySelector(link.href)!.scrollIntoView({ behavior: "smooth" });
     } else {
-      document.querySelector(link.href)?.scrollIntoView({ behavior: "smooth" });
+      router.push("/" + link.href);
     }
   }
 

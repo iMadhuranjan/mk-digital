@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 interface Enquiry {
   _id: string;
   name: string; email: string; phone: string; message: string;
+  selected_plan: string; service_name: string;
   source: string; referrer: string;
   utm_source: string; utm_medium: string; utm_campaign: string;
   utm_term: string; utm_content: string;
@@ -103,6 +104,15 @@ export default function EnquiryDetailPage() {
         <Row label="Phone"   value={enq.phone} />
         <Row label="Received" value={new Date(enq.createdAt).toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" })} />
       </div>
+
+      {/* Service & Plan */}
+      {(enq.service_name || enq.selected_plan) && (
+        <div className="rounded-2xl border border-orange-200 bg-orange-50/40 p-5 space-y-0">
+          <h2 className="text-xs font-bold text-orange-400 uppercase tracking-widest mb-3">Service & Plan</h2>
+          <Row label="Service"       value={enq.service_name} />
+          <Row label="Selected Plan" value={enq.selected_plan} />
+        </div>
+      )}
 
       {/* Message */}
       <div className="rounded-2xl border border-gray-200 bg-white p-5">

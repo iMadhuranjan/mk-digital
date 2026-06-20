@@ -8,6 +8,8 @@ interface Enquiry {
   email: string;
   phone: string;
   message: string;
+  selected_plan: string;
+  service_name: string;
   source: string;
   utm_source: string;
   utm_medium: string;
@@ -232,6 +234,16 @@ export default function EnquiriesPage() {
 
                     {/* Message */}
                     <td className="px-4 py-3.5 max-w-xs">
+                      {(enq.service_name || enq.selected_plan) && (
+                        <div className="flex flex-wrap gap-1 mb-1.5">
+                          {enq.service_name && (
+                            <span className="inline-flex rounded-md bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-600">{enq.service_name}</span>
+                          )}
+                          {enq.selected_plan && (
+                            <span className="inline-flex rounded-md bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700">Plan: {enq.selected_plan}</span>
+                          )}
+                        </div>
+                      )}
                       <p className="text-xs text-gray-600 line-clamp-2">{enq.message || <span className="text-gray-300 italic">No message</span>}</p>
                     </td>
 

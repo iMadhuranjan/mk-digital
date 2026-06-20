@@ -5,8 +5,10 @@ export interface IEnquiry extends Document {
   email: string;
   phone: string;
   message: string;
-  source: string; // page slug e.g. "homepage", "services/seo"
-  referrer: string; // document.referrer
+  selected_plan: string;
+  service_name: string;
+  source: string;
+  referrer: string;
   utm_source: string;
   utm_medium: string;
   utm_campaign: string;
@@ -24,8 +26,10 @@ const EnquirySchema = new Schema<IEnquiry>(
   {
     name: { type: String, required: true },
     email: { type: String, required: true },
-    phone: { type: String, default: "" },
-    message: { type: String, default: "" },
+    phone: { type: String, required: true },
+    message: { type: String, required: true },
+    selected_plan: { type: String, default: "" },
+    service_name: { type: String, default: "" },
     source: { type: String, default: "homepage" },
     referrer: { type: String, default: "" },
     utm_source: { type: String, default: "" },
