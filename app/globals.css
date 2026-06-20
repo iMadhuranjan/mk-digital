@@ -1,1 +1,306 @@
 @import "tailwindcss";
+
+/* ── Clash Display ─────────────────────────────────────── */
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/font/clash/ClashDisplay-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/font/clash/ClashDisplay-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/font/clash/ClashDisplay-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/font/clash/ClashDisplay-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/font/clash/ClashDisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Satoshi ───────────────────────────────────────────── */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/font/satoshi/Satoshi-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/font/satoshi/Satoshi-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/font/satoshi/Satoshi-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/font/satoshi/Satoshi-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/font/satoshi/Satoshi-MediumItalic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/font/satoshi/Satoshi-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/font/satoshi/Satoshi-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Tailwind v4 theme ─────────────────────────────────── */
+@theme inline {
+  --font-heading: 'ClashDisplay', sans-serif;
+  --font-body: 'Satoshi', sans-serif;
+}
+
+/* ── GlassSurface (React Bits) ─────────────────────────────── */
+.glass-surface {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.26s ease-out;
+}
+.glass-surface__filter {
+  width: 100%; height: 100%;
+  pointer-events: none;
+  position: absolute; inset: 0;
+  opacity: 0; z-index: -1;
+}
+.glass-surface__content {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0.5rem;
+  border-radius: inherit;
+  position: relative; z-index: 1;
+}
+.glass-surface--svg {
+  background: light-dark(hsl(0 0% 100% / var(--glass-frost,0)), hsl(0 0% 0% / var(--glass-frost,0)));
+  backdrop-filter: var(--filter-id, url(#glass-filter)) saturate(var(--glass-saturation,1));
+  box-shadow:
+    0 0 2px 1px light-dark(color-mix(in oklch,black,transparent 85%),color-mix(in oklch,white,transparent 65%)) inset,
+    0 0 10px 4px light-dark(color-mix(in oklch,black,transparent 90%),color-mix(in oklch,white,transparent 85%)) inset,
+    0px 4px 16px rgba(17,17,26,.05), 0px 8px 24px rgba(17,17,26,.05), 0px 16px 56px rgba(17,17,26,.05);
+}
+.glass-surface--fallback {
+  background: rgba(255,255,255,.25);
+  backdrop-filter: blur(12px) saturate(1.8) brightness(1.1);
+  -webkit-backdrop-filter: blur(12px) saturate(1.8) brightness(1.1);
+  border: 1px solid rgba(255,255,255,.3);
+}
+@media (prefers-color-scheme: dark) {
+  .glass-surface--fallback {
+    background: rgba(255,255,255,.1);
+    backdrop-filter: blur(12px) saturate(1.8) brightness(1.2);
+    -webkit-backdrop-filter: blur(12px) saturate(1.8) brightness(1.2);
+    border: 1px solid rgba(255,255,255,.2);
+    box-shadow: inset 0 1px 0 0 rgba(255,255,255,.2), inset 0 -1px 0 0 rgba(255,255,255,.1);
+  }
+}
+
+/* ── Hyperspeed Three.js container ─────────────────────────── */
+#hyperspeed-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#hyperspeed-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ── Scrolling marquee (logos) ────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee-rev {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-track-rev {
+  display: flex;
+  width: max-content;
+  animation: marquee-rev 40s linear infinite;
+}
+.marquee-track-rev:hover { animation-play-state: paused; }
+
+/* ── Service card button beam border ──────────────────────── */
+@keyframes btn-beam {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.btn-beam {
+  background: linear-gradient(
+    90deg,
+    rgba(249,115,22,0.18) 0%,
+    rgba(249,115,22,0.9)  20%,
+    rgba(249,115,22,0.18) 40%,
+    rgba(249,115,22,0.9)  60%,
+    rgba(249,115,22,0.18) 80%
+  );
+  background-size: 200% 100%;
+  animation: btn-beam 2s linear infinite;
+}
+
+/* ── WorldEvolving: cycling word animation ──────────────────── */
+@keyframes cycleWord {
+  0%        { opacity: 0; transform: translateY(8px);  }
+  8%        { opacity: 1; transform: translateY(0);    }
+  28%       { opacity: 1; transform: translateY(0);    }
+  36%       { opacity: 0; transform: translateY(-8px); }
+  100%      { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ── Ticker band: JS-driven scroll-velocity scroll (see TickerBand.tsx) ── */
+
+/* ── Navbar GlassSurface: only fix content height, let glass render naturally ── */
+.glass-surface--nav .glass-surface__content {
+  height: auto;
+  padding: 0;
+}
+
+/* ── About section Earth panel — responsive sizing ─────── */
+.about-earth-panel {
+  width: 100%;
+  /* Almost full viewport width, square-ish so the globe fills it */
+  height: clamp(340px, 92vw, 500px);
+  position: relative;
+  /* Side breathing room on mobile */
+  padding: 0 clamp(12px, 4vw, 20px);
+}
+@media (min-width: 1024px) {
+  .about-earth-panel {
+    width: clamp(340px, 44%, 580px);
+    height: auto;
+    align-self: stretch;
+    padding: 0;
+  }
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    /* offset scrollIntoView so content lands below the fixed navbar (~72px tall + 20px top offset) */
+    scroll-padding-top: 80px;
+  }
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ── Contact form — light orange border + beam only when typing ── */
+.field-beam-outer {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: rgba(249,115,22,0.25);  /* plain light-orange border always */
+  transition: background 0.3s ease;
+}
+.field-beam-rotator {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent    0deg,
+    rgba(249,115,22,0.55) 28deg,
+    rgba(249,115,22,1.0)  52deg,
+    rgba(249,115,22,0.55) 76deg,
+    transparent   105deg
+  );
+  pointer-events: none;
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.35s ease;
+}
+/* Beam activates only when the field has content */
+.field-beam-outer:has(input:not(:placeholder-shown)) .field-beam-rotator,
+.field-beam-outer:has(textarea:not(:placeholder-shown)) .field-beam-rotator {
+  opacity: 1;
+  animation: field-beam-spin 1.6s linear infinite;
+}
+.field-beam-outer:has(input:not(:placeholder-shown)),
+.field-beam-outer:has(textarea:not(:placeholder-shown)) {
+  background: rgba(249,115,22,0.5);
+}
+@keyframes field-beam-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Contact form spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(0.85); }
+}
+
+/* Contact form input placeholders */
+.mk-input::placeholder,
+.mk-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+  font-family: var(--font-body);
+}
+.mk-input,
+.mk-textarea {
+  color-scheme: dark;
+}
