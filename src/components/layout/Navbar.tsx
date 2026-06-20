@@ -15,8 +15,6 @@ const NAV_LINKS = [
   { label: "FAQ",          href: "#faq",          page: false },
 ];
 
-const WA_LINK = "https://wa.me/91XXXXXXXXXX";
-
 /* ── BeamBorder (shared with Hero) ──────────────────────── */
 function BeamBorder({ children }: { children: React.ReactNode }) {
   return (
@@ -38,7 +36,7 @@ function BeamBorder({ children }: { children: React.ReactNode }) {
 }
 
 /* ── Let's Talk CTA ──────────────────────────────────────── */
-function LetsTalk() {
+function LetsTalk({ href }: { href: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -66,8 +64,8 @@ function LetsTalk() {
     >
       <BeamBorder>
         <motion.a
-          href={WA_LINK}
-          target="_blank"
+          href={href || "#contact"}
+          target={href ? "_blank" : "_self"}
           rel="noopener noreferrer"
           whileHover={{ filter: "brightness(1.12)" }}
           transition={{ duration: 0.2 }}
@@ -113,7 +111,7 @@ function Hamburger({ open, toggle }: { open: boolean; toggle: () => void }) {
 }
 
 /* ── Navbar ──────────────────────────────────────────────── */
-export function Navbar() {
+export function Navbar({ whatsapp = "" }: { whatsapp?: string }) {
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -223,7 +221,7 @@ export function Navbar() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.52, duration: 0.38 }}
               >
-                <LetsTalk />
+                <LetsTalk href={whatsapp} />
               </motion.div>
 
               {/* Hamburger */}
@@ -281,8 +279,8 @@ export function Navbar() {
             {/* Bottom CTA */}
             <div className="px-7 pb-10 pt-6 shrink-0">
               <motion.a
-                href={WA_LINK}
-                target="_blank"
+                href={whatsapp || "#contact"}
+                target={whatsapp ? "_blank" : "_self"}
                 rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}

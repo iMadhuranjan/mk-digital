@@ -126,7 +126,8 @@ function BeamBorder({ children }: { children: React.ReactNode }) {
 }
 
 /* ── Hero ────────────────────────────────────────────────── */
-export function Hero({ hero }: { hero: HeroData }) {
+export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: string }) {
+  const waLink = whatsapp || hero.whatsapp_link || "";
   const router = useRouter();
   const { scrollY } = useScroll();
   const indicatorOpacity = useTransform(scrollY, [0, 100], [1, 0]);
@@ -272,7 +273,7 @@ export function Hero({ hero }: { hero: HeroData }) {
             >
               <BeamBorder>
                 <motion.a
-                  href={hero.whatsapp_link || "#"}
+                  href={waLink || "#contact"}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ backgroundColor: "#1e1e1e" }}

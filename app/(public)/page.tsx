@@ -19,9 +19,10 @@ import { getAbout } from "@/src/libs/getAbout";
 import { getTechStack } from "@/src/libs/getTechStack";
 import { getActiveClientLogos } from "@/src/libs/getClientLogos";
 import { getHero } from "@/src/libs/getHero";
+import { getGeneralSettings } from "@/src/libs/getGeneralSettings";
 
 export default async function Home() {
-  const [testimonials, faqs, services, processSteps, about, techStack, clientLogos, hero] =
+  const [testimonials, faqs, services, processSteps, about, techStack, clientLogos, hero, settings] =
     await Promise.all([
       getActiveTestimonials(),
       getActiveFAQs(),
@@ -31,12 +32,13 @@ export default async function Home() {
       getTechStack(),
       getActiveClientLogos(),
       getHero(),
+      getGeneralSettings(),
     ]);
 
   return (
     <main className="bg-[#0a0a0a]">
-      <Navbar />
-      <div id="hero"><Hero hero={hero} /></div>
+      <Navbar whatsapp={settings.whatsapp} />
+      <div id="hero"><Hero hero={hero} whatsapp={settings.whatsapp} /></div>
       <ClientLogos clients={clientLogos} />
       <div id="about"><About about={about} /></div>
       <div id="services"><Services services={services} /></div>
@@ -46,8 +48,18 @@ export default async function Home() {
       <div id="testimonials"><Testimonials slides={testimonials} /></div>
       <div id="faq"><FAQ faqs={faqs} /></div>
       <div id="contact"><Contact /></div>
-      <Footer />
-      <WhatsAppFloat href={hero.whatsapp_link} />
+      <Footer
+        phone={settings.phone}
+        email={settings.email}
+        address={settings.address}
+        whatsapp={settings.whatsapp}
+        instagram={settings.instagram}
+        linkedin={settings.linkedin}
+        facebook={settings.facebook}
+        twitter={settings.twitter}
+        youtube={settings.youtube}
+      />
+      <WhatsAppFloat href={settings.whatsapp || hero.whatsapp_link} />
     </main>
   );
 }
