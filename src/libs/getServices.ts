@@ -1,0 +1,30 @@
+import { unstable_noStore as noStore } from "next/cache";
+import { dbConnect } from "./dbConnect";
+import { Service } from "@/src/admin/models/Service";
+
+export interface ServiceItem {
+  _id: string;
+  title: string;
+  desc: string;
+  features: string[];
+  icon: string;
+  sort_order: number;
+}
+
+export async function getActiveServices(): Promise<ServiceItem[]> {
+  noStore();
+  await dbConnect();
+  const docs = await Service.find({ is_active: true, is_deleted: false })
+    .sort({ sort_order: 1, createdAt: 1 })
+    .select("title desc features icon sort_order")
+    .lean();
+
+  return docs.map((d: any) => ({
+    _id:        String(d._id),
+    title:      d.title,
+    desc:       d.desc,
+    features:   d.features ?? [],
+    icon:       d.icon ?? "",
+    sort_order: d.sort_order ?? 0,
+  }));
+}

@@ -3,49 +3,10 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import ScrollStack, { ScrollStackItem } from "@/src/components/ui/ScrollStack";
+import type { ProcessStepItem } from "@/src/libs/getProcess";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VP   = { once: true, amount: 0.2 } as const;
-
-const STEPS = [
-  {
-    num: "01",
-    title: "Discovery",
-    subtitle: "We listen before we build.",
-    desc: "We start by deeply understanding your business, your audience, and the competitive landscape. Through focused discovery sessions we map your current digital presence, identify growth gaps, and define what success looks like for you.",
-    // shown on desktop only — adds depth without overwhelming mobile
-    extraDesc: "Nothing is assumed. Every campaign, every page, every decision is rooted in verified data and real market insight — not best guesses.",
-    tags: ["Business Audit", "Audience Research", "Competitor Analysis"],
-    img: "/images/icons/1.webp",
-  },
-  {
-    num: "02",
-    title: "Strategy",
-    subtitle: "Your custom digital roadmap.",
-    desc: "Based on what we learn, we craft a precise roadmap aligned to your goals — right channels, right message, right timeline. From channel selection and budget allocation to KPI setting, every element is built to maximise ROI.",
-    extraDesc: "You get a clear, actionable plan with milestones you can hold us to — not a generic template that could belong to any business.",
-    tags: ["Goal Mapping", "Channel Strategy", "Budget Planning"],
-    img: "/images/icons/2.webp",
-  },
-  {
-    num: "03",
-    title: "Build",
-    subtitle: "Crafted with precision.",
-    desc: "Our team designs and builds your digital assets — fast, pixel-perfect, and performance-first. Every decision prioritises conversion, every line of code is optimised for speed, and every page is built to rank on Google from day one.",
-    extraDesc: "Whether it's a full website, a landing page, or a campaign set — we build it to represent your brand at its absolute best.",
-    tags: ["UI / UX Design", "Performance Dev", "SEO Architecture"],
-    img: "/images/icons/3.webp",
-  },
-  {
-    num: "04",
-    title: "Launch & Grow",
-    subtitle: "We don't just ship — we scale.",
-    desc: "After launch we monitor results in real time, run continuous optimisations, and make data-driven improvements every month. You receive clear, honest performance reports with forward-looking next steps.",
-    extraDesc: "The best digital results compound — and we're with you every step of the way to make sure they do, month after month.",
-    tags: ["Live Monitoring", "Monthly Reports", "Continuous Growth"],
-    img: "/images/icons/4.webp",
-  },
-];
 
 /* ── Revolving beam border ───────────────────────────────── */
 function CardBeamBorder({ children }: { children: React.ReactNode }) {
@@ -70,7 +31,9 @@ function CardBeamBorder({ children }: { children: React.ReactNode }) {
 }
 
 /* ── Step card ───────────────────────────────────────────── */
-function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: typeof STEPS[0]) {
+function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: {
+  num: string; title: string; subtitle: string; desc: string; extraDesc: string; tags: string[]; img: string;
+}) {
   return (
     <div className="w-full max-w-7xl mx-auto px-2">
       <CardBeamBorder>
@@ -244,7 +207,7 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: typeof S
 
               {/* Tags — pinned to bottom */}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-auto pt-6 pb-1">
-                {tags.map((tag, i) => (
+                {tags.map((tag: string, i: number) => (
                   <div key={tag} className="flex items-center gap-2">
                     <span
                       className="shrink-0 w-1 h-1 rounded-full"
@@ -275,7 +238,7 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: typeof S
 }
 
 /* ── Section ─────────────────────────────────────────────── */
-export function Process() {
+export function Process({ steps }: { steps: ProcessStepItem[] }) {
   return (
     <section className="relative" style={{ background: "#0a0a0a" }}>
 
@@ -304,9 +267,17 @@ export function Process() {
 
       <div className="relative z-10">
         <ScrollStack>
-          {STEPS.map(step => (
-            <ScrollStackItem key={step.num}>
-              <StepCard {...step} />
+          {steps.map((step: ProcessStepItem) => (
+            <ScrollStackItem key={step._id}>
+              <StepCard
+                num={String(step.sort_order).padStart(2, "0")}
+                title={step.title}
+                subtitle={step.subtitle}
+                desc={step.desc}
+                extraDesc={step.extra_desc}
+                tags={step.tags}
+                img={step.img}
+              />
             </ScrollStackItem>
           ))}
         </ScrollStack>

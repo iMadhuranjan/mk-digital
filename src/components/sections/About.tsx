@@ -2,11 +2,12 @@
 
 import { motion } from "framer-motion";
 import { AboutScene } from "./AboutScene";
+import type { AboutData } from "@/src/libs/getAbout";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VP   = { once: true, amount: 0.2 } as const;
 
-export function About() {
+export function About({ about }: { about: AboutData }) {
   return (
     <section className="relative bg-[#0a0a0a] overflow-hidden">
       {/* Ambient orange glow */}
@@ -35,40 +36,47 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VP}
             transition={{ duration: 0.6, ease: EASE }}
-            className="font-heading font-black leading-[1.04] tracking-tight mb-10"
-            style={{ fontSize: "clamp(2.8rem, 4.5vw, 5.5rem)" }}
+            className="font-heading font-black leading-[1.04] mb-10"
+            style={{ fontSize: "clamp(2.8rem, 4.5vw, 5.5rem)", letterSpacing: "0.02em", wordSpacing: "0.06em" }}
           >
-            <span className="text-white">Who We </span>
-            <span className="text-[#f97316]">Are.</span>
+            <span className="text-white">{about.heading_white.trim()}{" "}</span>
+            <span className="text-[#f97316]">{about.heading_orange}</span>
           </motion.h2>
 
           <div className="space-y-6">
-            {[
-              {
-                text: "MK Digital is a results-driven digital agency for businesses that want real growth — not just a beautiful website. With 5+ years in web development and SEO, we build custom websites engineered to rank, convert, and scale.",
-                delay: 0.10,
-              },
-              {
-                text: "AI is reshaping how the world searches and we are ahead of it. We deliver AI-ready websites, Chatbots, and Management Systems optimised for ChatGPT, Claude, Gemini, and beyond. Every site we build is both SEO and AEO optimised.",
-                delay: 0.18,
-              },
-              {
-                text: "From launch day, we work alongside you — capturing organic traffic through SEO and paid clicks through Google Ads. One agency. One goal. Your complete online growth.",
-                delay: 0.26,
-              },
-            ].map(({ text, delay }, i) => (
+            {about.paragraphs.map((text, i) => (
               <motion.p
                 key={i}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VP}
-                transition={{ duration: 0.6, delay, ease: EASE }}
+                transition={{ duration: 0.6, delay: 0.08 + i * 0.08, ease: EASE }}
                 className="font-body text-[#ffe9e9]"
                 style={{ fontSize: "clamp(14px, 1.4vw, 15.5px)", lineHeight: 1.82 }}
               >
                 {text}
               </motion.p>
             ))}
+
+            {about.cta_text && about.cta_link && (
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VP}
+                transition={{ duration: 0.6, delay: 0.08 + about.paragraphs.length * 0.08, ease: EASE }}
+              >
+                <a
+                  href={about.cta_link}
+                  className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                  style={{ background: "#f97316" }}
+                >
+                  {about.cta_text}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </a>
+              </motion.div>
+            )}
           </div>
         </div>
 

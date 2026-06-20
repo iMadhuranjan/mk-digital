@@ -12,11 +12,17 @@ import { Contact } from "@/src/components/sections/Contact";
 import { Footer } from "@/src/components/sections/Footer";
 import { getActiveTestimonials } from "@/src/libs/getTestimonials";
 import { getActiveFAQs } from "@/src/libs/getFAQs";
+import { getActiveServices } from "@/src/libs/getServices";
+import { getActiveProcessSteps } from "@/src/libs/getProcess";
+import { getAbout } from "@/src/libs/getAbout";
 
 export default async function Home() {
-  const [testimonials, faqs] = await Promise.all([
+  const [testimonials, faqs, services, processSteps, about] = await Promise.all([
     getActiveTestimonials(),
     getActiveFAQs(),
+    getActiveServices(),
+    getActiveProcessSteps(),
+    getAbout(),
   ]);
 
   return (
@@ -24,9 +30,9 @@ export default async function Home() {
       <Navbar />
       <div id="hero"><Hero /></div>
       <ClientLogos />
-      <div id="about"><About /></div>
-      <div id="services"><Services /></div>
-      <div id="process"><Process /></div>
+      <div id="about"><About about={about} /></div>
+      <div id="services"><Services services={services} /></div>
+      <div id="process"><Process steps={processSteps} /></div>
       <div id="worldevolving"><WorldEvolving /></div>
       <div id="techstack"><TechStack /></div>
       <div id="testimonials"><Testimonials slides={testimonials} /></div>
