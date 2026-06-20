@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { ProjectItem } from "@/src/libs/getProjects";
 
@@ -25,13 +25,21 @@ function CaseStudyModal({ project, onClose }: { project: ProjectItem; onClose: (
 
   const accent = primaryAccent(project.categories);
 
+  // Stop Lenis when modal is open so background doesn't scroll
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("modal:open"));
+    return () => { window.dispatchEvent(new CustomEvent("modal:close")); };
+  }, []);
+
   return (
     <motion.div
       key="modal-backdrop"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
       onClick={onClose}
-      className="fixed inset-0 z-[9990] flex items-center justify-center p-4 md:p-8"
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
+      className="fixed inset-0 z-9990 flex items-center justify-center p-4 md:p-8"
       style={{ background: "rgba(0,0,0,0.85)", backdropFilter: "blur(16px)" }}
     >
       <motion.div
@@ -41,28 +49,30 @@ function CaseStudyModal({ project, onClose }: { project: ProjectItem; onClose: (
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
         transition={{ duration: 0.38, ease: EASE }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl max-h-[90svh] overflow-y-auto rounded-2xl"
+        className="relative w-full max-w-5xl max-h-[90svh] flex flex-col rounded-2xl overflow-hidden"
         style={{ background: "#111010", border: "1px solid rgba(255,255,255,0.08)" }}
       >
-        {/* Top accent line */}
-        <div style={{ height: 3, background: `linear-gradient(to right, ${accent}, transparent)` }} />
+        {/* Sticky top bar — accent line + close button, never scrolls away */}
+        <div className="shrink-0 flex items-center justify-between pr-4" style={{ background: "#111010" }}>
+          <div style={{ height: 3, flex: 1, background: `linear-gradient(to right, ${accent}, transparent)` }} />
+          <button onClick={onClose}
+            className="ml-3 my-3 w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer shrink-0 transition-colors hover:bg-[#2a1a0e]"
+            style={{ background: "#1a1a1a", border: "1px solid rgba(249,115,22,0.45)" }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth="2.5" strokeLinecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
 
-        {/* Close */}
-        <button onClick={onClose}
-          className="absolute top-4 right-4 z-10 w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer"
-          style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="2" strokeLinecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-
+        {/* Scrollable content */}
+        <div className="overflow-y-auto flex-1 min-h-0">
         <div className="p-5 md:p-8">
           {/* Top: gallery (left) + info (right) */}
           <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
 
             {/* Image gallery */}
             {imgs.length > 0 && (
-              <div className="flex-shrink-0 lg:w-[55%]">
+              <div className="shrink-0 lg:w-[55%]">
                 <div className="relative rounded-xl overflow-hidden" style={{ aspectRatio: "16/10", background: "#1a1a1a" }}>
                   <AnimatePresence mode="wait">
                     <motion.img
@@ -131,7 +141,7 @@ function CaseStudyModal({ project, onClose }: { project: ProjectItem; onClose: (
                   {project.title}
                 </h2>
                 {project.tagline && (
-                  <p className="font-body mt-2" style={{ fontSize: 14, color: "rgba(255,255,255,0.42)", lineHeight: 1.6 }}>
+                  <p className="font-body mt-2" style={{ fontSize: 14, color: "rgba(255,255,255,0.72)", lineHeight: 1.65 }}>
                     {project.tagline}
                   </p>
                 )}
@@ -141,9 +151,9 @@ function CaseStudyModal({ project, onClose }: { project: ProjectItem; onClose: (
               {project.results.filter((r) => r.value).length > 0 && (
                 <div className="grid grid-cols-2 gap-3">
                   {project.results.filter((r) => r.value).map((r, i) => (
-                    <div key={i} className="rounded-xl p-3.5" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
+                    <div key={i} className="rounded-xl p-3.5" style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }}>
                       <p className="font-heading font-black" style={{ fontSize: "1.5rem", color: "#f97316", lineHeight: 1 }}>{r.value}</p>
-                      <p className="font-body mt-1" style={{ fontSize: 11, color: "rgba(255,255,255,0.4)" }}>{r.label}</p>
+                      <p className="font-body mt-1" style={{ fontSize: 12, color: "rgba(255,255,255,0.65)" }}>{r.label}</p>
                     </div>
                   ))}
                 </div>
@@ -152,11 +162,11 @@ function CaseStudyModal({ project, onClose }: { project: ProjectItem; onClose: (
               {/* Tech Stack */}
               {project.tech_stack.length > 0 && (
                 <div>
-                  <p className="font-body mb-2.5" style={{ fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(255,255,255,0.3)", fontWeight: 600 }}>Tech & Keywords</p>
+                  <p className="font-body mb-2.5" style={{ fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(255,255,255,0.5)", fontWeight: 600 }}>Tech & Keywords</p>
                   <div className="flex flex-wrap gap-2">
                     {project.tech_stack.map((tag) => (
                       <span key={tag} className="inline-block rounded-full px-3 py-1 font-body text-[11px] font-semibold"
-                        style={{ background: "rgba(249,115,22,0.1)", border: "1px solid rgba(249,115,22,0.25)", color: "#f97316" }}>
+                        style={{ background: "rgba(249,115,22,0.12)", border: "1px solid rgba(249,115,22,0.3)", color: "#ffb07a" }}>
                         {tag}
                       </span>
                     ))}
@@ -178,14 +188,15 @@ function CaseStudyModal({ project, onClose }: { project: ProjectItem; onClose: (
 
           {/* About — full width */}
           {project.about && (
-            <div className="mt-6 pt-6" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-              <p className="font-body mb-3" style={{ fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(255,255,255,0.3)", fontWeight: 600 }}>About This Project</p>
-              <p className="font-body whitespace-pre-wrap" style={{ fontSize: 14, color: "rgba(255,255,255,0.55)", lineHeight: 1.85 }}>
+            <div className="mt-6 pt-6" style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }}>
+              <p className="font-body mb-3" style={{ fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(255,255,255,0.5)", fontWeight: 600 }}>About This Project</p>
+              <p className="font-body whitespace-pre-wrap" style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", lineHeight: 1.9 }}>
                 {project.about}
               </p>
             </div>
           )}
         </div>
+        </div>{/* end scrollable */}
       </motion.div>
     </motion.div>
   );
@@ -202,12 +213,18 @@ function ProjectCard({ project, index, onClick }: { project: ProjectItem; index:
       exit={{ opacity: 0, y: 20 }}
       transition={{ duration: 0.5, delay: index * 0.07, ease: EASE }}
       layout
+      whileHover={{ boxShadow: `0 0 0 1.5px ${accent}99, 0 12px 40px rgba(0,0,0,0.6), 0 0 32px ${accent}18` }}
       className="group cursor-pointer rounded-2xl overflow-hidden flex flex-col"
-      style={{ background: "#141212", border: "1px solid rgba(255,255,255,0.07)" }}
+      style={{
+        background: "#141212",
+        border: "1px solid rgba(255,255,255,0.11)",
+        boxShadow: "0 4px 20px rgba(0,0,0,0.35)",
+        transition: "box-shadow 0.35s ease",
+      }}
       onClick={onClick}
     >
-      {/* Image */}
-      <div className="relative overflow-hidden" style={{ aspectRatio: "16/10" }}>
+      {/* Image — taller 4:3 ratio */}
+      <div className="relative overflow-hidden" style={{ aspectRatio: "4/3" }}>
         {project.featured_image ? (
           <img
             src={project.featured_image}
@@ -215,68 +232,59 @@ function ProjectCard({ project, index, onClick }: { project: ProjectItem; index:
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${accent}11, ${accent}06)` }}>
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1" opacity={0.3}>
+          <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${accent}14, #1a1a1a)` }}>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1" opacity={0.25}>
               <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
             </svg>
           </div>
         )}
 
-        {/* Category badges */}
+        {/* Bottom gradient — behind title */}
+        <div className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none"
+          style={{ background: "linear-gradient(to top, rgba(10,10,10,0.96) 0%, rgba(10,10,10,0.4) 60%, transparent 100%)" }} />
+
+        {/* Category badges — top left */}
         <div className="absolute top-3 left-3 flex flex-wrap gap-1">
           {project.categories.map((cat) => {
             const a = CATEGORY_ACCENT[cat] ?? "#f97316";
             return (
-              <span key={cat} className="inline-block rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm"
-                style={{ background: `${a}22`, color: a, border: `1px solid ${a}55` }}>
+              <span key={cat}
+                className="inline-block rounded-full px-2.5 py-0.75 text-[9px] font-bold uppercase tracking-widest backdrop-blur-md"
+                style={{ background: `${a}26`, color: a, border: `1px solid ${a}66` }}>
                 {cat}
               </span>
             );
           })}
         </div>
 
-        {/* Featured star */}
+        {/* Featured badge — top right */}
         {project.is_featured && (
           <div className="absolute top-3 right-3">
-            <span className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[9px] font-bold backdrop-blur-sm" style={{ background: "rgba(249,115,22,0.2)", color: "#f97316", border: "1px solid rgba(249,115,22,0.4)" }}>
-              <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.75 text-[9px] font-bold backdrop-blur-sm"
+              style={{ background: "rgba(249,115,22,0.22)", color: "#f97316", border: "1px solid rgba(249,115,22,0.45)" }}>
+              <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               Featured
             </span>
           </div>
         )}
-      </div>
 
-      {/* Card body */}
-      <div className="p-5 flex flex-col gap-3 flex-1">
-        <div>
-          <h3 className="font-heading font-black text-white leading-tight" style={{ fontSize: "1.15rem", wordSpacing: "0.08em" }}>
+        {/* Title overlaid on gradient */}
+        <div className="absolute bottom-0 left-0 right-0 p-4 pb-3">
+          <h3 className="font-heading font-black text-white leading-tight"
+            style={{ fontSize: "1.15rem", letterSpacing: "-0.01em", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>
             {project.title}
           </h3>
-          {project.tagline && (
-            <p className="font-body mt-1.5 line-clamp-2" style={{ fontSize: 13, color: "rgba(255,255,255,0.38)", lineHeight: 1.6 }}>
-              {project.tagline}
-            </p>
-          )}
         </div>
-
-        {/* Tech tags */}
-        {project.tech_stack.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mt-auto pt-1">
-            {project.tech_stack.slice(0, 4).map((tag) => (
-              <span key={tag} className="inline-block rounded-full px-2.5 py-0.5 font-body text-[10px] font-semibold"
-                style={{ background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.4)", border: "1px solid rgba(255,255,255,0.08)" }}>
-                {tag}
-              </span>
-            ))}
-            {project.tech_stack.length > 4 && (
-              <span className="inline-block rounded-full px-2.5 py-0.5 font-body text-[10px] font-semibold"
-                style={{ background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.3)" }}>
-                +{project.tech_stack.length - 4}
-              </span>
-            )}
-          </div>
-        )}
       </div>
+
+      {/* Card footer — tagline, 2 lines */}
+      {project.tagline && (
+        <div className="px-4 py-3" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+          <p className="font-body line-clamp-2" style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", lineHeight: 1.6 }}>
+            {project.tagline}
+          </p>
+        </div>
+      )}
     </motion.div>
   );
 }
