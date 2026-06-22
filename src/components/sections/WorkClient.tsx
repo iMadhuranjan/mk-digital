@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { ProjectItem } from "@/src/libs/getProjects";
 
@@ -25,20 +25,12 @@ function CaseStudyModal({ project, onClose }: { project: ProjectItem; onClose: (
 
   const accent = primaryAccent(project.categories);
 
-  // Stop Lenis when modal is open so background doesn't scroll
-  useEffect(() => {
-    window.dispatchEvent(new CustomEvent("modal:open"));
-    return () => { window.dispatchEvent(new CustomEvent("modal:close")); };
-  }, []);
-
   return (
     <motion.div
       key="modal-backdrop"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
       onClick={onClose}
-      onWheel={(e) => e.stopPropagation()}
-      onTouchMove={(e) => e.stopPropagation()}
       className="fixed inset-0 z-9990 flex items-center justify-center p-4 md:p-8"
       style={{ background: "rgba(0,0,0,0.85)", backdropFilter: "blur(16px)" }}
     >

@@ -153,24 +153,24 @@ function TiltCard({
 
           {/* Description */}
           <p
-            className="font-body text-white/55 mb-5"
-            style={{ fontSize: "clamp(13px, 1vw, 14px)", lineHeight: 1.78 }}
+            className="font-body text-white/75 mb-5"
+            style={{ fontSize: "clamp(14px, 1.1vw, 15px)", lineHeight: 1.82 }}
           >
             {desc}
           </p>
 
           {/* Divider */}
-          <div className="h-px mb-5 bg-white/[0.07]" />
+          <div className="h-px mb-5 bg-white/13" />
 
           {/* Features */}
-          <ul className="space-y-2.5 mb-auto">
+          <ul className="space-y-3 mb-auto">
             {features.map(f => (
               <li key={f} className="flex items-center gap-3">
                 <span
-                  className="shrink-0 w-[5px] h-[5px] rounded-full bg-[#f97316]"
-                  style={{ boxShadow: "0 0 6px rgba(249,115,22,0.65)" }}
+                  className="shrink-0 w-1.5 h-1.5 rounded-full bg-[#f97316]"
+                  style={{ boxShadow: "0 0 7px rgba(249,115,22,0.7)" }}
                 />
-                <span className="font-body text-white/50" style={{ fontSize: "13px" }}>
+                <span className="font-body text-white/70" style={{ fontSize: "13.5px" }}>
                   {f}
                 </span>
               </li>

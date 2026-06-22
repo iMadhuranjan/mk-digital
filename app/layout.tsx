@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CustomCursor } from "@/src/components/ui/CustomCursor";
-import SmoothScroll from "@/src/components/ui/SmoothScroll";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mkdigital.co.in";
 const SITE_NAME = "MK Digital";
@@ -216,7 +215,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <CustomCursor />
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
       </body>
     </html>
   );
