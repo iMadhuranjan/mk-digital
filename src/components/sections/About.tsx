@@ -1,25 +1,15 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import Image from "next/image";
+import { motion } from "framer-motion";
 import type { AboutData } from "@/src/libs/getAbout";
-
-const AboutScene = dynamic(
-  () => import("./AboutScene").then((m) => ({ default: m.AboutScene })),
-  { ssr: false, loading: () => null }
-);
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VP   = { once: true, amount: 0.2 } as const;
 
 export function About({ about }: { about: AboutData }) {
-  const ref = useRef<HTMLElement>(null);
-  // Mount Earth once when section first enters viewport — never remount (avoids shader recompile)
-  const sceneReady = useInView(ref, { once: true, amount: 0.05 });
-
   return (
-    <section ref={ref} className="relative bg-[#0a0a0a] overflow-hidden">
+    <section className="relative bg-[#0a0a0a] overflow-hidden">
       {/* Ambient orange glow */}
       <div
         aria-hidden
@@ -30,8 +20,44 @@ export function About({ about }: { about: AboutData }) {
         }}
       />
 
-      {/* Layout: column on mobile (text → Earth), row on desktop (Earth | text) */}
-      <div className="relative z-10 flex flex-col lg:flex-row lg:items-stretch">
+      {/* Layout: column on mobile, side-by-side on desktop */}
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center">
+
+        {/* Image panel — left on desktop */}
+        <div className="about-earth-panel shrink-0 order-2 lg:order-1 flex items-center justify-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={VP}
+            transition={{ duration: 0.8, ease: EASE }}
+            className="relative"
+            style={{
+              width: "clamp(220px, 28vw, 400px)",
+              height: "clamp(220px, 28vw, 400px)",
+              borderRadius: "20px",
+              overflow: "hidden",
+              boxShadow: "0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(249,115,22,0.1)",
+            }}
+          >
+            <Image
+              src="/images/about.webp"
+              alt="About MK Digital"
+              fill
+              sizes="(max-width: 1024px) 80vw, 38vw"
+              className="object-cover object-center"
+              priority
+            />
+            {/* Subtle orange rim overlay */}
+            <div
+              aria-hidden
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 0% 100%, rgba(249,115,22,0.12) 0%, transparent 55%)",
+              }}
+            />
+          </motion.div>
+        </div>
 
         {/* Text — top on mobile, right on desktop */}
         <div
@@ -88,11 +114,6 @@ export function About({ about }: { about: AboutData }) {
               </motion.div>
             )}
           </div>
-        </div>
-
-        {/* Earth — only mounted once section is visible */}
-        <div className="about-earth-panel shrink-0 order-2 lg:order-1">
-          {sceneReady && <AboutScene />}
         </div>
 
       </div>

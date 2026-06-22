@@ -1,38 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
-
-const Hyperspeed = dynamic(() => import("@/src/components/ui/Hyperspeed"), {
-  ssr: false,
-  loading: () => null,
-});
-
-const HYPERSPEED_OPTS = {
-  distortion: "turbulentDistortion",
-  length: 400, roadWidth: 9, islandWidth: 2, lanesPerRoad: 3,
-  fov: 70, fovSpeedUp: 110, speedUp: 2, carLightsFade: 0.4,
-  totalSideLightSticks: 14, lightPairsPerRoadWay: 25,
-  shoulderLinesWidthPercentage: 0.05, brokenLinesWidthPercentage: 0.1,
-  brokenLinesLengthPercentage: 0.5,
-  lightStickWidth: [0.12, 0.5] as [number, number],
-  lightStickHeight: [1.3, 1.7] as [number, number],
-  movingAwaySpeed: [60, 80] as [number, number],
-  movingCloserSpeed: [-120, -160] as [number, number],
-  carLightsLength: [400 * 0.03, 400 * 0.2] as [number, number],
-  carLightsRadius: [0.05, 0.14] as [number, number],
-  carWidthPercentage: [0.3, 0.5] as [number, number],
-  carShiftX: [-0.8, 0.8] as [number, number],
-  carFloorSeparation: [0, 5] as [number, number],
-  colors: {
-    roadColor: 0x080808, islandColor: 0x0a0a0a, background: 0x000000,
-    shoulderLines: 0x131318, brokenLines: 0x131318,
-    leftCars: [0xf97316, 0xea580c, 0xc2410c] as number[],
-    rightCars: [0xfbbf24, 0xfde68a, 0xf59e0b] as number[],
-    sticks: 0xf97316,
-  },
-};
 
 const SLIDE_EASE = [0.76, 0, 0.24, 1] as const;
 
@@ -51,16 +20,34 @@ const LINE1 = ["The", "World", "Is"];
 const LINE2 = ["Going", "Digital."];
 
 export function WorldEvolving() {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.2 });
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const inView = useInView(sectionRef, { once: true, amount: 0.1 });
+
+  // Lazy-load: only fetch video bytes when section enters viewport
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !inView) return;
+    video.src = "/video/hyperspeed.webm";
+    video.load();
+    video.play().catch(() => {});
+  }, [inView]);
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       className="relative overflow-hidden"
       style={{ height: "100vh", background: "#080604" }}
     >
-      <Hyperspeed effectOptions={HYPERSPEED_OPTS} />
+      {/* Background video — lazy loaded on enter */}
+      <video
+        ref={videoRef}
+        muted
+        loop
+        playsInline
+        preload="none"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
 
       {/* Radial vignette behind text */}
       <div

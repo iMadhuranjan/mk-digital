@@ -13,17 +13,17 @@ function CardBeamBorder({ children }: { children: React.ReactNode }) {
   return (
     <div
       className="relative w-full rounded-3xl overflow-hidden"
-      style={{ padding: "1px", background: "rgba(255,255,255,0.05)" }}
+      style={{ padding: "1px", background: "rgba(255,255,255,0.04)" }}
     >
       <motion.div
         className="absolute pointer-events-none"
         style={{
           inset: "-100%",
           background:
-            "conic-gradient(from 0deg, transparent 0deg, transparent 295deg, rgba(249,115,22,0.25) 315deg, rgba(249,115,22,0.85) 338deg, rgba(251,146,60,0.95) 350deg, rgba(249,115,22,0.3) 358deg, transparent 360deg)",
+            "conic-gradient(from 0deg, transparent 0deg, transparent 288deg, rgba(249,115,22,0.15) 308deg, rgba(249,115,22,0.9) 335deg, rgba(251,146,60,1) 348deg, rgba(249,115,22,0.35) 357deg, transparent 360deg)",
         }}
         animate={{ rotate: 360 }}
-        transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: "linear" }}
       />
       {children}
     </div>
@@ -40,73 +40,84 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: {
         <div
           className="relative w-full rounded-3xl overflow-hidden"
           style={{
-            background: "#111111",
-            boxShadow: "0 32px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06)",
-            display: "flex",
-            flexDirection: "column",
-            minHeight: "clamp(360px, 58vh, 500px)",
+            background: "linear-gradient(145deg, #161412 0%, #111010 45%, #0f0e0e 100%)",
+            boxShadow: "0 40px 100px rgba(0,0,0,0.7), 0 0 0 0px rgba(249,115,22,0), inset 0 1px 0 rgba(255,255,255,0.07), inset 0 -1px 0 rgba(0,0,0,0.4)",
+            minHeight: "clamp(380px, 58vh, 520px)",
           }}
         >
-          {/* Orange accent — top-left fade */}
+          {/* Top orange accent line — wider, brighter */}
           <div
             aria-hidden
-            className="absolute top-0 left-0 right-0 h-px pointer-events-none"
+            className="absolute top-0 left-0 right-0 h-[2px] pointer-events-none"
             style={{
               background:
-                "linear-gradient(to right, rgba(249,115,22,1) 0%, rgba(249,115,22,0.35) 22%, transparent 50%)",
+                "linear-gradient(to right, rgba(249,115,22,1) 0%, rgba(249,115,22,0.5) 30%, rgba(249,115,22,0.1) 60%, transparent 80%)",
             }}
           />
 
-          {/* Ghost number — clean white outline, z-index behind content */}
+          {/* Top-left corner warm glow */}
+          <div
+            aria-hidden
+            className="absolute top-0 left-0 pointer-events-none"
+            style={{
+              width: "45%",
+              height: "55%",
+              background:
+                "radial-gradient(ellipse at 0% 0%, rgba(249,115,22,0.12) 0%, transparent 60%)",
+            }}
+          />
+
+          {/* Bottom-right warm fill */}
+          <div
+            aria-hidden
+            className="absolute bottom-0 right-0 pointer-events-none"
+            style={{
+              width: "40%",
+              height: "40%",
+              background:
+                "radial-gradient(ellipse at 100% 100%, rgba(249,115,22,0.06) 0%, transparent 65%)",
+            }}
+          />
+
+          {/* Ghost step number — bottom-right, orange tinted, large */}
           <span
             aria-hidden
             className="absolute font-heading font-black select-none pointer-events-none leading-none"
             style={{
-              bottom: "0",
-              right: "clamp(1rem, 2.5vw, 2rem)",
-              fontSize: "clamp(5.5rem, 9vw, 9rem)",
+              bottom: "-0.15em",
+              right: "clamp(1rem, 2.5vw, 2.5rem)",
+              fontSize: "clamp(7rem, 12vw, 12rem)",
               color: "transparent",
-              WebkitTextStroke: "2px rgba(255,255,255,0.22)",
+              WebkitTextStroke: "2px rgba(249,115,22,0.18)",
               zIndex: 1,
+              filter: "drop-shadow(0 0 30px rgba(249,115,22,0.08))",
             }}
           >
             {num}
           </span>
 
-          {/* Subtle top-left orange ambient */}
-          <div
-            aria-hidden
-            className="absolute top-0 left-0 pointer-events-none"
-            style={{
-              width: "38%",
-              height: "50%",
-              background:
-                "radial-gradient(ellipse at 0% 0%, rgba(249,115,22,0.1) 0%, transparent 65%)",
-            }}
-          />
-
           {/* ── Content ─────────────────────────────────────── */}
           <div
             className="relative flex flex-col md:flex-row"
-            style={{
-              position: "relative",
-              zIndex: 2,
-              padding: "clamp(2rem, 3.5vw, 3.5rem)",
-            }}
+            style={{ position: "relative", zIndex: 2, padding: "clamp(2rem, 3.5vw, 3.5rem)" }}
           >
 
-            {/* ── Left col: image icon + step label ─────────── */}
+            {/* ── Left col: icon + vertical step label ─────── */}
             <div
               className="md:shrink-0 flex flex-row md:flex-col items-center md:items-start justify-between md:justify-between md:pr-8"
-              style={{ minWidth: "clamp(56px, 7vw, 88px)" }}
+              style={{ minWidth: "clamp(56px, 7vw, 90px)" }}
             >
               <div className="flex items-center gap-3 md:block">
-                {/* Step image icon */}
+                {/* Icon with glow box */}
                 <div
-                  className="relative shrink-0"
+                  className="relative shrink-0 flex items-center justify-center rounded-xl"
                   style={{
-                    width: "clamp(2.6rem, 4vw, 3.4rem)",
-                    height: "clamp(2.6rem, 4vw, 3.4rem)",
+                    width: "clamp(2.8rem, 4.2vw, 3.6rem)",
+                    height: "clamp(2.8rem, 4.2vw, 3.6rem)",
+                    background: "rgba(249,115,22,0.08)",
+                    border: "1px solid rgba(249,115,22,0.2)",
+                    boxShadow: "0 0 20px rgba(249,115,22,0.12), inset 0 1px 0 rgba(249,115,22,0.15)",
+                    padding: "8px",
                   }}
                 >
                   <Image
@@ -114,120 +125,129 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: {
                     alt={title}
                     fill
                     sizes="72px"
-                    className="object-contain"
-                    style={{ filter: "drop-shadow(0 0 10px rgba(249,115,22,0.35))" }}
+                    className="object-contain p-2"
+                    style={{ filter: "drop-shadow(0 0 8px rgba(249,115,22,0.5))" }}
                   />
                 </div>
 
-                {/* Step label — mobile only (horizontal) */}
-                <p
-                  className="font-body font-semibold text-white/25 uppercase md:hidden"
-                  style={{ fontSize: "8px", letterSpacing: "0.26em" }}
+                {/* Step label — mobile */}
+                <span
+                  className="font-body font-semibold text-[#f97316]/50 uppercase md:hidden"
+                  style={{ fontSize: "8px", letterSpacing: "0.28em" }}
                 >
                   Step {num}
-                </p>
+                </span>
               </div>
 
-              {/* Step label — desktop only (vertical) */}
-              <p
-                className="font-body font-semibold text-white/20 uppercase hidden md:block"
+              {/* Step label — desktop vertical */}
+              <span
+                className="font-body font-semibold text-[#f97316]/40 uppercase hidden md:block"
                 style={{
                   fontSize: "8px",
-                  letterSpacing: "0.28em",
+                  letterSpacing: "0.32em",
                   writingMode: "vertical-rl",
                   transform: "rotate(180deg)",
                 }}
               >
                 Step {num}
-              </p>
+              </span>
             </div>
 
-            {/* ── Vertical divider (desktop only) ─────────────── */}
+            {/* ── Vertical divider (desktop) ───────────────── */}
             <div
-              className="hidden md:block shrink-0 self-stretch w-px mx-1"
+              className="hidden md:block shrink-0 self-stretch w-px mx-2"
               style={{
                 background:
-                  "linear-gradient(to bottom, transparent 0%, rgba(249,115,22,0.3) 18%, rgba(249,115,22,0.18) 82%, transparent 100%)",
+                  "linear-gradient(to bottom, transparent 0%, rgba(249,115,22,0.4) 15%, rgba(249,115,22,0.22) 85%, transparent 100%)",
               }}
             />
 
-            {/* ── Right col: all text ──────────────────────────── */}
-            <div className="flex-1 flex flex-col mt-5 md:mt-0 md:pl-8">
+            {/* ── Right col: text ──────────────────────────── */}
+            <div className="flex-1 flex flex-col mt-6 md:mt-0 md:pl-9">
 
               <div className="flex-1">
                 {/* Title */}
                 <h3
-                  className="font-heading font-black text-white leading-[0.88] mb-2.5"
-                  style={{ fontSize: "clamp(2.2rem, 4vw, 3.8rem)" }}
+                  className="font-heading font-black text-white leading-[0.88] mb-3"
+                  style={{ fontSize: "clamp(2.4rem, 4.2vw, 4rem)" }}
                 >
                   {title}
                 </h3>
 
                 {/* Subtitle */}
                 <p
-                  className="font-heading font-black leading-snug mb-3"
+                  className="font-heading font-bold leading-snug mb-4"
                   style={{
-                    fontSize: "clamp(0.92rem, 1.45vw, 1.2rem)",
-                    color: "rgba(249,115,22,0.9)",
+                    fontSize: "clamp(0.95rem, 1.5vw, 1.22rem)",
+                    color: "rgba(249,115,22,0.95)",
+                    letterSpacing: "0.01em",
                   }}
                 >
                   {subtitle}
                 </p>
 
-                {/* Orange divider */}
+                {/* Orange short rule */}
                 <div
-                  className="mb-4 w-9 h-px"
-                  style={{ background: "rgba(249,115,22,0.5)" }}
+                  className="mb-5 h-px"
+                  style={{
+                    width: "clamp(36px, 3vw, 52px)",
+                    background: "linear-gradient(to right, rgba(249,115,22,0.8), transparent)",
+                  }}
                 />
 
-                {/* Description */}
+                {/* Main description */}
                 <p
-                  className="font-body mb-3"
+                  className="font-body mb-4"
                   style={{
-                    fontSize: "clamp(13px, 1.05vw, 14.5px)",
-                    lineHeight: 1.88,
-                    color: "rgba(255,255,255,0.62)",
+                    fontSize: "clamp(14px, 1.1vw, 15px)",
+                    lineHeight: 1.85,
+                    color: "rgba(255,255,255,0.78)",
                   }}
                 >
                   {desc}
                 </p>
 
-                {/* Extra paragraph — desktop only */}
-                <p
-                  className="font-body hidden md:block"
-                  style={{
-                    fontSize: "clamp(13px, 1.05vw, 14.5px)",
-                    lineHeight: 1.88,
-                    color: "rgba(255,255,255,0.45)",
-                  }}
-                >
-                  {extraDesc}
-                </p>
+                {/* Extra paragraph — desktop */}
+                {extraDesc && (
+                  <p
+                    className="font-body hidden md:block"
+                    style={{
+                      fontSize: "clamp(13.5px, 1vw, 14.5px)",
+                      lineHeight: 1.85,
+                      color: "rgba(255,255,255,0.52)",
+                    }}
+                  >
+                    {extraDesc}
+                  </p>
+                )}
               </div>
 
-              {/* Tags — pinned to bottom */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-auto pt-6 pb-1">
-                {tags.map((tag: string, i: number) => (
-                  <div key={tag} className="flex items-center gap-2">
+              {/* Tags — pill chips */}
+              {tags.length > 0 && (
+                <div
+                  className="flex flex-wrap gap-2 mt-auto pt-6"
+                  style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+                >
+                  {tags.map((tag: string) => (
                     <span
-                      className="shrink-0 w-1 h-1 rounded-full"
+                      key={tag}
+                      className="font-body"
                       style={{
-                        background: "#f97316",
-                        boxShadow: "0 0 5px rgba(249,115,22,0.6)",
+                        fontSize: "11.5px",
+                        letterSpacing: "0.025em",
+                        color: "rgba(255,255,255,0.6)",
+                        background: "rgba(255,255,255,0.05)",
+                        border: "1px solid rgba(255,255,255,0.09)",
+                        borderRadius: "999px",
+                        padding: "4px 12px",
+                        whiteSpace: "nowrap",
                       }}
-                    />
-                    <span
-                      className="font-body text-white/35"
-                      style={{ fontSize: "12px", letterSpacing: "0.015em" }}
                     >
                       {tag}
                     </span>
-                    {i < tags.length - 1 && (
-                      <span className="text-white/10 text-xs ml-1">—</span>
-                    )}
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
 
             </div>
           </div>
