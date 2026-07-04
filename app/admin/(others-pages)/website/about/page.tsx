@@ -1,10 +1,12 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { uploadImage } from "@/src/admin/lib/apiHelper";
 
 interface AboutData {
   heading_white:  string;
   heading_orange: string;
   paragraphs:     string[];
+  image:          string;
   cta_text:       string;
   cta_link:       string;
 }
@@ -13,6 +15,7 @@ const DEFAULT: AboutData = {
   heading_white:  "Who We ",
   heading_orange: "Are.",
   paragraphs:     [""],
+  image:          "",
   cta_text:       "",
   cta_link:       "",
 };
@@ -35,6 +38,8 @@ export default function AboutAdminPage() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved]   = useState(false);
   const [error, setError]   = useState("");
+  const [uploading, setUploading] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -46,6 +51,7 @@ export default function AboutAdminPage() {
           heading_white:  about.heading_white  ?? "Who We ",
           heading_orange: about.heading_orange ?? "Are.",
           paragraphs:     about.paragraphs?.length ? about.paragraphs : [""],
+          image:          about.image ?? "",
           cta_text:       about.cta_text ?? "",
           cta_link:       about.cta_link ?? "",
         });
@@ -57,6 +63,17 @@ export default function AboutAdminPage() {
 
   const set = <K extends keyof AboutData>(key: K, val: AboutData[K]) =>
     setForm((p) => ({ ...p, [key]: val }));
+
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const path = await uploadImage(file);
+      set("image", path);
+    } catch { setError("Upload failed."); }
+    finally { setUploading(false); }
+  };
 
   const setPara    = (i: number, v: string) =>
     setForm((p) => { const arr = [...p.paragraphs]; arr[i] = v; return { ...p, paragraphs: arr }; });
@@ -144,6 +161,35 @@ export default function AboutAdminPage() {
               </svg>
               Add Paragraph
             </button>
+          </div>
+        </Field>
+
+        {/* Image */}
+        <Field label="Image" hint="Shown on the left of the About section on the homepage">
+          <div className="flex items-center gap-4">
+            <div className="shrink-0 h-24 w-24 rounded-xl border border-gray-200 bg-gray-950 flex items-center justify-center overflow-hidden">
+              {form.image ? (
+                <img src={form.image} alt="About preview" className="h-full w-full object-cover" />
+              ) : (
+                <span className="text-xs text-white/20">No image</span>
+              )}
+            </div>
+            <div className="flex-1 space-y-2">
+              <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading}
+                className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 transition-colors">
+                {uploading ? (
+                  <><span className="h-3.5 w-3.5 rounded-full border-2 border-gray-400 border-t-brand-500 animate-spin" />Uploading…</>
+                ) : (
+                  <><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>Upload Image</>
+                )}
+              </button>
+              <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleUpload} />
+              <input type="text" value={form.image} onChange={(e) => set("image", e.target.value)}
+                placeholder="/images/about.webp" className={inputClass} />
+            </div>
           </div>
         </Field>
 

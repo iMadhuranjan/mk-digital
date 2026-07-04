@@ -64,7 +64,7 @@ function FAQRow({
         style={{
           position: "relative",
           borderRadius: 14,
-          padding: "clamp(14px,1.8vw,22px) clamp(14px,2vw,24px)",
+          padding: "clamp(10px,1.2vw,15px) clamp(12px,1.6vw,18px)",
           background: isOpen
             ? "linear-gradient(145deg, rgba(249,115,22,0.07) 0%, rgba(16,15,15,0.98) 100%)"
             : hov
@@ -101,7 +101,7 @@ function FAQRow({
         />
 
         {/* Question row */}
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 10, position: "relative", zIndex: 1 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, position: "relative", zIndex: 1 }}>
           {/* Number badge */}
           <span
             className="font-body"
@@ -111,7 +111,6 @@ function FAQRow({
               letterSpacing: "0.1em",
               color: isOpen ? "#f97316" : "rgba(255,255,255,0.22)",
               flexShrink: 0,
-              paddingTop: 2,
               transition: "color 0.26s ease",
               minWidth: "clamp(18px, 1.5vw, 22px)",
             }}
@@ -121,7 +120,7 @@ function FAQRow({
 
           {/* Question text */}
           <p
-            className="font-heading font-semibold"
+            className="font-heading font-bold"
             style={{
               fontSize: "clamp(13.5px, 1.25vw, 15px)",
               lineHeight: 1.48,

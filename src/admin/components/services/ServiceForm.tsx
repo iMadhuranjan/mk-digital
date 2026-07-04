@@ -10,6 +10,7 @@ export interface ServiceFormData {
   link: string;
   sort_order: number;
   is_active: boolean;
+  show_in_footer: boolean;
 }
 
 interface Props {
@@ -56,6 +57,7 @@ export default function ServiceForm({ initial, onSubmit, submitLabel = "Save" }:
     link:       initial?.link       ?? "",
     sort_order: initial?.sort_order ?? 0,
     is_active:  initial?.is_active  ?? true,
+    show_in_footer: initial?.show_in_footer ?? false,
   });
   const [iconTab, setIconTab]     = useState<"url" | "svg">(
     initial?.icon?.trimStart().startsWith("<") ? "svg" : "url"
@@ -215,18 +217,32 @@ export default function ServiceForm({ initial, onSubmit, submitLabel = "Save" }:
         </div>
       </Field>
 
-      {/* Status */}
-      <Field label="Status">
-        <button type="button" onClick={() => set("is_active", !form.is_active)}
-          className={`relative inline-flex h-11 w-full items-center gap-3 rounded-xl border px-4 text-sm font-medium transition-colors ${
-            form.is_active ? "border-green-200 bg-green-50 text-green-700" : "border-gray-200 bg-gray-50 text-gray-500"
-          }`}>
-          <span className={`h-4 w-8 rounded-full transition-colors ${form.is_active ? "bg-green-500" : "bg-gray-300"}`}>
-            <span className={`block h-4 w-4 rounded-full bg-white shadow transition-transform ${form.is_active ? "translate-x-4" : "translate-x-0"}`} />
-          </span>
-          {form.is_active ? "Active (visible on website)" : "Inactive (hidden from website)"}
-        </button>
-      </Field>
+      {/* Status + Footer */}
+      <div className="flex flex-col sm:flex-row gap-5">
+        <Field label="Status">
+          <button type="button" onClick={() => set("is_active", !form.is_active)}
+            className={`relative inline-flex h-11 w-fit items-center gap-3 rounded-xl border px-4 text-sm font-medium transition-colors ${
+              form.is_active ? "border-green-200 bg-green-50 text-green-700" : "border-gray-200 bg-gray-50 text-gray-500"
+            }`}>
+            <span className={`h-4 w-8 rounded-full transition-colors ${form.is_active ? "bg-green-500" : "bg-gray-300"}`}>
+              <span className={`block h-4 w-4 rounded-full bg-white shadow transition-transform ${form.is_active ? "translate-x-4" : "translate-x-0"}`} />
+            </span>
+            {form.is_active ? "Active (visible on website)" : "Inactive (hidden from website)"}
+          </button>
+        </Field>
+
+        <Field label="Footer" hint="Show this service as a link in the site footer">
+          <button type="button" onClick={() => set("show_in_footer", !form.show_in_footer)}
+            className={`relative inline-flex h-11 w-fit items-center gap-3 rounded-xl border px-4 text-sm font-medium transition-colors ${
+              form.show_in_footer ? "border-brand-200 bg-brand-50 text-brand-700" : "border-gray-200 bg-gray-50 text-gray-500"
+            }`}>
+            <span className={`h-4 w-8 rounded-full transition-colors ${form.show_in_footer ? "bg-brand-500" : "bg-gray-300"}`}>
+              <span className={`block h-4 w-4 rounded-full bg-white shadow transition-transform ${form.show_in_footer ? "translate-x-4" : "translate-x-0"}`} />
+            </span>
+            {form.show_in_footer ? "Shown in footer" : "Not shown in footer"}
+          </button>
+        </Field>
+      </div>
 
       {error && <p className="text-sm font-medium text-red-500">{error}</p>}
 

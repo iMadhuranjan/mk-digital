@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getServicePage, getAllPublishedServiceSlugs } from "@/src/libs/getServicePage";
 import { getGeneralSettings } from "@/src/libs/getGeneralSettings";
+import { getFooterServices } from "@/src/libs/getServices";
 import { getHero } from "@/src/libs/getHero";
 import { Navbar } from "@/src/components/layout/Navbar";
 import { Footer } from "@/src/components/sections/Footer";
@@ -25,10 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [page, settings, hero] = await Promise.all([
+  const [page, settings, hero, footerServices] = await Promise.all([
     getServicePage(slug),
     getGeneralSettings(),
     getHero(),
+    getFooterServices(),
   ]);
   if (!page) notFound();
 
@@ -41,6 +43,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         whatsapp={settings.whatsapp} instagram={settings.instagram}
         linkedin={settings.linkedin} facebook={settings.facebook}
         twitter={settings.twitter} youtube={settings.youtube}
+        services={footerServices}
       />
       <WhatsAppFloat href={settings.whatsapp} />
     </main>

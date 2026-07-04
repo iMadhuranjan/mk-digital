@@ -5,14 +5,6 @@ import { motion } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const SERVICES = [
-  "Web Design & Development",
-  "E-commerce Solutions",
-  "SEO & Digital Marketing",
-  "AI Powered Solutions",
-  "Digital Marketing",
-];
-
 const ICON_EMAIL   = "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z";
 const ICON_PHONE   = "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z";
 const ICON_ADDRESS = "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z";
@@ -91,12 +83,14 @@ interface FooterSettings {
   phone?: string; email?: string; address?: string;
   whatsapp?: string; instagram?: string; linkedin?: string;
   facebook?: string; twitter?: string; youtube?: string;
+  services?: { title: string; link: string }[];
 }
 
 export function Footer({
   phone = "", email = "", address = "",
   whatsapp = "", instagram = "", linkedin = "",
   facebook = "", twitter = "", youtube = "",
+  services = [],
 }: FooterSettings = {}) {
   // Always show 3 contact rows; fall back to placeholder text so footer never looks empty
   const contactItems: { icon: string; text: string; href: string }[] = [
@@ -179,7 +173,10 @@ export function Footer({
         <div className="hidden lg:block" style={{ width: 1, alignSelf: "stretch", background: "rgba(255,255,255,0.05)", flexShrink: 0 }} />
 
         {/* RIGHT — Services + Contact */}
-        <div style={{ display: "flex", gap: "clamp(48px,7vw,120px)", flexWrap: "wrap", flex: 1, position: "relative", zIndex: 1, alignItems: "flex-start" }}>
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-white/6"
+          style={{ gap: "clamp(32px,5vw,80px)", flex: 1, position: "relative", zIndex: 1 }}
+        >
 
           {/* Services */}
           <div>
@@ -190,15 +187,14 @@ export function Footer({
               </p>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              {SERVICES.map((s) => <LinkItem key={s} label={s} href="#services" />)}
+              {services.length > 0
+                ? services.map((s) => <LinkItem key={s.title} label={s.title} href={s.link} />)
+                : <LinkItem label="Our Services" href="#services" />}
             </div>
           </div>
 
-          {/* Thin separator */}
-          <div className="hidden sm:block" style={{ width: 1, alignSelf: "stretch", background: "rgba(255,255,255,0.06)", flexShrink: 0 }} />
-
           {/* Contact */}
-          <div>
+          <div className="sm:pl-[clamp(32px,5vw,80px)]">
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 22 }}>
               <span style={{ width: 22, height: 2, background: "#f97316", borderRadius: 2, display: "inline-block" }} />
               <p className="font-body" style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "#f97316", fontWeight: 700, margin: 0 }}>
@@ -255,7 +251,7 @@ export function Footer({
           fontSize: "clamp(72px,14vw,200px)",
           letterSpacing: "-0.03em",
           whiteSpace: "nowrap",
-          WebkitTextStroke: "1px rgba(255,255,255,0.045)",
+          WebkitTextStroke: "1px rgba(255,255,255,0.1)",
           color: "transparent",
           userSelect: "none",
           zIndex: 0,

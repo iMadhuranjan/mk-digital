@@ -44,7 +44,7 @@ export function Testimonials({ slides }: Props) {
 
   return (
     <section
-      className="flex flex-col lg:flex-row lg:items-center lg:min-h-[90vh]"
+      className="flex flex-col lg:flex-row lg:items-center lg:min-h-140"
       style={{ position: "relative", background: "#0a0a0a", overflow: "hidden" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -126,7 +126,7 @@ export function Testimonials({ slides }: Props) {
 
       {/* ── Content column ─────────────────────────────────────── */}
       <div
-        className="relative flex flex-col w-full lg:min-h-[90vh] justify-start"
+        className="relative flex flex-col w-full lg:min-h-140 justify-start"
         style={{ maxWidth: "clamp(340px, 70%, 820px)", padding: "clamp(40px,5vw,40px) clamp(20px,6vw,96px)" }}
       >
         {/* Eyebrow */}

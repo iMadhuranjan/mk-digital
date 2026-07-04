@@ -30,31 +30,15 @@ export function About({ about }: { about: AboutData }) {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={VP}
             transition={{ duration: 0.8, ease: EASE }}
-            className="relative"
-            style={{
-              width: "clamp(220px, 28vw, 400px)",
-              height: "clamp(220px, 28vw, 400px)",
-              borderRadius: "20px",
-              overflow: "hidden",
-              boxShadow: "0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(249,115,22,0.1)",
-            }}
+            className="relative w-[clamp(160px,55vw,240px)] h-[clamp(160px,55vw,240px)] lg:w-[clamp(220px,28vw,400px)] lg:h-[clamp(220px,28vw,400px)]"
           >
             <Image
-              src="/images/about.webp"
+              src={about.image}
               alt="About MK Digital"
               fill
               sizes="(max-width: 1024px) 80vw, 38vw"
-              className="object-cover object-center"
+              className="object-contain object-center"
               priority
-            />
-            {/* Subtle orange rim overlay */}
-            <div
-              aria-hidden
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  "radial-gradient(ellipse at 0% 100%, rgba(249,115,22,0.12) 0%, transparent 55%)",
-              }}
             />
           </motion.div>
         </div>

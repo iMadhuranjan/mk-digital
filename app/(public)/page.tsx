@@ -13,7 +13,7 @@ import { Footer } from "@/src/components/sections/Footer";
 import { WhatsAppFloat } from "@/src/components/ui/WhatsAppFloat";
 import { getActiveTestimonials } from "@/src/libs/getTestimonials";
 import { getActiveFAQs } from "@/src/libs/getFAQs";
-import { getActiveServices } from "@/src/libs/getServices";
+import { getActiveServices, getFooterServices } from "@/src/libs/getServices";
 import { getActiveProcessSteps } from "@/src/libs/getProcess";
 import { getAbout } from "@/src/libs/getAbout";
 import { getTechStack } from "@/src/libs/getTechStack";
@@ -24,7 +24,7 @@ import { getProjects } from "@/src/libs/getProjects";
 import { WorkSection } from "@/src/components/sections/WorkSection";
 
 export default async function Home() {
-  const [testimonials, faqs, services, processSteps, about, techStack, clientLogos, hero, settings, allProjects] =
+  const [testimonials, faqs, services, processSteps, about, techStack, clientLogos, hero, settings, allProjects, footerServices] =
     await Promise.all([
       getActiveTestimonials(),
       getActiveFAQs(),
@@ -36,6 +36,7 @@ export default async function Home() {
       getHero(),
       getGeneralSettings(),
       getProjects(),
+      getFooterServices(),
     ]);
 
   const featuredProjects = allProjects.filter((p) => p.is_featured).slice(0, 3);
@@ -64,6 +65,7 @@ export default async function Home() {
         facebook={settings.facebook}
         twitter={settings.twitter}
         youtube={settings.youtube}
+        services={footerServices}
       />
       <WhatsAppFloat href={settings.whatsapp || hero.whatsapp_link} />
     </main>

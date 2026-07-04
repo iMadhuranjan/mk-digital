@@ -30,3 +30,24 @@ export async function getActiveServices(): Promise<ServiceItem[]> {
     sort_order: d.sort_order ?? 0,
   }));
 }
+
+export interface FooterServiceItem {
+  _id: string;
+  title: string;
+  link: string;
+}
+
+export async function getFooterServices(): Promise<FooterServiceItem[]> {
+  noStore();
+  await dbConnect();
+  const docs = await Service.find({ is_active: true, is_deleted: false, show_in_footer: true })
+    .sort({ sort_order: 1, createdAt: 1 })
+    .select("title link")
+    .lean();
+
+  return docs.map((d: any) => ({
+    _id:   String(d._id),
+    title: d.title,
+    link:  d.link || "#services",
+  }));
+}

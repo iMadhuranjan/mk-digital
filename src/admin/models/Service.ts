@@ -9,6 +9,7 @@ export interface IService extends Document {
   sort_order: number;
   is_active: boolean;
   is_deleted: boolean;
+  show_in_footer: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -23,6 +24,7 @@ const ServiceSchema = new Schema<IService>(
     sort_order: { type: Number, default: 0 },
     is_active: { type: Boolean, default: true },
     is_deleted: { type: Boolean, default: false },
+    show_in_footer: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

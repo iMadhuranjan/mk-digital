@@ -7,6 +7,7 @@ const DEFAULT = {
   heading_white:  "Who We ",
   heading_orange: "Are.",
   paragraphs:     [],
+  image:          "/images/about.webp",
   cta_text:       "",
   cta_link:       "",
 };
@@ -22,7 +23,7 @@ export async function PATCH(req: NextRequest) {
   if (!auth) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   await dbConnect();
   const body = await req.json();
-  const { heading_white, heading_orange, paragraphs, cta_text, cta_link } = body;
+  const { heading_white, heading_orange, paragraphs, image, cta_text, cta_link } = body;
 
   const about = await AboutContent.findOneAndUpdate(
     {},
@@ -32,6 +33,7 @@ export async function PATCH(req: NextRequest) {
       paragraphs:     Array.isArray(paragraphs)
         ? paragraphs.map((p: string) => p.trim()).filter(Boolean)
         : [],
+      image:    image?.trim()    || "/images/about.webp",
       cta_text: cta_text?.trim()  ?? "",
       cta_link: cta_link?.trim()  ?? "",
     },

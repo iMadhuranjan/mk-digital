@@ -1,5 +1,6 @@
 import { getProjects } from "@/src/libs/getProjects";
 import { getGeneralSettings } from "@/src/libs/getGeneralSettings";
+import { getFooterServices } from "@/src/libs/getServices";
 import { Navbar } from "@/src/components/layout/Navbar";
 import { Footer } from "@/src/components/sections/Footer";
 import { WhatsAppFloat } from "@/src/components/ui/WhatsAppFloat";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const [projects, settings] = await Promise.all([getProjects(), getGeneralSettings()]);
+  const [projects, settings, footerServices] = await Promise.all([getProjects(), getGeneralSettings(), getFooterServices()]);
 
   const schema = {
     "@context":      "https://schema.org",
@@ -38,6 +39,7 @@ export default async function WorkPage() {
         whatsapp={settings.whatsapp} instagram={settings.instagram}
         linkedin={settings.linkedin} facebook={settings.facebook}
         twitter={settings.twitter} youtube={settings.youtube}
+        services={footerServices}
       />
       <WhatsAppFloat href={settings.whatsapp} />
     </>
