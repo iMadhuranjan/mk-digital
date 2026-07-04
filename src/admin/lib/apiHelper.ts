@@ -5,7 +5,7 @@ export function getBaseUrl(): string {
   return `http://localhost:${process.env.PORT ?? 3000}`;
 }
 
-/** Upload a file to /public/uploads and return the public path /uploads/filename */
+/** Upload a file to Vercel Blob storage and return its public URL */
 export async function uploadImage(file: File): Promise<string> {
   const form = new FormData();
   form.append("file", file);

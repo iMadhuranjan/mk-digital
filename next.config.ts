@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "i.pravatar.cc" },
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
     ],
   },
   webpack(config) {
