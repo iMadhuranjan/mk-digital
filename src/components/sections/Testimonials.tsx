@@ -7,6 +7,22 @@ import type { TestimonialSlide } from "@/src/libs/getTestimonials";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/** Builds a wavy/scalloped ring path (viewBox 0 0 200 200, centered at 100,100). */
+function wavePath(radius: number, amplitude: number, bumps: number, points = 160) {
+  let d = "";
+  for (let i = 0; i <= points; i++) {
+    const t = (i / points) * Math.PI * 2;
+    const r = radius + amplitude * Math.sin(bumps * t);
+    const x = (100 + r * Math.cos(t)).toFixed(2);
+    const y = (100 + r * Math.sin(t)).toFixed(2);
+    d += (i === 0 ? "M" : "L") + x + "," + y + " ";
+  }
+  return d + "Z";
+}
+
+const WAVE_OUTER = wavePath(96, 2.5, 9);
+const WAVE_INNER = wavePath(84, 2, 13);
+
 interface Props { slides: TestimonialSlide[] }
 
 export function Testimonials({ slides }: Props) {
@@ -33,74 +49,84 @@ export function Testimonials({ slides }: Props) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* ── Full-bleed photo — right half (desktop only) ─────── */}
+      {/* ── Circular portrait — right side (desktop only) ─────── */}
       <div
         className="hidden lg:block"
         style={{
           position: "absolute",
-          top: "12%", right: "clamp(16px,3vw,48px)", bottom: "12%",
-          width: "34%", borderRadius: 20, overflow: "hidden", zIndex: 0,
+          top: "46%", left: "63%",
+          transform: "translateY(-50%)", zIndex: 0,
+          width: "clamp(260px,26vw,380px)", aspectRatio: "1 / 1",
         }}
       >
-        <AnimatePresence>
-          <motion.div
-            key={`photo-${active}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.7, ease: "easeInOut" }}
-            style={{ position: "absolute", inset: 0 }}
-          >
-            <Image
-              src={slide.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(slide.name)}&background=1a1a1a&color=f97316&size=400`}
-              alt={slide.name}
-              fill sizes="34vw"
-              style={{ objectFit: "cover", objectPosition: "center top" }}
-              priority={active === 0}
-            />
-          </motion.div>
-        </AnimatePresence>
+        {/* Outer decorative w2ve ring — slow rotate, pivots on its own center */}
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 70, repeat: Infinity, ease: "linear" }}
+          style={{ position: "absolute", inset: "-2%" }}
+        >
+          <svg viewBox="0 0 200 200" width="100%" height="100%">
+            <path d={WAVE_OUTER} fill="none" stroke={slide.accent} strokeWidth={1}
+              opacity={0.22} style={{ transition: "stroke 0.6s ease" }} />
+          </svg>
+        </motion.div>
 
-        {/* Left gradient */}
-        <div aria-hidden style={{
-          position: "absolute", inset: 0, zIndex: 2,
-          background: "linear-gradient(to right, #0a0a0a 0%, rgba(10,10,10,0.55) 28%, transparent 58%)",
-        }} />
-        {/* Bottom gradient */}
-        <div aria-hidden style={{
-          position: "absolute", bottom: 0, left: 0, right: 0, height: "35%", zIndex: 2,
-          background: "linear-gradient(to top, rgba(10,10,10,0.65) 0%, transparent 100%)",
-        }} />
+        {/* Inner decorative wave ring — slow counter-rotate, pivots on its own center */}
+        <motion.div
+          animate={{ rotate: -360 }}
+          transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+          style={{ position: "absolute", inset: "6%" }}
+        >
+          <svg viewBox="0 0 200 200" width="100%" height="100%">
+            <path d={WAVE_INNER} fill="none" stroke={slide.accent} strokeWidth={1.4}
+              strokeLinejoin="round" opacity={0.42} style={{ transition: "stroke 0.6s ease" }} />
+          </svg>
+        </motion.div>
 
-        {/* Accent bar — top */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`bar-${active}`}
-            initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} exit={{ scaleX: 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
-            style={{ position: "absolute", top: 0, left: 0, right: 0, height: 4,
-              background: slide.accent, transformOrigin: "left", zIndex: 3 }}
-          />
-        </AnimatePresence>
-
-        {/* Name badge — bottom left of photo */}
-        <div style={{ position: "absolute", bottom: 20, left: 20, zIndex: 3 }}>
-          <AnimatePresence mode="wait">
+        {/* Frame + circular photo */}
+        <div
+          style={{
+            position: "absolute", inset: "16%", borderRadius: "50%", overflow: "hidden",
+            border: "2px solid rgba(255,255,255,0.16)",
+            boxShadow: "0 0 0 8px rgba(255,255,255,0.03), 0 18px 44px rgba(0,0,0,0.5)",
+          }}
+        >
+          <AnimatePresence>
             <motion.div
-              key={`badge-${active}`}
-              initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.4, ease: EASE }}
+              key={`photo-${active}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.7, ease: "easeInOut" }}
+              style={{ position: "absolute", inset: 0 }}
             >
-              <p className="font-heading font-black" style={{ fontSize: 14, color: "#fff" }}>{slide.name}</p>
-              <p className="font-body" style={{ fontSize: 11, color: "rgba(255,255,255,0.5)" }}>{slide.role}</p>
+              <Image
+                src={slide.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(slide.name)}&background=1a1a1a&color=f97316&size=400`}
+                alt={slide.name}
+                fill sizes="380px"
+                style={{ objectFit: "cover", objectPosition: "center top" }}
+                priority={active === 0}
+              />
             </motion.div>
           </AnimatePresence>
         </div>
+
+        {/* Accent marker — top-right of frame */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`dot-${active}`}
+            initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
+            transition={{ duration: 0.4, ease: EASE }}
+            style={{ position: "absolute", top: "10%", right: "10%", width: 14, height: 14,
+              borderRadius: "50%", background: slide.accent, border: "3px solid #0a0a0a",
+              transition: "background 0.5s ease" }}
+          />
+        </AnimatePresence>
       </div>
 
       {/* ── Content column ─────────────────────────────────────── */}
       <div
-        className="relative flex flex-col w-full lg:min-h-[90vh] lg:justify-center"
+        className="relative flex flex-col w-full lg:min-h-[90vh] justify-start"
         style={{ maxWidth: "clamp(340px, 70%, 820px)", padding: "clamp(40px,5vw,40px) clamp(20px,6vw,96px)" }}
       >
         {/* Eyebrow */}
@@ -124,7 +150,7 @@ export function Testimonials({ slides }: Props) {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div aria-hidden className="font-heading font-black select-none pointer-events-none"
             style={{ fontSize: "clamp(48px,7vw,88px)", lineHeight: 0.8, color: slide.accent,
-              opacity: 0.08, transition: "color 0.6s ease", userSelect: "none", marginBottom: -10 }}>
+              opacity: 0.22, transition: "color 0.6s ease", userSelect: "none", marginBottom: -10 }}>
             &#8220;
           </div>
 
@@ -134,19 +160,10 @@ export function Testimonials({ slides }: Props) {
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.48, ease: EASE }}
             >
-              {/* Stars */}
-              <div style={{ display: "flex", gap: 4, marginBottom: 20 }}>
-                {Array(5).fill(0).map((_, i) => (
-                  <svg key={i} width={17} height={17} viewBox="0 0 20 20" fill={slide.accent}>
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-
               {/* Quote text */}
               <p className="font-body"
-                style={{ fontSize: "clamp(1.05rem,1.9vw,1.42rem)", lineHeight: 1.82,
-                  color: "rgba(255,255,255,0.84)", fontStyle: "italic", marginBottom: 32 }}>
+                style={{ fontSize: "clamp(0.92rem,1.55vw,1.15rem)", lineHeight: 1.82,
+                  color: "rgba(255,255,255,0.68)", fontStyle: "italic", marginBottom: 32 }}>
                 {slide.quote}
               </p>
 

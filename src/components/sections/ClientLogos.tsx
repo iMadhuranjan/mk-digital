@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import type { ClientLogoItem } from "@/src/libs/getClientLogos";
 
-const BASE_SPEED = 0.5;
+const BASE_SPEED = 2;
 
 /* ── Single logo item ────────────────────────────────────── */
 function LogoItem({ name, logo, h }: { name: string; logo: string; h: number; }) {
@@ -15,30 +16,37 @@ function LogoItem({ name, logo, h }: { name: string; logo: string; h: number; })
       style={{ paddingInline: "clamp(22px, 3.2vw, 52px)" }}
     >
       {!err ? (
-        <img
-          src={logo}
-          alt={name}
-          onError={() => setErr(true)}
-          draggable={false}
+        <div
           style={{
-            display: "block",
+            position: "relative",
             height: h,
-            width: "auto",
-            maxWidth: 170,
-            objectFit: "contain",
-            filter: "grayscale(1) brightness(0) invert(1)",
+            width: 170,
             opacity: 0.35,
             transition: "opacity 0.3s ease, transform 0.3s ease",
           }}
           onMouseEnter={e => {
-            (e.currentTarget as HTMLImageElement).style.opacity = "0.8";
-            (e.currentTarget as HTMLImageElement).style.transform = "scale(1.1)";
+            (e.currentTarget as HTMLDivElement).style.opacity = "0.8";
+            (e.currentTarget as HTMLDivElement).style.transform = "scale(1.1)";
           }}
           onMouseLeave={e => {
-            (e.currentTarget as HTMLImageElement).style.opacity = "0.35";
-            (e.currentTarget as HTMLImageElement).style.transform = "scale(1)";
+            (e.currentTarget as HTMLDivElement).style.opacity = "0.35";
+            (e.currentTarget as HTMLDivElement).style.transform = "scale(1)";
           }}
-        />
+        >
+          <Image
+            src={logo}
+            alt={name}
+            fill
+            sizes="170px"
+            quality={60}
+            draggable={false}
+            onError={() => setErr(true)}
+            style={{
+              objectFit: "contain",
+              filter: "grayscale(1) brightness(0) invert(1)",
+            }}
+          />
+        </div>
       ) : (
         <span
           className="font-heading font-black uppercase whitespace-nowrap"
@@ -61,7 +69,6 @@ function LogoTicker({ clients }: { clients: ClientLogoItem[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const posRef = useRef(0);
   const velRef = useRef(BASE_SPEED);
-  const targetVel = useRef(BASE_SPEED);
   const lastScroll = useRef(0);
 
   useEffect(() => {
@@ -74,12 +81,11 @@ function LogoTicker({ clients }: { clients: ClientLogoItem[] }) {
     const onScroll = () => {
       const delta = window.scrollY - lastScroll.current;
       lastScroll.current = window.scrollY;
-      targetVel.current = BASE_SPEED + delta * 0.3;
+      velRef.current = BASE_SPEED + Math.abs(delta) * 0.3;
     };
 
     const tick = () => {
-      velRef.current += (targetVel.current - velRef.current) * 0.07;
-      targetVel.current += (BASE_SPEED - targetVel.current) * 0.055;
+      velRef.current += (BASE_SPEED - velRef.current) * 0.05;
       posRef.current -= velRef.current;
 
       const track = trackRef.current;
