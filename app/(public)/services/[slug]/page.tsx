@@ -6,7 +6,7 @@ import { getFooterServices } from "@/src/libs/getServices";
 import { getHero } from "@/src/libs/getHero";
 import { Navbar } from "@/src/components/layout/Navbar";
 import { Footer } from "@/src/components/sections/Footer";
-import { WhatsAppFloat } from "@/src/components/ui/WhatsAppFloat";
+import { ChatWidget } from "@/src/components/ui/ChatWidget";
 import { ServicePageClient } from "@/src/components/sections/ServicePageClient";
 
 export async function generateStaticParams() {
@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         twitter={settings.twitter} youtube={settings.youtube}
         services={footerServices}
       />
-      <WhatsAppFloat href={settings.whatsapp} />
+      <ChatWidget />
     </main>
   );
 }
