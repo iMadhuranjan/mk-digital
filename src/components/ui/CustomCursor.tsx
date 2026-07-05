@@ -1,15 +1,22 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 export function CustomCursor() {
   const pathname = usePathname();
-  if (pathname.startsWith("/admin")) return null;
+  const isAdmin = pathname.startsWith("/admin");
+  const [isTouch, setIsTouch] = useState(false);
   const dotRef  = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const active = !isAdmin && !isTouch;
 
   useEffect(() => {
+    setIsTouch(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (!active) return;
     // Hide the native cursor on the public site
     document.documentElement.style.cursor = "none";
     document.body.style.cursor = "none";
@@ -22,9 +29,10 @@ export function CustomCursor() {
       document.body.style.cursor = "";
       document.getElementById("public-cursor-none")?.remove();
     };
-  }, []);
+  }, [active]);
 
   useEffect(() => {
+    if (!active) return;
     const mouse = { x: -200, y: -200 };
     const pos   = { x: -200, y: -200 }; // ring lerped position
     let scale   = 1;                     // ring scale (lerped)
@@ -75,7 +83,9 @@ export function CustomCursor() {
       document.removeEventListener("mouseover", onOver);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [active]);
+
+  if (!active) return null;
 
   return (
     <>

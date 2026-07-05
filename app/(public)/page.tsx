@@ -10,7 +10,7 @@ import { Testimonials } from "@/src/components/sections/Testimonials";
 import { FAQ } from "@/src/components/sections/FAQ";
 import { Contact } from "@/src/components/sections/Contact";
 import { Footer } from "@/src/components/sections/Footer";
-import { WhatsAppFloat } from "@/src/components/ui/WhatsAppFloat";
+import { ChatWidget } from "@/src/components/ui/ChatWidget";
 import { getActiveTestimonials } from "@/src/libs/getTestimonials";
 import { getActiveFAQs } from "@/src/libs/getFAQs";
 import { getActiveServices, getFooterServices } from "@/src/libs/getServices";
@@ -67,7 +67,7 @@ export default async function Home() {
         youtube={settings.youtube}
         services={footerServices}
       />
-      <WhatsAppFloat href={settings.whatsapp || hero.whatsapp_link} />
+      <ChatWidget />
     </main>
   );
 }

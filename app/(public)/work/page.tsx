@@ -3,7 +3,7 @@ import { getGeneralSettings } from "@/src/libs/getGeneralSettings";
 import { getFooterServices } from "@/src/libs/getServices";
 import { Navbar } from "@/src/components/layout/Navbar";
 import { Footer } from "@/src/components/sections/Footer";
-import { WhatsAppFloat } from "@/src/components/ui/WhatsAppFloat";
+import { ChatWidget } from "@/src/components/ui/ChatWidget";
 import WorkClient from "@/src/components/sections/WorkClient";
 import type { Metadata } from "next";
 
@@ -41,7 +41,7 @@ export default async function WorkPage() {
         twitter={settings.twitter} youtube={settings.youtube}
         services={footerServices}
       />
-      <WhatsAppFloat href={settings.whatsapp} />
+      <ChatWidget />
     </>
   );
 }

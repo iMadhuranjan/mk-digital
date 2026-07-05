@@ -14,6 +14,9 @@ interface Enquiry {
   is_read: boolean; createdAt: string;
 }
 
+interface ChatLogMessage { role: "user" | "bot"; text: string; }
+interface ChatLog { messages: ChatLogMessage[]; createdAt: string; }
+
 function Row({ label, value }: { label: string; value?: string }) {
   if (!value) return null;
   return (
@@ -28,6 +31,7 @@ export default function EnquiryDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const [enq, setEnq] = useState<Enquiry | null>(null);
+  const [chatLog, setChatLog] = useState<ChatLog | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -35,6 +39,7 @@ export default function EnquiryDetailPage() {
       .then((r) => r.json())
       .then((d) => {
         setEnq(d.enquiry);
+        setChatLog(d.chatLog ?? null);
         // Mark as read automatically
         if (d.enquiry && !d.enquiry.is_read) {
           fetch(`/api/admin/enquiries/${id}`, {
@@ -123,6 +128,28 @@ export default function EnquiryDetailPage() {
           <p className="text-sm text-gray-300 italic">No message provided.</p>
         )}
       </div>
+
+      {/* Chat transcript — only present for leads captured via the chat widget */}
+      {chatLog && chatLog.messages.length > 0 && (
+        <div className="rounded-2xl border border-orange-200 bg-orange-50/30 p-5">
+          <h2 className="text-xs font-bold text-orange-400 uppercase tracking-widest mb-3">Chat Transcript</h2>
+          <div className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+            {chatLog.messages.map((m, i) => (
+              <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+                <div
+                  className={`max-w-[80%] rounded-xl px-3.5 py-2 text-sm whitespace-pre-wrap ${
+                    m.role === "user"
+                      ? "bg-brand-500 text-white rounded-br-sm"
+                      : "bg-white border border-gray-200 text-gray-700 rounded-bl-sm"
+                  }`}
+                >
+                  {m.text}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Traffic source */}
       <div className="rounded-2xl border border-gray-200 bg-white p-5 space-y-0">

@@ -1,6 +1,7 @@
 import { dbConnect } from "@/src/libs/dbConnect";
 import { Enquiry } from "@/src/admin/models/Enquiry";
-import { NextRequest, NextResponse } from "next/server";
+import { sendLeadEmail } from "@/src/libs/sendLeadEmail";
+import { NextRequest, NextResponse, after } from "next/server";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -56,6 +57,16 @@ export async function POST(req: NextRequest) {
       { status: 500 }
     );
   }
+
+  after(() => sendLeadEmail({
+    name: name.trim(),
+    email: email.trim(),
+    phone: phone.trim(),
+    message: message.trim(),
+    source: source ?? "homepage",
+    serviceName: service_name ?? "",
+    selectedPlan: selected_plan ?? "",
+  }));
 
   return NextResponse.json({ ok: true });
 }
