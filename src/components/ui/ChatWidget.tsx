@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -450,13 +451,13 @@ export function ChatWidget() {
             >
               <div
                 style={{
+                  position: "relative",
                   width: 40, height: 40, borderRadius: "50%", flexShrink: 0,
-                  background: "linear-gradient(135deg, #ff8c38, #e05c00)",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  fontFamily: "var(--font-heading)", fontWeight: 900, fontSize: 16, color: "#fff",
+                  overflow: "hidden",
+                  border: "1.5px solid rgba(249,115,22,0.4)",
                 }}
               >
-                C
+                <Image src="/images/contact.png" alt="Cynthia" fill sizes="40px" style={{ objectFit: "cover" }} />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p className="font-heading font-black" style={{ fontSize: 14, color: "#fff", lineHeight: 1.2 }}>

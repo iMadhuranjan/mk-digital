@@ -1,7 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { dbConnect } from "@/src/libs/dbConnect";
 import { Enquiry } from "@/src/admin/models/Enquiry";
 import { ChatLog } from "@/src/admin/models/ChatLog";
+import { sendLeadEmail } from "@/src/libs/sendLeadEmail";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -46,6 +47,14 @@ export async function POST(req: NextRequest) {
       // The lead itself is already saved — don't fail the request if only the transcript save fails.
     }
   }
+
+  after(() => sendLeadEmail({
+    name: name.trim(),
+    email: email?.trim() || "not-provided@lead.chat",
+    phone: phone.trim(),
+    message: reason?.trim() || "Lead captured via chat widget",
+    source: "chat-widget",
+  }));
 
   return NextResponse.json({ ok: true });
 }
