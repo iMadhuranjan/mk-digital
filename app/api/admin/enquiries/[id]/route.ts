@@ -1,5 +1,6 @@
 import { dbConnect } from "@/src/libs/dbConnect";
 import { Enquiry } from "@/src/admin/models/Enquiry";
+import { ChatLog } from "@/src/admin/models/ChatLog";
 import { getAuthenticatedAdmin } from "@/src/admin/lib/adminAuth";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -10,7 +11,12 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   await dbConnect();
   const doc = await Enquiry.findById(id).lean();
   if (!doc) return NextResponse.json({ error: "Not found" }, { status: 404 });
-  return NextResponse.json({ enquiry: doc });
+
+  const chatLog = (doc as any).source === "chat-widget"
+    ? await ChatLog.findOne({ enquiry_id: id }).select("messages createdAt").lean()
+    : null;
+
+  return NextResponse.json({ enquiry: doc, chatLog });
 }
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
