@@ -117,9 +117,11 @@ export function Testimonials({ slides }: Props) {
             key={`dot-${active}`}
             initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
             transition={{ duration: 0.4, ease: EASE }}
-            style={{ position: "absolute", top: "10%", right: "10%", width: 14, height: 14,
+            style={{
+              position: "absolute", top: "10%", right: "10%", width: 14, height: 14,
               borderRadius: "50%", background: slide.accent, border: "3px solid #0a0a0a",
-              transition: "background 0.5s ease" }}
+              transition: "background 0.5s ease"
+            }}
           />
         </AnimatePresence>
       </div>
@@ -149,8 +151,10 @@ export function Testimonials({ slides }: Props) {
         {/* Quote */}
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div aria-hidden className="font-heading font-black select-none pointer-events-none"
-            style={{ fontSize: "clamp(48px,7vw,88px)", lineHeight: 0.8, color: slide.accent,
-              opacity: 0.22, transition: "color 0.6s ease", userSelect: "none", marginBottom: -10 }}>
+            style={{
+              fontSize: "clamp(48px,7vw,88px)", lineHeight: 0.8, color: slide.accent,
+              opacity: 0.22, transition: "color 0.6s ease", userSelect: "none", marginBottom: -10
+            }}>
             &#8220;
           </div>
 
@@ -162,8 +166,10 @@ export function Testimonials({ slides }: Props) {
             >
               {/* Quote text */}
               <p className="font-body"
-                style={{ fontSize: "clamp(0.92rem,1.55vw,1.15rem)", lineHeight: 1.82,
-                  color: "rgba(255,255,255,0.68)", fontStyle: "italic", marginBottom: 32 }}>
+                style={{
+                  fontSize: "clamp(0.92rem,1.55vw,1.15rem)", lineHeight: 1.82,
+                  color: "rgba(255,255,255,0.68)", fontStyle: "italic", marginBottom: 32
+                }}>
                 {slide.quote}
               </p>
 
@@ -171,8 +177,10 @@ export function Testimonials({ slides }: Props) {
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 {/* Avatar — mobile only */}
                 <div className="lg:hidden"
-                  style={{ width: 44, height: 44, borderRadius: "50%", overflow: "hidden",
-                    flexShrink: 0, position: "relative", border: `2px solid ${slide.accent}55` }}>
+                  style={{
+                    width: 44, height: 44, borderRadius: "50%", overflow: "hidden",
+                    flexShrink: 0, position: "relative", border: `2px solid ${slide.accent}55`
+                  }}>
                   <Image
                     src={slide.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(slide.name)}&background=1a1a1a&color=f97316&size=200`}
                     alt={slide.name} fill sizes="44px"
@@ -181,8 +189,10 @@ export function Testimonials({ slides }: Props) {
                 </div>
                 {/* Accent bar — desktop only */}
                 <div className="hidden lg:block"
-                  style={{ width: 3, height: 36, borderRadius: 99, background: slide.accent,
-                    flexShrink: 0, transition: "background 0.5s ease" }} />
+                  style={{
+                    width: 3, height: 36, borderRadius: 99, background: slide.accent,
+                    flexShrink: 0, transition: "background 0.5s ease"
+                  }} />
                 <div>
                   <p className="font-heading font-black" style={{ fontSize: 15, color: "#fff", marginBottom: 2 }}>
                     {slide.name}
@@ -221,10 +231,12 @@ function SlideDots({ total, active, accent, onGo }: {
     <div style={{ display: "flex", gap: 7, alignItems: "center" }}>
       {indices.map((i) => (
         <button key={i} onClick={() => onGo(i)} aria-label={`Slide ${i + 1}`}
-          style={{ width: i === active ? 22 : 6, height: 6, borderRadius: 99,
+          style={{
+            width: i === active ? 22 : 6, height: 6, borderRadius: 99,
             background: i === active ? accent : "rgba(255,255,255,0.18)",
             border: "none", outline: "none", padding: 0, cursor: "pointer", WebkitTapHighlightColor: "transparent",
-            transition: "width 0.36s cubic-bezier(0.22,1,0.36,1), background 0.28s ease" }} />
+            transition: "width 0.36s cubic-bezier(0.22,1,0.36,1), background 0.28s ease"
+          }} />
       ))}
     </div>
   );
