@@ -4,14 +4,7 @@ import { motion } from "framer-motion";
 import { EASE, VP, Label } from "./shared";
 import type { ServicePageData } from "@/src/libs/getServicePage";
 
-const ICONS = [
-  /* 0 */ "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
-  /* 1 */ "M13 10V3L4 14h7v7l9-11h-7z",
-  /* 2 */ "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
-  /* 3 */ "M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z",
-  /* 4 */ "M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z",
-  /* 5 */ "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z",
-];
+const CHECK_ICON = "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z";
 
 interface Props {
   page: ServicePageData;
@@ -21,8 +14,25 @@ export function ServiceFeatures({ page }: Props) {
   if (!page.features?.length) return null;
 
   return (
-    <section className="py-10 lg:py-20" style={{ background: "#070707" }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 md:px-12 lg:px-0">
+    <section className="relative py-10 lg:py-20 overflow-hidden" style={{ background: "#070707" }}>
+      {/* Ambient background detail — echoes Hero's grid + glow so the section doesn't feel flat */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div
+          className="absolute rounded-full blur-[130px] opacity-25"
+          style={{ width: 500, height: 500, top: "-15%", left: "-8%", background: "radial-gradient(circle, rgba(249,115,22,0.14), transparent 70%)" }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.4]"
+          style={{
+            backgroundImage: `linear-gradient(rgba(249,115,22,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,0.02) 1px, transparent 1px)`,
+            backgroundSize: "64px 64px",
+            maskImage: "radial-gradient(ellipse at 20% 20%, black 0%, transparent 60%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 20% 20%, black 0%, transparent 60%)",
+          }}
+        />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 md:px-12 lg:px-0">
 
         {/* Header */}
         <motion.div
@@ -48,7 +58,7 @@ export function ServiceFeatures({ page }: Props) {
 }
 
 function FeatureCard({ title, description, index }: { title: string; description: string; index: number }) {
-  const iconPath = ICONS[index % ICONS.length];
+  const num = String(index + 1).padStart(2, "0");
 
   return (
     <motion.div
@@ -57,40 +67,35 @@ function FeatureCard({ title, description, index }: { title: string; description
       viewport={VP}
       transition={{ duration: 0.6, ease: EASE, delay: Math.min(index * 0.055, 0.28) }}
       whileHover={{ y: -5 }}
-      onMouseEnter={e => {
-        const el = e.currentTarget as HTMLElement;
-        el.style.borderColor = "rgba(249,115,22,0.35)";
-        el.style.boxShadow   = "0 8px 40px rgba(249,115,22,0.08)";
-      }}
-      onMouseLeave={e => {
-        const el = e.currentTarget as HTMLElement;
-        el.style.borderColor = "rgba(255,255,255,0.07)";
-        el.style.boxShadow   = "none";
-      }}
-      style={{
-        background: "rgba(255,255,255,0.026)",
-        border: "1px solid rgba(255,255,255,0.07)",
-        borderRadius: 20,
-        padding: "28px 26px 30px",
-        cursor: "default",
-        transition: "border-color 0.22s ease, box-shadow 0.22s ease",
-      }}>
+      className="group relative border bg-white/[0.026] border-white/[0.07] rounded-[20px] overflow-hidden transition-[border-color,box-shadow,background-color] duration-300 hover:border-orange-500/40 hover:bg-white/4 hover:shadow-[0_12px_48px_rgba(249,115,22,0.12)]"
+      style={{ padding: "28px 26px 30px", cursor: "default" }}>
+
+      {/* Corner glow on hover */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+        style={{ background: "radial-gradient(circle at 85% -10%, rgba(249,115,22,0.1), transparent 55%)" }} />
+
+      {/* Index numeral — subtle editorial detail */}
+      <span className="font-heading font-black absolute select-none"
+        style={{ top: 14, right: 20, fontSize: 34, color: "rgba(255,255,255,0.09)", letterSpacing: "-0.02em" }}>
+        {num}
+      </span>
 
       {/* Icon row */}
-      <div className="flex items-center gap-3 mb-5">
-        <div style={{ width: 44, height: 44, borderRadius: 13, background: "rgba(249,115,22,0.09)", border: "1px solid rgba(249,115,22,0.2)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+      <div className="relative flex items-center gap-3 mb-5">
+        <div className="transition-transform duration-300 group-hover:scale-110"
+          style={{ width: 44, height: 44, borderRadius: 13, background: "linear-gradient(145deg, rgba(249,115,22,0.26), rgba(249,115,22,0.1))", border: "1px solid rgba(249,115,22,0.35)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           <svg width={19} height={19} viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-            <path d={iconPath} />
+            <path d={CHECK_ICON} />
           </svg>
         </div>
-        <span className="font-heading font-black" style={{ fontSize: "1rem", color: "#fff", lineHeight: 1.2 }}>{title}</span>
+        <span className="font-heading font-black transition-colors duration-300 group-hover:text-orange-50" style={{ fontSize: "1rem", color: "#fff", lineHeight: 1.2 }}>{title}</span>
       </div>
 
       {/* Divider */}
-      <div style={{ height: 1, background: "rgba(255,255,255,0.05)", marginBottom: 16 }} />
+      <div className="relative" style={{ height: 1, background: "linear-gradient(90deg, rgba(249,115,22,0.2), transparent 70%)", marginBottom: 16 }} />
 
       {/* Description */}
-      <p className="font-body" style={{ fontSize: 13.5, color: "rgba(255,255,255,0.38)", lineHeight: 1.75 }}>
+      <p className="relative font-body" style={{ fontSize: 14, color: "rgba(255,255,255,0.68)", lineHeight: 1.8 }}>
         {description}
       </p>
     </motion.div>

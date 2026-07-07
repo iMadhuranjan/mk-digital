@@ -12,8 +12,25 @@ export function ServiceProcess({ page }: Props) {
   if (!page.process_steps?.length) return null;
 
   return (
-    <section className="py-10 lg:py-20" style={{ background: "#0a0a0a" }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 md:px-12 lg:px-0">
+    <section className="relative py-10 lg:py-20 overflow-hidden" style={{ background: "#0a0a0a" }}>
+      {/* Ambient background detail — consistent with Hero / Features */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div
+          className="absolute rounded-full blur-[130px] opacity-20"
+          style={{ width: 480, height: 480, top: "-10%", right: "-10%", background: "radial-gradient(circle, rgba(249,115,22,0.14), transparent 70%)" }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.4]"
+          style={{
+            backgroundImage: `linear-gradient(rgba(249,115,22,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,0.02) 1px, transparent 1px)`,
+            backgroundSize: "64px 64px",
+            maskImage: "radial-gradient(ellipse at 80% 15%, black 0%, transparent 60%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 80% 15%, black 0%, transparent 60%)",
+          }}
+        />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 md:px-12 lg:px-0">
 
         <motion.div
           initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
@@ -42,27 +59,37 @@ export function ServiceProcess({ page }: Props) {
   );
 }
 
+const STEP_VARIANTS = {
+  hidden: { opacity: 0, x: -20 },
+  visible: { opacity: 1, x: 0 },
+};
+
 function StepList({ steps, indexOffset }: { steps: ServicePageData["process_steps"]; indexOffset: number }) {
   return (
-    <div className="flex flex-col">
+    <motion.div
+      className="flex flex-col"
+      initial="hidden"
+      whileInView="visible"
+      viewport={VP}
+      transition={{ staggerChildren: 0.22, delayChildren: indexOffset === 0 ? 0 : 0.08 }}
+    >
       {steps.map((step, i) => {
         const globalIndex = indexOffset + i;
         const isLast = i === steps.length - 1;
         return (
           <motion.div
             key={globalIndex}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={VP}
-            transition={{ duration: 0.6, ease: EASE, delay: Math.min(globalIndex * 0.08, 0.36) }}
-            className="flex gap-5">
+            variants={STEP_VARIANTS}
+            transition={{ duration: 0.55, ease: EASE }}
+            className="group flex gap-5">
 
             <div className="flex flex-col items-center" style={{ width: 40, flexShrink: 0 }}>
-              <div style={{
-                width: 40, height: 40, borderRadius: "50%",
-                background: "rgba(249,115,22,0.09)", border: "1.5px solid rgba(249,115,22,0.35)",
-                display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
-              }}>
+              <div className="flex items-center justify-center rounded-full transition-all duration-300 group-hover:scale-110 group-hover:border-orange-500/60 group-hover:bg-orange-500/16"
+                style={{
+                  width: 40, height: 40,
+                  background: "rgba(249,115,22,0.09)", border: "1.5px solid rgba(249,115,22,0.35)",
+                  flexShrink: 0,
+                }}>
                 <span className="font-heading font-black" style={{ fontSize: 11, color: "#f97316", letterSpacing: "0.04em" }}>
                   {String(globalIndex + 1).padStart(2, "0")}
                 </span>
@@ -73,12 +100,12 @@ function StepList({ steps, indexOffset }: { steps: ServicePageData["process_step
             </div>
 
             <div style={{ paddingBottom: isLast ? 0 : 36, paddingTop: 6 }}>
-              <h3 className="font-heading font-black text-white mb-1.5"
+              <h3 className="font-heading font-black text-white mb-1.5 transition-colors duration-300 group-hover:text-orange-50"
                 style={{ fontSize: "1rem", letterSpacing: "-0.01em" }}>
                 {step.title}
               </h3>
               <p className="font-body"
-                style={{ fontSize: 14, color: "rgba(255,255,255,0.36)", lineHeight: 1.78 }}>
+                style={{ fontSize: 14, color: "rgba(255,255,255,0.68)", lineHeight: 1.8 }}>
                 {step.description}
               </p>
             </div>
@@ -86,6 +113,6 @@ function StepList({ steps, indexOffset }: { steps: ServicePageData["process_step
           </motion.div>
         );
       })}
-    </div>
+    </motion.div>
   );
 }

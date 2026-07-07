@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { EASE, BeamBorder } from "./shared";
 import { MobileStats } from "@/src/components/ui/MobileStats";
+import SideRays from "@/components/SideRays";
 import type { ServicePageData } from "@/src/libs/getServicePage";
 import type { HeroStat } from "@/src/libs/getHero";
 
@@ -82,13 +83,30 @@ export function ServiceHero({ page, onQuote, stats }: Props) {
       />
 
       {/* Bottom fade - smoother */}
-      <div 
-        className="absolute bottom-0 left-0 right-0 pointer-events-none" 
-        style={{ 
-          height: 200, 
-          background: "linear-gradient(to top, #070707 20%, transparent 100%)" 
-        }} 
+      <div
+        className="absolute bottom-0 left-0 right-0 pointer-events-none"
+        style={{
+          height: 200,
+          background: "linear-gradient(to top, #070707 20%, transparent 100%)"
+        }}
       />
+
+      {/* Side ray — right side only, desktop only (skip the WebGL cost + clutter on mobile) */}
+      <div className="absolute inset-0 pointer-events-none hidden md:block" style={{ zIndex: 2 }}>
+        <SideRays
+          speed={2.5}
+          rayColor1="#EAB308"
+          rayColor2="#F97316"
+          intensity={2}
+          spread={2}
+          origin="top-right"
+          tilt={0}
+          saturation={1.5}
+          blend={0.75}
+          falloff={1.6}
+          opacity={1}
+        />
+      </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-12 lg:px-0 pt-28 sm:pt-36 lg:pt-40 pb-16 sm:pb-20 lg:pb-28">
         {/* Badge with glow effect */}
@@ -98,12 +116,13 @@ export function ServiceHero({ page, onQuote, stats }: Props) {
             animate={{ opacity: 1, y: 0 }} 
             transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
             className="inline-flex items-center gap-2.5 rounded-full mb-6 sm:mb-10 relative group"
-            style={{ 
-              background: "rgba(249,115,22,0.06)", 
-              border: "1px solid rgba(249,115,22,0.15)", 
+            style={{
+              background: "rgba(249,115,22,0.06)",
+              border: "1px solid rgba(249,115,22,0.15)",
               padding: "8px 22px",
               backdropFilter: "blur(8px)",
               WebkitBackdropFilter: "blur(8px)",
+              boxShadow: "0 0 24px rgba(249,115,22,0.06)",
             }}
           >
             <motion.span
@@ -160,9 +179,9 @@ export function ServiceHero({ page, onQuote, stats }: Props) {
             className="font-body mb-8 sm:mb-12"
             style={{
               fontSize: "clamp(15.5px,1.3vw,18px)",
-              color: "rgba(255,255,255,0.5)",
+              color: "rgba(255,255,255,0.72)",
               lineHeight: 1.75,
-              maxWidth: 620,
+              maxWidth: 720,
               fontWeight: 400,
             }}
           >
@@ -180,10 +199,10 @@ export function ServiceHero({ page, onQuote, stats }: Props) {
           <BeamBorder>
             <button
               onClick={onQuote}
-              className="relative z-10 font-body font-bold rounded-full cursor-pointer inline-flex items-center justify-center gap-2.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] text-[14px] sm:text-[15px]"
+              className="group relative z-10 font-body font-bold rounded-full cursor-pointer inline-flex items-center gap-3 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] text-[14px] sm:text-[15px]"
               style={{
                 background: "linear-gradient(135deg, #f97316, #ea580c)",
-                padding: "12px 24px",
+                padding: "6px 6px 6px 24px",
                 color: "#fff",
                 border: "none",
                 boxShadow: "0 4px 20px rgba(249,115,22,0.35), inset 0 1px 0 rgba(255,255,255,0.2)",
@@ -191,31 +210,41 @@ export function ServiceHero({ page, onQuote, stats }: Props) {
               }}
             >
               {page.hero_cta_label || "Get a Free Quote"}
-              <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
-              </svg>
+              <span
+                className="inline-flex items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5"
+                style={{ width: 32, height: 32, background: "rgba(255,255,255,0.18)", flexShrink: 0 }}
+              >
+                <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </span>
             </button>
           </BeamBorder>
 
           {page.pricing_tiers?.length > 0 && (
             <button
               onClick={scrollToPricing}
-              className="font-body font-semibold cursor-pointer inline-flex items-center justify-center gap-2 rounded-full transition-all duration-300 hover:border-white/20 hover:text-white/70 text-[13px] sm:text-[14px]"
+              className="group font-body font-semibold cursor-pointer inline-flex items-center gap-3 rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] hover:border-orange-400/50 hover:bg-white/8 text-[13px] sm:text-[14px]"
               style={{
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                padding: "11px 22px",
-                color: "rgba(255,255,255,0.45)",
+                background: "rgba(255,255,255,0.05)",
+                border: "1.5px solid rgba(249,115,22,0.3)",
+                padding: "6px 6px 6px 22px",
+                color: "rgba(255,255,255,0.88)",
                 backdropFilter: "blur(4px)",
                 WebkitBackdropFilter: "blur(4px)",
               }}
             >
               View Pricing
-              <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"/>
-                <polyline points="5 12 12 19 19 12"/>
-              </svg>
+              <span
+                className="inline-flex items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-y-0.5"
+                style={{ width: 28, height: 28, background: "rgba(249,115,22,0.16)", flexShrink: 0 }}
+              >
+                <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <polyline points="5 12 12 19 19 12"/>
+                </svg>
+              </span>
             </button>
           )}
         </motion.div>

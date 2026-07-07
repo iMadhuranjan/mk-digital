@@ -43,6 +43,7 @@ export interface IServicePage extends Document {
   // About
   about_heading: string;
   about_body: string;
+  about_image: string;
 
   // Features (what's included)
   features: IFeature[];
@@ -106,6 +107,7 @@ const ServicePageSchema = new Schema<IServicePage>(
 
     about_heading: { type: String, default: "" },
     about_body: { type: String, default: "" },
+    about_image: { type: String, default: "" },
 
     features: { type: [FeatureSchema], default: [] },
 
