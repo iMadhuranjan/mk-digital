@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { EASE, VP, Label } from "./shared";
 import type { ServicePageData } from "@/src/libs/getServicePage";
 
@@ -33,40 +34,62 @@ export function ServiceAbout({ page, onQuote }: Props) {
 
             {page.about_body && (
               <p className="font-body mb-8"
-                style={{ fontSize: 15.5, color: "rgba(255,255,255,0.44)", lineHeight: 1.9 }}>
+                style={{ fontSize: 15.5, color: "rgba(255,255,255,0.72)", lineHeight: 1.9 }}>
                 {page.about_body}
               </p>
             )}
 
             <button onClick={onQuote}
-              className="font-body font-semibold inline-flex items-center gap-2 cursor-pointer"
-              style={{ color: "#f97316", fontSize: 14, background: "none", border: "none", padding: 0 }}>
+              className="group font-body font-semibold inline-flex items-center gap-3 cursor-pointer rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+              style={{
+                color: "#fff", fontSize: 14,
+                background: "rgba(249,115,22,0.1)",
+                border: "1.5px solid rgba(249,115,22,0.3)",
+                padding: "6px 6px 6px 20px",
+              }}>
               Get a free consultation
-              <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
+              <span
+                className="inline-flex items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5"
+                style={{ width: 28, height: 28, background: "rgba(249,115,22,0.22)", flexShrink: 0 }}
+              >
+                <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </span>
             </button>
           </motion.div>
 
-          {/* RIGHT — image placeholder (replace with <img> when ready) */}
+          {/* RIGHT — image, admin-managed via ServicePage.about_image */}
           <motion.div
             initial={{ opacity: 0, x: 28 }} whileInView={{ opacity: 1, x: 0 }}
             viewport={VP} transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
-            className="block">
-            <div className="relative w-full" style={{ aspectRatio: "1/1" }}>
-              <div style={{ position: "absolute", inset: 0, borderRadius: 20, background: "linear-gradient(145deg,#181818,#0f0f0f)", border: "1px solid rgba(255,255,255,0.07)", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 30% 25%, rgba(249,115,22,0.1), transparent 55%)" }} />
-                <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10 }}>
-                  <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(249,115,22,0.08)", border: "1.5px solid rgba(249,115,22,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
-                    </svg>
-                  </div>
-                  <span className="font-body" style={{ fontSize: 10, color: "rgba(255,255,255,0.15)", letterSpacing: "0.06em" }}>
-                    Image
-                  </span>
+            className="block group">
+            <div className="relative w-full transition-transform duration-500 group-hover:scale-[1.015]" style={{ aspectRatio: "1/1" }}>
+              {page.about_image ? (
+                <div style={{ position: "absolute", inset: 0, borderRadius: 20, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.4)" }}>
+                  <Image
+                    src={page.about_image}
+                    alt={page.about_heading || "About this service"}
+                    fill
+                    sizes="(max-width: 1024px) 80vw, 32vw"
+                    style={{ objectFit: "cover", objectPosition: "center" }}
+                  />
                 </div>
-              </div>
+              ) : (
+                <div style={{ position: "absolute", inset: 0, borderRadius: 20, background: "linear-gradient(145deg,#181818,#0f0f0f)", border: "1px solid rgba(255,255,255,0.07)", overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.4)" }}>
+                  <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 30% 25%, rgba(249,115,22,0.1), transparent 55%)" }} />
+                  <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10 }}>
+                    <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(249,115,22,0.08)", border: "1.5px solid rgba(249,115,22,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+                      </svg>
+                    </div>
+                    <span className="font-body" style={{ fontSize: 10, color: "rgba(255,255,255,0.15)", letterSpacing: "0.06em" }}>
+                      Image
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           </motion.div>
 

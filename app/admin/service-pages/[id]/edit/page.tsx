@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import { uploadImage } from "@/src/admin/lib/apiHelper";
 
 interface PricingTier {
   name: string; is_recommended: boolean; old_price: string;
@@ -81,6 +82,9 @@ export default function EditServicePage() {
   const [heroCtaLabel,    setHeroCtaLabel]    = useState("Get a Free Quote");
   const [aboutHeading,    setAboutHeading]    = useState("");
   const [aboutBody,       setAboutBody]       = useState("");
+  const [aboutImage,      setAboutImage]      = useState("");
+  const [uploadingAbout,  setUploadingAbout]  = useState(false);
+  const aboutFileRef = useRef<HTMLInputElement>(null);
   const [features,        setFeatures]        = useState<Feature[]>([{ ...EMPTY_FEAT }]);
   const [processHeading,  setProcessHeading]  = useState("How We Do It");
   const [processSteps,    setProcessSteps]    = useState<ProcessStep[]>([{ ...EMPTY_STEP }]);
@@ -103,6 +107,7 @@ export default function EditServicePage() {
         setHeroCtaLabel(d.hero_cta_label ?? "Get a Free Quote");
         setAboutHeading(d.about_heading ?? "");
         setAboutBody(d.about_body ?? "");
+        setAboutImage(d.about_image ?? "");
         setFeatures(d.features?.length     ? d.features     : [{ ...EMPTY_FEAT }]);
         setProcessHeading(d.process_heading ?? "How We Do It");
         setProcessSteps(d.process_steps?.length ? d.process_steps : [{ ...EMPTY_STEP }]);
@@ -128,7 +133,7 @@ export default function EditServicePage() {
           is_published: isPublished,
           hero_badge: heroBadge, hero_heading: heroHeading,
           hero_subtext: heroSubtext, hero_cta_label: heroCtaLabel,
-          about_heading: aboutHeading, about_body: aboutBody,
+          about_heading: aboutHeading, about_body: aboutBody, about_image: aboutImage,
           features, process_heading: processHeading, process_steps: processSteps,
           pricing_heading: pricingHeading, pricing_tiers: pricingTiers,
           faqs, meta_title: metaTitle, meta_description: metaDesc,
@@ -139,6 +144,20 @@ export default function EditServicePage() {
     } catch (e: any) {
       setError(e?.message ?? "Something went wrong");
     } finally { setSaving(false); }
+  }
+
+  async function handleAboutImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingAbout(true);
+    try {
+      const path = await uploadImage(file);
+      setAboutImage(path);
+    } catch {
+      setError("Image upload failed.");
+    } finally {
+      setUploadingAbout(false);
+    }
   }
 
   /* ── Helpers for array fields ─────────────────────────── */
@@ -226,6 +245,33 @@ export default function EditServicePage() {
       <Section title="About This Service" sub="Heading + paragraph explaining what the service is">
         <Row label="Heading"><input value={aboutHeading} onChange={(e) => setAboutHeading(e.target.value)} placeholder="e.g. About Our Web Design Service" className={inputCls} /></Row>
         <Row label="Body"><textarea value={aboutBody} onChange={(e) => setAboutBody(e.target.value)} rows={5} placeholder="Explain what this service is, who it's for, and why it matters…" className={textareaCls} /></Row>
+        <Row label="Image">
+          <div className="flex items-center gap-4">
+            <div className="shrink-0 h-20 w-20 rounded-xl border border-gray-200 bg-gray-950 flex items-center justify-center overflow-hidden">
+              {aboutImage ? (
+                <img src={aboutImage} alt="About preview" className="h-full w-full object-cover" />
+              ) : (
+                <span className="text-xs text-white/20">No image</span>
+              )}
+            </div>
+            <div className="flex-1 space-y-2">
+              <button type="button" onClick={() => aboutFileRef.current?.click()} disabled={uploadingAbout}
+                className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 transition-colors">
+                {uploadingAbout ? (
+                  <><span className="h-3.5 w-3.5 rounded-full border-2 border-gray-400 border-t-brand-500 animate-spin" />Uploading…</>
+                ) : (
+                  <><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>Upload Image</>
+                )}
+              </button>
+              <input ref={aboutFileRef} type="file" accept="image/*" className="hidden" onChange={handleAboutImageUpload} />
+              <input type="text" value={aboutImage} onChange={(e) => setAboutImage(e.target.value)}
+                placeholder="/images/about.webp" className={inputCls} />
+            </div>
+          </div>
+        </Row>
       </Section>
 
       {/* ── Features ───────────────────────────────────────── */}
