@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 export function CustomCursor() {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
-  const [isTouch, setIsTouch] = useState(false);
+  // Default to "touch" (cursor hidden) until we've confirmed a real fine-pointer
+  // device — avoids a flash of the custom cursor on mobile during the first render.
+  const [isTouch, setIsTouch] = useState(true);
   const dotRef  = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const active = !isAdmin && !isTouch;
