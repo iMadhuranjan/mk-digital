@@ -10,28 +10,27 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: `${SITE_NAME} - Best Digital Marketing Agency | SEO, Web Design & Ecommerce`,
+    default: `${SITE_NAME} - Website Development, SEO & AEO Agency`,
     template: `%s | ${SITE_NAME}`,
   },
 
   description:
-    "MK Digital is a results-driven digital marketing agency. We build high-converting websites, run SEO campaigns that rank, and deliver e-commerce solutions that sell. Get more customers — grow your business online.",
+    "MK Digital is a website development agency offering SEO & AEO (AI search optimisation). We build fast websites, e-commerce stores & web apps built to rank, convert, and grow your business.",
 
   keywords: [
-    "digital marketing agency",
-    "SEO agency India",
-    "web design and development",
+    "web development agency",
+    "website development company India",
+    "AEO agency",
+    "AI search optimisation",
+    "SEO company India",
     "ecommerce website development",
-    "local SEO services",
-    "Google Ads management",
-    "social media marketing",
-    "digital marketing company India",
+    "custom web application development",
+    "mobile app development company",
     "website design agency",
+    "web design and development",
+    "local SEO services",
     "conversion rate optimisation",
     "MK Digital",
-    "SEO company",
-    "online marketing agency",
-    "branding agency India",
   ],
 
   authors: [{ name: "MK Digital", url: SITE_URL }],
@@ -59,15 +58,15 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} - Digital Marketing Agency | SEO, Web Design & Ecommerce`,
+    title: `${SITE_NAME} - Website Development, SEO & AEO Agency`,
     description:
-      "MK Digital is a results-driven digital marketing agency. We build high-converting websites, run SEO campaigns that rank, and deliver e-commerce solutions that sell.",
+      "MK Digital is a website development agency offering SEO & AEO (AI search optimisation). We build fast websites, e-commerce stores & web apps built to rank, convert, and grow your business.",
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "MK Digital - Digital Marketing Agency",
+        alt: "MK Digital - Website Development, SEO & AEO Agency",
         type: "image/jpeg",
       },
     ],
@@ -75,9 +74,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} -  Digital Marketing Agency | SEO, Web Design & Ecommerce`,
+    title: `${SITE_NAME} - Website Development, SEO & AEO Agency`,
     description:
-      "MK Digital is a results-driven digital marketing agency. We build high-converting websites, run SEO campaigns that rank, and deliver e-commerce solutions that sell.",
+      "MK Digital is a website development agency offering SEO & AEO (AI search optimisation). We build fast websites, e-commerce stores & web apps built to rank, convert, and grow your business.",
     images: [OG_IMAGE],
     creator: "@mkdigital",
     site: "@mkdigital",
@@ -117,28 +116,27 @@ const organizationSchema = {
     height: 512,
   },
   description:
-    "MK Digital is a results-driven digital marketing agency offering SEO, web design, e-commerce development, and branding services that help businesses grow online.",
+    "MK Digital is a website development agency offering web design, e-commerce development, custom web applications, SEO & AEO, and mobile app development.",
   foundingDate: "2023",
   knowsAbout: [
-    "Search Engine Optimisation",
     "Web Design and Development",
     "E-commerce Development",
-    "Digital Marketing",
-    "Branding",
-    "Google Ads",
-    "Social Media Marketing",
+    "Custom Web Applications",
+    "Search Engine Optimisation (SEO)",
+    "AI Search Optimisation (AEO)",
+    "Mobile App Development",
     "Local SEO",
+    "UI/UX Design",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Digital Marketing Services",
+    name: "Web Development, SEO & AEO Services",
     itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "SEO Services" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web Design & Development" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "E-commerce Development" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Branding & Identity" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Google Ads Management" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Social Media Marketing" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Web Applications" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "SEO & AEO" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development" } },
     ],
   },
   sameAs: [
@@ -154,7 +152,7 @@ const websiteSchema = {
   "@id": `${SITE_URL}/#website`,
   url: SITE_URL,
   name: SITE_NAME,
-  description: "MK Digital — Best Digital Marketing Agency",
+  description: "MK Digital — Website Development, SEO & AEO Agency",
   publisher: { "@id": `${SITE_URL}/#organization` },
   potentialAction: {
     "@type": "SearchAction",
@@ -171,7 +169,7 @@ const localBusinessSchema = {
   image: OG_IMAGE,
   url: SITE_URL,
   description:
-    "MK Digital is a results-driven digital marketing agency offering SEO, web design, e-commerce, and branding services.",
+    "MK Digital is a website development agency offering web design, e-commerce development, custom web applications, SEO & AEO, and mobile app development.",
   priceRange: "₹₹",
   currenciesAccepted: "INR",
   paymentAccepted: "Cash, Credit Card, UPI, Bank Transfer",
