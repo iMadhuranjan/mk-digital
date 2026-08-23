@@ -1,0 +1,66 @@
+name: Deploy MK Digital
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Build and Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+
+          script: |
+            set -e
+
+            APP_DIR="/opt/apps/mk-digital"
+            IMAGE="mk-digital:latest"
+            CONTAINER="mk-digital"
+
+            echo "======================================"
+            echo "Starting MK Digital deployment"
+            echo "======================================"
+
+            cd "$APP_DIR"
+
+            echo "==> Fetching latest code..."
+            git fetch origin main
+            git reset --hard origin/main
+
+            echo "==> Building Docker image..."
+            docker build -t "$IMAGE" .
+
+            echo "==> Stopping old container..."
+            docker stop "$CONTAINER" || true
+
+            echo "==> Removing old container..."
+            docker rm "$CONTAINER" || true
+
+            echo "==> Starting new container..."
+            docker run -d \
+              --name "$CONTAINER" \
+              -p 127.0.0.1:3002:3000 \
+              --env-file "$APP_DIR/.env.production" \
+              --restart unless-stopped \
+              "$IMAGE"
+
+            echo "==> Waiting for application..."
+            sleep 5
+
+            echo "==> Container status:"
+            docker ps --filter "name=$CONTAINER"
+
+            echo "==> Testing application..."
+            curl -f http://127.0.0.1:3002 > /dev/null
+
+            echo "======================================"
+            echo "MK Digital deployment successful!"
+            echo "======================================"
