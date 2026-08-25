@@ -40,6 +40,7 @@ yarn-error.log*
 # (existing files already committed under public/uploads stay tracked; this
 # just stops newly uploaded ones from being picked up by a future `git add`)
 /public/uploads/*
+/.uploads-data
 
 # typescript
 *.tsbuildinfo

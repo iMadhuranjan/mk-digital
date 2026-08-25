@@ -22,7 +22,7 @@ jobs:
             set -e
 
             APP_DIR="/opt/apps/mk-digital"
-            UPLOADS_DIR="/opt/apps/mk-digital-uploads"
+            UPLOADS_DIR="$APP_DIR/.uploads-data"
             IMAGE="mk-digital:latest"
             CONTAINER="mk-digital"
 
@@ -37,14 +37,15 @@ jobs:
             git reset --hard origin/main
 
             echo "==> Preparing persistent uploads volume..."
-            # Lives outside $APP_DIR so `git reset --hard` above never touches it,
-            # and it survives the container rebuild below. Seeded once from any
-            # uploads already committed in the repo checkout.
+            # Untracked (see .gitignore), so `git reset --hard` above never
+            # touches it, and it survives the container rebuild below. Seeded
+            # once from any uploads already committed in the repo checkout.
+            # chmod (not chown) since the deploy user isn't necessarily root.
             mkdir -p "$UPLOADS_DIR"
             if [ -z "$(ls -A "$UPLOADS_DIR" 2>/dev/null)" ] && [ -d "$APP_DIR/public/uploads" ]; then
               cp -a "$APP_DIR/public/uploads/." "$UPLOADS_DIR/" 2>/dev/null || true
             fi
-            chown -R 1001:1001 "$UPLOADS_DIR"
+            chmod -R 777 "$UPLOADS_DIR"
 
             echo "==> Building Docker image..."
             docker build -t "$IMAGE" .
