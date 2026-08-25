@@ -120,14 +120,16 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: {
                     padding: "8px",
                   }}
                 >
-                  <Image
-                    src={img}
-                    alt={title}
-                    fill
-                    sizes="72px"
-                    className="object-contain p-2"
-                    style={{ filter: "drop-shadow(0 0 8px rgba(249,115,22,0.5))" }}
-                  />
+                  {img && (
+                    <Image
+                      src={img}
+                      alt={title}
+                      fill
+                      sizes="72px"
+                      className="object-contain p-2"
+                      style={{ filter: "drop-shadow(0 0 8px rgba(249,115,22,0.5))" }}
+                    />
+                  )}
                 </div>
 
                 {/* Step label — mobile */}

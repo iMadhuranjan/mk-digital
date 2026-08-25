@@ -15,7 +15,7 @@ function LogoItem({ name, logo, h }: { name: string; logo: string; h: number; })
       className="shrink-0 flex items-center justify-center select-none"
       style={{ paddingInline: "clamp(22px, 3.2vw, 52px)" }}
     >
-      {!err ? (
+      {logo && !err ? (
         <div
           style={{
             position: "relative",
