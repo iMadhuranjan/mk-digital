@@ -11,15 +11,19 @@ export interface ClientLogoItem {
 
 export async function getActiveClientLogos(): Promise<ClientLogoItem[]> {
   noStore();
-  await dbConnect();
-  const docs = await ClientLogo.find({ is_active: true, is_deleted: false })
-    .sort({ sort_order: 1, createdAt: 1 })
-    .select("name logo logo_height")
-    .lean();
-  return docs.map((d: any) => ({
-    _id:         String(d._id),
-    name:        d.name,
-    logo:        d.logo        ?? "",
-    logo_height: d.logo_height ?? 70,
-  }));
+  try {
+    await dbConnect();
+    const docs = await ClientLogo.find({ is_active: true, is_deleted: false })
+      .sort({ sort_order: 1, createdAt: 1 })
+      .select("name logo logo_height")
+      .lean();
+    return docs.map((d: any) => ({
+      _id:         String(d._id),
+      name:        d.name,
+      logo:        d.logo        ?? "",
+      logo_height: d.logo_height ?? 70,
+    }));
+  } catch {
+    return [];
+  }
 }

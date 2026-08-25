@@ -33,18 +33,22 @@ const FALLBACK: HeroData = {
 
 export async function getHero(): Promise<HeroData> {
   noStore();
-  await dbConnect();
-  const doc = await HeroContent.findOne().lean() as any;
-  if (!doc) return FALLBACK;
-  return {
-    badge:                doc.badge                || FALLBACK.badge,
-    headline_line1:       doc.headline_line1       || FALLBACK.headline_line1,
-    headline_line2:       doc.headline_line2       || FALLBACK.headline_line2,
-    headline_orange_word: doc.headline_orange_word || FALLBACK.headline_orange_word,
-    subtext:              doc.subtext              || FALLBACK.subtext,
-    primary_btn_label:    doc.primary_btn_label    || FALLBACK.primary_btn_label,
-    primary_btn_href:     doc.primary_btn_href     || FALLBACK.primary_btn_href,
-    whatsapp_link:        doc.whatsapp_link        ?? "",
-    stats:                doc.stats?.length ? doc.stats : FALLBACK.stats,
-  };
+  try {
+    await dbConnect();
+    const doc = await HeroContent.findOne().lean() as any;
+    if (!doc) return FALLBACK;
+    return {
+      badge:                doc.badge                || FALLBACK.badge,
+      headline_line1:       doc.headline_line1       || FALLBACK.headline_line1,
+      headline_line2:       doc.headline_line2       || FALLBACK.headline_line2,
+      headline_orange_word: doc.headline_orange_word || FALLBACK.headline_orange_word,
+      subtext:              doc.subtext              || FALLBACK.subtext,
+      primary_btn_label:    doc.primary_btn_label    || FALLBACK.primary_btn_label,
+      primary_btn_href:     doc.primary_btn_href     || FALLBACK.primary_btn_href,
+      whatsapp_link:        doc.whatsapp_link        ?? "",
+      stats:                doc.stats?.length ? doc.stats : FALLBACK.stats,
+    };
+  } catch {
+    return FALLBACK;
+  }
 }

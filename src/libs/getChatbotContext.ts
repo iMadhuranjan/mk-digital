@@ -11,9 +11,27 @@ function slugFromLink(link: string): string {
 }
 
 /** Builds the business-data block injected into Cynthia's system prompt. Fetched fresh per conversation — not on every message. */
+const FALLBACK_CONTEXT = `
+=== MK DIGITAL — SERVICES ===
+No services listed yet.
+
+=== ABOUT MK DIGITAL ===
+MK Digital is a results-driven digital agency helping businesses grow online.
+
+=== TECHNOLOGIES WE BUILD WITH ===
+Next.js, React, and modern web technologies.
+
+=== FREQUENTLY ASKED QUESTIONS ===
+No FAQs listed yet.
+`.trim();
+
 export async function getChatbotContext(): Promise<string> {
   noStore();
-  await dbConnect();
+  try {
+    await dbConnect();
+  } catch {
+    return FALLBACK_CONTEXT;
+  }
 
   const [services, about, faqs, techItems, servicePages] = await Promise.all([
     Service.find({ is_active: true, is_deleted: false })

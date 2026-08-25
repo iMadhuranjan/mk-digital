@@ -26,15 +26,19 @@ const FALLBACK: AboutData = {
 
 export async function getAbout(): Promise<AboutData> {
   noStore();
-  await dbConnect();
-  const doc = await AboutContent.findOne().lean() as any;
-  if (!doc) return FALLBACK;
-  return {
-    heading_white:  doc.heading_white  || FALLBACK.heading_white,
-    heading_orange: doc.heading_orange || FALLBACK.heading_orange,
-    paragraphs:     doc.paragraphs?.length ? doc.paragraphs : FALLBACK.paragraphs,
-    image:          doc.image || FALLBACK.image,
-    cta_text:       doc.cta_text ?? "",
-    cta_link:       doc.cta_link ?? "",
-  };
+  try {
+    await dbConnect();
+    const doc = await AboutContent.findOne().lean() as any;
+    if (!doc) return FALLBACK;
+    return {
+      heading_white:  doc.heading_white  || FALLBACK.heading_white,
+      heading_orange: doc.heading_orange || FALLBACK.heading_orange,
+      paragraphs:     doc.paragraphs?.length ? doc.paragraphs : FALLBACK.paragraphs,
+      image:          doc.image || FALLBACK.image,
+      cta_text:       doc.cta_text ?? "",
+      cta_link:       doc.cta_link ?? "",
+    };
+  } catch {
+    return FALLBACK;
+  }
 }
