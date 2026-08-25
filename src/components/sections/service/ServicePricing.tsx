@@ -88,7 +88,7 @@ export function ServicePricing({ page, onPlan }: Props) {
               <div style={{ height: 1, background: tier.is_recommended ? "rgba(249,115,22,0.18)" : "rgba(249,115,22,0.12)", marginBottom: 22 }} />
 
               <ul className="flex flex-col gap-3.5 flex-1 mb-8">
-                {tier.features.filter(Boolean).map((f, fi) => (
+                {(tier.features ?? []).filter(Boolean).map((f, fi) => (
                   <li key={fi} className="flex items-start gap-3">
                     <svg width={14} height={14} viewBox="0 0 24 24" fill="none"
                       stroke={tier.is_recommended ? "#f97316" : "rgba(249,115,22,0.6)"}
