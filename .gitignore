@@ -36,6 +36,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# user-uploaded files — persisted on the VPS via a Docker volume, not git.
+# (existing files already committed under public/uploads stay tracked; this
+# just stops newly uploaded ones from being picked up by a future `git add`)
+/public/uploads/*
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

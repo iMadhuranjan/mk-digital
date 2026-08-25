@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { put } from "@vercel/blob";
+import { writeFile, mkdir } from "fs/promises";
+import path from "path";
 import { v4 as uuidv4 } from "uuid";
 import { getAuthenticatedAdmin } from "@/src/admin/lib/adminAuth";
+
+const UPLOADS_DIR = path.join(process.cwd(), "public", "uploads");
 
 export async function POST(req: NextRequest) {
   const auth = await getAuthenticatedAdmin();
@@ -22,10 +25,9 @@ export async function POST(req: NextRequest) {
 
   const filename = `${uuidv4()}.${ext}`;
 
-  const blob = await put(`uploads/${filename}`, file, {
-    access: "public",
-    contentType: file.type,
-  });
+  await mkdir(UPLOADS_DIR, { recursive: true });
+  const buffer = Buffer.from(await file.arrayBuffer());
+  await writeFile(path.join(UPLOADS_DIR, filename), buffer);
 
-  return NextResponse.json({ path: blob.url });
+  return NextResponse.json({ path: `/uploads/${filename}` });
 }
