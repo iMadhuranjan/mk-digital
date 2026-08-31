@@ -37,12 +37,17 @@ jobs:
             git reset --hard origin/main
 
             echo "==> Preparing persistent uploads volume..."
-            # Untracked (see .gitignore), so `git reset --hard` above never
-            # touches it, and it survives the container rebuild below. Seeded
-            # once from any uploads already committed in the repo checkout.
-            # chmod (not chown) since the deploy user isn't necessarily root.
+            # $UPLOADS_DIR itself is untracked (see .gitignore) and gets bind-
+            # mounted over public/uploads at container start, so it survives
+            # every container rebuild. Images uploaded via this repo's admin
+            # panel land in the git-tracked public/uploads and are pushed to
+            # GitHub by this repo's auto-commit setup — sync them in on every
+            # deploy (not just once) so newly-committed uploads actually reach
+            # the running container instead of being shadowed by the mount.
+            # Never deletes anything already here (e.g. uploaded directly in
+            # production) that isn't also in the git checkout.
             mkdir -p "$UPLOADS_DIR"
-            if [ -z "$(ls -A "$UPLOADS_DIR" 2>/dev/null)" ] && [ -d "$APP_DIR/public/uploads" ]; then
+            if [ -d "$APP_DIR/public/uploads" ]; then
               cp -a "$APP_DIR/public/uploads/." "$UPLOADS_DIR/" 2>/dev/null || true
             fi
             # Non-fatal: files written by the container may be owned by a
