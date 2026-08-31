@@ -11,7 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowDown } from "lucide-react";
-import DarkVeil from "@/src/components/ui/DarkVeil";
+import Image from "next/image";
 import { MobileStats } from "@/src/components/ui/MobileStats";
 import type { HeroData } from "@/src/libs/getHero";
 
@@ -123,12 +123,11 @@ export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: strin
   const secondaryMag = useMagnetic();
 
   return (
-    <section className="relative min-h-screen bg-[#0a0a0a] overflow-hidden flex flex-col">
+    <section className="relative md:min-h-screen bg-[#0a0a0a] overflow-hidden flex flex-col">
 
-      {/* DarkVeil */}
-      <div className="absolute inset-0 z-0">
-        <DarkVeil hueShift={-150} noiseIntensity={0} scanlineIntensity={0}
-          speed={0.5} scanlineFrequency={0} warpAmount={0} resolutionScale={1} />
+      {/* Hero background image — desktop only */}
+      <div className="absolute inset-0 z-0 hidden md:block">
+        <Image src="/images/hero-bg.webp" alt="" fill priority sizes="100vw" className="object-cover" />
       </div>
 
       <div className="absolute inset-0 z-1 pointer-events-none"
@@ -153,7 +152,7 @@ export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: strin
         }} />
 
       {/* ── Content ── */}
-      <div className="relative z-10 flex-1 flex flex-col justify-between md:justify-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-14 pt-32 pb-10 md:pt-28 md:pb-20 lg:pt-32">
+      <div className="relative z-10 flex-1 flex flex-col justify-between md:justify-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-14 pt-32 pb-12.5 md:pt-28 md:pb-20 lg:pt-32">
 
         <div>
 

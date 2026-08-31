@@ -42,7 +42,7 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: {
           style={{
             background: "linear-gradient(145deg, #161412 0%, #111010 45%, #0f0e0e 100%)",
             boxShadow: "0 40px 100px rgba(0,0,0,0.7), 0 0 0 0px rgba(249,115,22,0), inset 0 1px 0 rgba(255,255,255,0.07), inset 0 -1px 0 rgba(0,0,0,0.4)",
-            minHeight: "clamp(320px, 54vh, 520px)",
+            minHeight: "clamp(480px, 82vh, 640px)",
           }}
         >
           {/* Top orange accent line — wider, brighter */}

@@ -128,8 +128,8 @@ export function Testimonials({ slides }: Props) {
 
       {/* ── Content column ─────────────────────────────────────── */}
       <div
-        className="relative flex flex-col w-full lg:min-h-140 justify-start"
-        style={{ maxWidth: "clamp(340px, 70%, 820px)", padding: "clamp(40px,5vw,40px) clamp(20px,6vw,96px)" }}
+        className="relative flex flex-col w-full lg:min-h-140 justify-start lg:max-w-[min(70%,820px)]"
+        style={{ padding: "clamp(40px,5vw,40px) clamp(20px,6vw,96px)" }}
       >
         {/* Eyebrow */}
         <motion.div
