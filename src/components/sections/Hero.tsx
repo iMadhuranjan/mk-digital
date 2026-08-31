@@ -126,22 +126,17 @@ export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: strin
     <section className="relative md:min-h-screen bg-[#0a0a0a] overflow-hidden flex flex-col">
 
       {/* Hero background image — desktop only */}
-      <div className="absolute inset-0 z-0 hidden md:block">
+      <motion.div
+        initial={{ opacity: 0, scale: 1.04 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0 z-0 hidden md:block"
+      >
         <Image src="/images/hero-bg.webp" alt="" fill priority sizes="100vw" className="object-cover" />
-      </div>
+      </motion.div>
 
       <div className="absolute inset-0 z-1 pointer-events-none"
-        style={{ background: "rgba(10,10,10,0.52)" }} />
-      <div className="absolute inset-0 z-2 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 55% 45% at 28% 52%, rgba(249,115,22,0.055) 0%, transparent 70%)" }} />
-
-      {/* Ambient glow behind headline */}
-      <div className="absolute z-3 pointer-events-none"
-        style={{
-          top: "22%", left: "8%", width: "38rem", height: "24rem",
-          background: "radial-gradient(circle, rgba(249,115,22,0.16) 0%, transparent 72%)",
-          filter: "blur(60px)",
-        }} />
+        style={{ background: "rgba(10,10,10,0.32)" }} />
 
       {/* Film grain */}
       <div className="absolute inset-0 z-4 pointer-events-none"
@@ -319,6 +314,17 @@ export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: strin
           </motion.div>
 
           <MobileStats stats={hero.stats} />
+
+          {/* Hero image — mobile only, shown below the content instead of as a background */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden relative mt-10 rounded-2xl overflow-hidden"
+            style={{ aspectRatio: "16/10", border: "1px solid rgba(249,115,22,0.16)" }}
+          >
+            <Image src="/images/hero-bg.webp" alt="" fill sizes="100vw" className="object-cover" />
+          </motion.div>
 
         </div>
 
