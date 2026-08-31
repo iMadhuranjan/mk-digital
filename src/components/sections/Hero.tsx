@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   motion,
+  AnimatePresence,
   useMotionValue,
   useSpring,
   useScroll,
@@ -27,7 +28,7 @@ function SplitText({
   return (
     <>
       {words.map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden mr-[0.16em] last:mr-0">
+        <span key={i} className="inline-block overflow-hidden mr-[0.38em] last:mr-0">
           <motion.span
             className={`inline-block ${word === orangeWord ? "text-[#f97316]" : "text-white"}`}
             initial={{ y: "110%", opacity: 0 }}
@@ -39,6 +40,39 @@ function SplitText({
         </span>
       ))}
     </>
+  );
+}
+
+/* ── Rotating word swap ──────────────────────────────────── */
+function RotatingWords({ words }: { words: string[] }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (words.length < 2) return;
+    const id = setInterval(() => setIndex((i) => (i + 1) % words.length), 2200);
+    return () => clearInterval(id);
+  }, [words.length]);
+
+  if (!words.length) return null;
+
+  return (
+    <span
+      className="relative inline-block overflow-hidden align-bottom"
+      style={{ height: "1.5em", lineHeight: 1.5 }}
+    >
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={words[index]}
+          className="block whitespace-nowrap text-[#f97316] font-semibold leading-normal"
+          initial={{ y: "100%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={{ y: "-100%", opacity: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {words[index]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
   );
 }
 
@@ -102,6 +136,22 @@ export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: strin
       <div className="absolute inset-0 z-2 pointer-events-none"
         style={{ background: "radial-gradient(ellipse 55% 45% at 28% 52%, rgba(249,115,22,0.055) 0%, transparent 70%)" }} />
 
+      {/* Ambient glow behind headline */}
+      <div className="absolute z-3 pointer-events-none"
+        style={{
+          top: "22%", left: "8%", width: "38rem", height: "24rem",
+          background: "radial-gradient(circle, rgba(249,115,22,0.16) 0%, transparent 72%)",
+          filter: "blur(60px)",
+        }} />
+
+      {/* Film grain */}
+      <div className="absolute inset-0 z-4 pointer-events-none"
+        style={{
+          backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+          opacity: 0.05,
+          mixBlendMode: "overlay",
+        }} />
+
       {/* ── Content ── */}
       <div className="relative z-10 flex-1 flex flex-col justify-between md:justify-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-14 pt-32 pb-10 md:pt-28 md:pb-20 lg:pt-32">
 
@@ -112,7 +162,7 @@ export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: strin
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-body inline-flex items-center gap-2 mb-5 sm:mb-6 rounded-full"
+            className="font-body inline-flex items-center gap-2 mb-6 sm:mb-8 rounded-full"
             style={{
               background: "rgba(249,115,22,0.06)",
               border: "1px solid rgba(249,115,22,0.18)",
@@ -122,12 +172,19 @@ export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: strin
               color: "#f97316",
             }}
           >
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[#f97316] opacity-75 animate-ping" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#f97316]" />
+            </span>
             {hero.badge}
           </motion.div>
 
           {/* ── MOBILE headline ── */}
           {(() => {
-            const allWords = [...hero.headline_line1.split(" "), ...hero.headline_line2.split(" ")];
+            const allWords = [
+              ...hero.headline_line1.split(" "),
+              ...(hero.headline_line2 ? hero.headline_line2.split(" ") : []),
+            ];
             const mobileLines: string[] = [];
             let cur = "";
             allWords.forEach((w) => {
@@ -135,20 +192,27 @@ export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: strin
               if (w.endsWith(".") || w.endsWith("!") || w.endsWith("?")) { mobileLines.push(cur); cur = ""; }
             });
             if (cur) mobileLines.push(cur);
-            const sizes = ["4rem", "3.5rem", "3rem", "2.6rem"];
+            const sizes = ["3.9rem", "3.5rem", "3rem", "2.6rem"];
             const delays = [0.18, 0.30, 0.42, 0.54];
             return (
-              <div className="md:hidden mb-5">
-                <h2 className="font-heading font-black leading-[1.08] tracking-tight">
-                  {mobileLines.map((line, i) => (
-                    <motion.span key={i}
-                      className={`block ${line.includes(hero.headline_orange_word) ? "text-[#f97316]" : "text-white"}`}
-                      style={{ fontSize: sizes[i] ?? "2.4rem" }}
-                      initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.55, delay: delays[i] ?? 0.6, ease: [0.22, 1, 0.36, 1] }}>
-                      {line}
-                    </motion.span>
-                  ))}
+              <div className="md:hidden mb-6">
+                <h2 className="font-heading font-black leading-[1.04] tracking-tight">
+                  {mobileLines.map((line, i) => {
+                    const lineWords = line.split(" ");
+                    return (
+                      <motion.span key={i}
+                        className="block"
+                        style={{ fontSize: sizes[i] ?? "2.4rem" }}
+                        initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.55, delay: delays[i] ?? 0.6, ease: [0.22, 1, 0.36, 1] }}>
+                        {lineWords.map((w, wi) => (
+                          <span key={wi} className={w === hero.headline_orange_word ? "text-[#f97316]" : "text-white"}>
+                            {w}{wi < lineWords.length - 1 ? " " : ""}
+                          </span>
+                        ))}
+                      </motion.span>
+                    );
+                  })}
                 </h2>
               </div>
             );
@@ -156,23 +220,37 @@ export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: strin
 
           {/* ── DESKTOP headline ── */}
           <h2
-            className="hidden md:block font-heading font-black leading-[1.04] tracking-tight mb-7"
-            style={{ fontSize: "clamp(2.8rem, 5.5vw, 5.5rem)" }}
+            className="hidden md:block font-heading font-black leading-[0.98] tracking-tight mb-5"
+            style={{ fontSize: "clamp(3.6rem, 7.5vw, 8rem)" }}
           >
             <span className="block">
               <SplitText words={hero.headline_line1.split(" ")} orangeWord={hero.headline_orange_word} delay={0.18} />
             </span>
-            <span className="block">
-              <SplitText words={hero.headline_line2.split(" ")} orangeWord={hero.headline_orange_word} delay={0.54} />
-            </span>
+            {hero.headline_line2 && (
+              <span className="block">
+                <SplitText words={hero.headline_line2.split(" ")} orangeWord={hero.headline_orange_word} delay={0.54} />
+              </span>
+            )}
           </h2>
+
+          {/* Rotating "We build ___" */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="font-heading font-extrabold text-white mb-6 sm:mb-8 flex flex-wrap items-center gap-x-3 tracking-tight"
+            style={{ fontSize: "clamp(1.6rem, 3.6vw, 2.6rem)" }}
+          >
+            <span>We build</span>
+            <RotatingWords words={hero.rotating_words} />
+          </motion.div>
 
           {/* Sub */}
           <motion.p
             initial={{ opacity: 0, filter: "blur(8px)", y: 10 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
             transition={{ duration: 0.75, delay: 0.82, ease: [0.22, 1, 0.36, 1] }}
-            className="font-body text-[#c0c0c2] mb-8 sm:mb-10 max-w-2xl font-normal md:font-bold md:-mt-5 text-[13px] md:text-[15px]"
+            className="font-body text-[#eaeaec] mb-8 sm:mb-10 max-w-2xl font-normal md:font-bold text-[15px] md:text-[16px]"
             style={{ lineHeight: 1.72 }}
           >
             {hero.subtext}
@@ -244,7 +322,6 @@ export function Hero({ hero, whatsapp = "" }: { hero: HeroData; whatsapp?: strin
           <MobileStats stats={hero.stats} />
 
         </div>
-
 
       </div>
     </section>

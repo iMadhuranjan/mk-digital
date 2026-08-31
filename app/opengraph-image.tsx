@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "MK Digital — Digital Marketing Agency";
+export const alt = "MK Digital — Web Development & AI Solutions";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -48,7 +48,7 @@ export default function Image() {
         }}>
           <div style={{ width: 6, height: 6, borderRadius: 999, background: "#f97316", display: "flex" }} />
           <span style={{ color: "#f97316", fontSize: 14, letterSpacing: "0.12em", fontWeight: 700 }}>
-            DIGITAL MARKETING AGENCY
+            WEB DEVELOPMENT & AI SOLUTIONS
           </span>
         </div>
 

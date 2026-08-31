@@ -12,6 +12,7 @@ export interface IHeroContent extends Document {
   headline_line2:     string; // e.g. "We Grow."
   headline_orange_word: string; // e.g. "Rank."
   subtext:            string;
+  rotating_words:     string[]; // e.g. ["Web Applications", "E-Commerce Stores"]
   primary_btn_label:  string;
   primary_btn_href:   string;
   whatsapp_link:      string;
@@ -26,11 +27,12 @@ const HeroStatSchema = new Schema<IHeroStat>(
 
 const HeroContentSchema = new Schema<IHeroContent>(
   {
-    badge:                { type: String, default: "DIGITAL MARKETING AGENCY ✦" },
-    headline_line1:       { type: String, default: "We Build. We Rank." },
-    headline_line2:       { type: String, default: "We Grow." },
-    headline_orange_word: { type: String, default: "Rank." },
+    badge:                { type: String, default: "WEB DEVELOPMENT & AI SOLUTIONS ✦" },
+    headline_line1:       { type: String, default: "MK Digital" },
+    headline_line2:       { type: String, default: "" },
+    headline_orange_word: { type: String, default: "Digital" },
     subtext:              { type: String, default: "" },
+    rotating_words:       { type: [String], default: ["Web Applications", "E-Commerce Stores", "WordPress Websites", "AI-Powered Solutions"] },
     primary_btn_label:    { type: String, default: "See Our Work" },
     primary_btn_href:     { type: String, default: "#projects" },
     whatsapp_link:        { type: String, default: "" },

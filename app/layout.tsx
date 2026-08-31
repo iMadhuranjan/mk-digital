@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     "SEO company India",
     "ecommerce website development",
     "custom web application development",
-    "mobile app development company",
+    "Google Business Profile optimisation",
     "website design agency",
     "web design and development",
     "local SEO services",
@@ -116,7 +116,7 @@ const organizationSchema = {
     height: 512,
   },
   description:
-    "MK Digital is a website development agency offering web design, e-commerce development, custom web applications, SEO & AEO, and mobile app development.",
+    "MK Digital is a website development agency offering web design, e-commerce development, custom web applications, SEO & AEO, and Google Business Profile optimisation.",
   foundingDate: "2023",
   knowsAbout: [
     "Web Design and Development",
@@ -124,7 +124,7 @@ const organizationSchema = {
     "Custom Web Applications",
     "Search Engine Optimisation (SEO)",
     "AI Search Optimisation (AEO)",
-    "Mobile App Development",
+    "Google Business Profile Optimisation",
     "Local SEO",
     "UI/UX Design",
   ],
@@ -136,7 +136,7 @@ const organizationSchema = {
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "E-commerce Development" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Web Applications" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "SEO & AEO" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Google Business Profile Optimization" } },
     ],
   },
   sameAs: [
@@ -169,7 +169,7 @@ const localBusinessSchema = {
   image: OG_IMAGE,
   url: SITE_URL,
   description:
-    "MK Digital is a website development agency offering web design, e-commerce development, custom web applications, SEO & AEO, and mobile app development.",
+    "MK Digital is a website development agency offering web design, e-commerce development, custom web applications, SEO & AEO, and Google Business Profile optimisation.",
   priceRange: "₹₹",
   currenciesAccepted: "INR",
   paymentAccepted: "Cash, Credit Card, UPI, Bank Transfer",

@@ -9,6 +9,7 @@ export interface HeroData {
   headline_line2:       string;
   headline_orange_word: string;
   subtext:              string;
+  rotating_words:       string[];
   primary_btn_label:    string;
   primary_btn_href:     string;
   whatsapp_link:        string;
@@ -16,11 +17,12 @@ export interface HeroData {
 }
 
 const FALLBACK: HeroData = {
-  badge:                "DIGITAL MARKETING AGENCY ✦",
-  headline_line1:       "We Build. We Rank.",
-  headline_line2:       "We Grow.",
-  headline_orange_word: "Rank.",
-  subtext:              "Your website should be your best salesperson. We build high-converting websites that attract customers and turn traffic into revenue. More than a website. A growth engine for your business. Built to rank, designed to convert, and optimized to scale.",
+  badge:                "WEB DEVELOPMENT & AI SOLUTIONS ✦",
+  headline_line1:       "MK Digital",
+  headline_line2:       "",
+  headline_orange_word: "Digital",
+  subtext:              "From being found online to winning more customers, we build websites, SEO, and AI solutions that help your business grow.",
+  rotating_words:       ["Web Applications", "E-Commerce Stores", "WordPress Websites", "AI-Powered Solutions"],
   primary_btn_label:    "See Our Work",
   primary_btn_href:     "#projects",
   whatsapp_link:        "",
@@ -43,6 +45,7 @@ export async function getHero(): Promise<HeroData> {
       headline_line2:       doc.headline_line2       || FALLBACK.headline_line2,
       headline_orange_word: doc.headline_orange_word || FALLBACK.headline_orange_word,
       subtext:              doc.subtext              || FALLBACK.subtext,
+      rotating_words:       doc.rotating_words?.length ? doc.rotating_words : FALLBACK.rotating_words,
       primary_btn_label:    doc.primary_btn_label    || FALLBACK.primary_btn_label,
       primary_btn_href:     doc.primary_btn_href     || FALLBACK.primary_btn_href,
       whatsapp_link:        doc.whatsapp_link        ?? "",

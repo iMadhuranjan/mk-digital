@@ -4,7 +4,7 @@ dotenv.config({ path: ".env.local" });
 
 const schema = new mongoose.Schema(
   { badge: String, headline_line1: String, headline_line2: String,
-    headline_orange_word: String, subtext: String,
+    headline_orange_word: String, subtext: String, rotating_words: [String],
     primary_btn_label: String, primary_btn_href: String,
     whatsapp_link: String, stats: [{ value: Number, suffix: String, label: String }] },
   { timestamps: true }
@@ -15,11 +15,12 @@ async function seed() {
   await mongoose.connect(process.env.MONGODB_URI!);
   await HeroContent.deleteMany({});
   await HeroContent.create({
-    badge:                "DIGITAL MARKETING AGENCY ✦",
-    headline_line1:       "We Build. We Rank.",
-    headline_line2:       "We Grow.",
-    headline_orange_word: "Rank.",
-    subtext:              "Your website should be your best salesperson. We build high-converting websites that attract customers and turn traffic into revenue. More than a website. A growth engine for your business. Built to rank, designed to convert, and optimized to scale.",
+    badge:                "WEB DEVELOPMENT & AI SOLUTIONS ✦",
+    headline_line1:       "MK Digital",
+    headline_line2:       "",
+    headline_orange_word: "Digital",
+    subtext:              "From being found online to winning more customers, we build websites, SEO, and AI solutions that help your business grow.",
+    rotating_words:       ["Web Applications", "E-Commerce Stores", "WordPress Websites", "AI-Powered Solutions"],
     primary_btn_label:    "See Our Work",
     primary_btn_href:     "#projects",
     whatsapp_link:        "",

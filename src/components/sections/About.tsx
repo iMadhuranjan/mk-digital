@@ -57,7 +57,7 @@ export function About({ about }: { about: AboutData }) {
             viewport={VP}
             transition={{ duration: 0.6, ease: EASE }}
             className="font-heading font-black leading-[1.04] mb-10"
-            style={{ fontSize: "clamp(2.8rem, 4.5vw, 5.5rem)", letterSpacing: "0.02em", wordSpacing: "0.06em" }}
+            style={{ fontSize: "clamp(3.1rem, 4.5vw, 5.5rem)", letterSpacing: "0.02em", wordSpacing: "0.06em" }}
           >
             <span className="text-white">{about.heading_white.trim()}{" "}</span>
             <span className="text-[#f97316]">{about.heading_orange}</span>
@@ -72,7 +72,7 @@ export function About({ about }: { about: AboutData }) {
                 viewport={VP}
                 transition={{ duration: 0.6, delay: 0.08 + i * 0.08, ease: EASE }}
                 className="font-body text-[#ffe9e9]"
-                style={{ fontSize: "clamp(14px, 1.4vw, 15.5px)", lineHeight: 1.82 }}
+                style={{ fontSize: "clamp(15.5px, 1.4vw, 16px)", lineHeight: 1.82 }}
               >
                 {text}
               </motion.p>

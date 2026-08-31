@@ -4,11 +4,12 @@ import { getAuthenticatedAdmin } from "@/src/admin/lib/adminAuth";
 import { NextRequest, NextResponse } from "next/server";
 
 const DEFAULTS = {
-  badge:                "DIGITAL MARKETING AGENCY ✦",
-  headline_line1:       "We Build. We Rank.",
-  headline_line2:       "We Grow.",
-  headline_orange_word: "Rank.",
-  subtext:              "Your website should be your best salesperson. We build high-converting websites that attract customers and turn traffic into revenue. More than a website. A growth engine for your business. Built to rank, designed to convert, and optimized to scale.",
+  badge:                "WEB DEVELOPMENT & AI SOLUTIONS ✦",
+  headline_line1:       "MK Digital",
+  headline_line2:       "",
+  headline_orange_word: "Digital",
+  subtext:              "From being found online to winning more customers, we build websites, SEO, and AI solutions that help your business grow.",
+  rotating_words:       ["Web Applications", "E-Commerce Stores", "WordPress Websites", "AI-Powered Solutions"],
   primary_btn_label:    "See Our Work",
   primary_btn_href:     "#projects",
   whatsapp_link:        "",
@@ -38,6 +39,9 @@ export async function PATCH(req: NextRequest) {
       headline_line2:       body.headline_line2?.trim()       ?? DEFAULTS.headline_line2,
       headline_orange_word: body.headline_orange_word?.trim() ?? DEFAULTS.headline_orange_word,
       subtext:              body.subtext?.trim()              ?? DEFAULTS.subtext,
+      rotating_words: Array.isArray(body.rotating_words)
+        ? body.rotating_words.map((w: string) => String(w).trim()).filter(Boolean)
+        : DEFAULTS.rotating_words,
       primary_btn_label:    body.primary_btn_label?.trim()    ?? DEFAULTS.primary_btn_label,
       primary_btn_href:     body.primary_btn_href?.trim()     ?? DEFAULTS.primary_btn_href,
       whatsapp_link:        body.whatsapp_link?.trim()        ?? "",
