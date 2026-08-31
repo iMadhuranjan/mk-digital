@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import { EASE, VP, BeamBorder, Label } from "./shared";
 
 interface Props {
-  onQuote: () => void;
+  whatsappHref: string;
 }
 
-export function ServiceCta({ onQuote }: Props) {
+export function ServiceCta({ whatsappHref }: Props) {
   return (
     <section className="relative overflow-hidden py-10 lg:py-20" style={{ background: "#070707", borderTop: "1px solid rgba(249,115,22,0.1)" }}>
       <div className="absolute inset-0 pointer-events-none"
@@ -34,7 +34,7 @@ export function ServiceCta({ onQuote }: Props) {
             Tell us about your project and we&apos;ll send you a custom proposal within 24 hours no strings attached.
           </p>
           <BeamBorder>
-            <button onClick={onQuote}
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer"
               className="group relative z-10 font-body font-bold inline-flex items-center gap-3 rounded-full text-white cursor-pointer transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
               style={{ background: "linear-gradient(135deg,#ff8c38,#e05c00)", padding: "6px 6px 6px 32px", fontSize: 15, border: "none", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.2), 0 20px 60px rgba(249,115,22,0.3)" }}>
               Get a Free Quote
@@ -46,7 +46,7 @@ export function ServiceCta({ onQuote }: Props) {
                   <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
                 </svg>
               </span>
-            </button>
+            </a>
           </BeamBorder>
         </motion.div>
       </div>

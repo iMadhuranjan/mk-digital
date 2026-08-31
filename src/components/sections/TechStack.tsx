@@ -47,8 +47,10 @@ function TechBadge({ name, icon }: { name: string; icon: string }) {
           flexShrink: 0,
           position: "relative",
           zIndex: 1,
-          opacity: hovered ? 1 : 0.85,
-          filter: hovered ? "drop-shadow(0 0 6px rgba(249,115,22,0.5))" : "none",
+          opacity: hovered ? 1 : 0.55,
+          filter: hovered
+            ? "grayscale(0) drop-shadow(0 0 6px rgba(249,115,22,0.5))"
+            : "grayscale(1)",
           transition: "opacity 0.25s ease, filter 0.25s ease",
         }}
         onError={(e) => {

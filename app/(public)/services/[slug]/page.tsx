@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         twitter={settings.twitter} youtube={settings.youtube}
         services={footerServices}
       />
-      <ChatWidget />
+      <ChatWidget whatsapp={settings.whatsapp} />
     </main>
   );
 }

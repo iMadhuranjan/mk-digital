@@ -7,10 +7,10 @@ import type { ServicePageData } from "@/src/libs/getServicePage";
 
 interface Props {
   page: ServicePageData;
-  onQuote: () => void;
+  whatsappHref: string;
 }
 
-export function ServiceAbout({ page, onQuote }: Props) {
+export function ServiceAbout({ page, whatsappHref }: Props) {
   if (!page.about_heading && !page.about_body) return null;
 
   return (
@@ -39,7 +39,7 @@ export function ServiceAbout({ page, onQuote }: Props) {
               </p>
             )}
 
-            <button onClick={onQuote}
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer"
               className="group font-body font-semibold inline-flex items-center gap-3 cursor-pointer rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
               style={{
                 color: "#fff", fontSize: 14,
@@ -56,7 +56,7 @@ export function ServiceAbout({ page, onQuote }: Props) {
                   <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
                 </svg>
               </span>
-            </button>
+            </a>
           </motion.div>
 
           {/* RIGHT — image, admin-managed via ServicePage.about_image */}

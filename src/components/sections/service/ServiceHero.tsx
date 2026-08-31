@@ -9,11 +9,11 @@ import type { HeroStat } from "@/src/libs/getHero";
 
 interface Props {
   page: ServicePageData;
-  onQuote: () => void;
+  whatsappHref: string;
   stats: HeroStat[];
 }
 
-export function ServiceHero({ page, onQuote, stats }: Props) {
+export function ServiceHero({ page, whatsappHref, stats }: Props) {
   function scrollToPricing() {
     document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
   }
@@ -197,8 +197,10 @@ export function ServiceHero({ page, onQuote, stats }: Props) {
           className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4"
         >
           <BeamBorder>
-            <button
-              onClick={onQuote}
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group relative z-10 font-body font-bold rounded-full cursor-pointer inline-flex items-center gap-3 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] text-[14px] sm:text-[15px]"
               style={{
                 background: "linear-gradient(135deg, #f97316, #ea580c)",
@@ -219,7 +221,7 @@ export function ServiceHero({ page, onQuote, stats }: Props) {
                   <polyline points="12 5 19 12 12 19"/>
                 </svg>
               </span>
-            </button>
+            </a>
           </BeamBorder>
 
           {page.pricing_tiers?.length > 0 && (

@@ -90,8 +90,8 @@ function TiltCard({
         onMouseMove={onMove}
         className="group h-full relative flex flex-col p-7 rounded-2xl overflow-hidden"
         style={{
-          background: "linear-gradient(150deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%)",
-          border: "1px solid rgba(255,255,255,0.09)",
+          background: "linear-gradient(150deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0.025) 100%)",
+          border: "1px solid rgba(249,115,22,0.14)",
           backdropFilter: "blur(20px) saturate(1.5)",
           WebkitBackdropFilter: "blur(20px) saturate(1.5)",
           boxShadow: "0 4px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.1)",
@@ -110,7 +110,7 @@ function TiltCard({
       >
         {/* Top orange reveal line */}
         <div
-          className="absolute top-0 left-0 h-[2px] w-0 group-hover:w-full pointer-events-none"
+          className="absolute top-0 left-0 h-[2px] w-16 group-hover:w-full pointer-events-none"
           style={{
             background: "linear-gradient(to right, #f97316, #fb923c)",
             transition: "width 0.45s cubic-bezier(0.22,1,0.36,1)",
@@ -119,7 +119,7 @@ function TiltCard({
 
         {/* Faint number */}
         <span
-          className="absolute top-5 right-6 font-heading font-black select-none pointer-events-none text-white/[0.055]"
+          className="absolute top-5 right-6 font-heading font-black select-none pointer-events-none text-white/10"
           style={{ fontSize: "3.5rem", lineHeight: 1 }}
         >
           {num}
@@ -127,9 +127,9 @@ function TiltCard({
 
         {/* Subtle corner glow */}
         <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none"
+          className="absolute inset-0 opacity-60 group-hover:opacity-100 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse at 10% 0%, rgba(249,115,22,0.08) 0%, transparent 55%)",
+            background: "radial-gradient(ellipse at 10% 0%, rgba(249,115,22,0.09) 0%, transparent 55%)",
             transition: "opacity 0.4s ease",
           }}
         />
@@ -153,14 +153,14 @@ function TiltCard({
 
           {/* Description */}
           <p
-            className="font-body text-white/75 mb-5"
+            className="font-body text-white/85 mb-5"
             style={{ fontSize: "clamp(14px, 1.1vw, 15px)", lineHeight: 1.82 }}
           >
             {desc}
           </p>
 
           {/* Divider */}
-          <div className="h-px mb-5 bg-white/13" />
+          <div className="h-px mb-5 bg-white/18" />
 
           {/* Features */}
           <ul className="space-y-3 mb-auto">
@@ -170,7 +170,7 @@ function TiltCard({
                   className="shrink-0 w-1.5 h-1.5 rounded-full bg-[#f97316]"
                   style={{ boxShadow: "0 0 7px rgba(249,115,22,0.7)" }}
                 />
-                <span className="font-body text-white/70" style={{ fontSize: "13.5px" }}>
+                <span className="font-body text-white/82" style={{ fontSize: "13.5px" }}>
                   {f}
                 </span>
               </li>

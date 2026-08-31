@@ -67,7 +67,7 @@ export default async function Home() {
         youtube={settings.youtube}
         services={footerServices}
       />
-      <ChatWidget />
+      <ChatWidget whatsapp={settings.whatsapp} />
     </main>
   );
 }

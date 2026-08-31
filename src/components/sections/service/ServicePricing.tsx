@@ -6,10 +6,10 @@ import type { ServicePageData } from "@/src/libs/getServicePage";
 
 interface Props {
   page: ServicePageData;
-  onPlan: (plan: string) => void;
+  getPlanHref: (plan: string) => string;
 }
 
-export function ServicePricing({ page, onPlan }: Props) {
+export function ServicePricing({ page, getPlanHref }: Props) {
   if (!page.pricing_tiers?.length) return null;
 
   const colClass =
@@ -103,13 +103,13 @@ export function ServicePricing({ page, onPlan }: Props) {
                 ))}
               </ul>
 
-              <button onClick={() => onPlan(tier.name)}
-                className="w-full cursor-pointer font-body font-bold rounded-xl py-3.5 text-[14px] transition-all duration-200 hover:scale-[1.015] active:scale-[0.985]"
+              <a href={getPlanHref(tier.name)} target="_blank" rel="noopener noreferrer"
+                className="w-full block text-center cursor-pointer font-body font-bold rounded-xl py-3.5 text-[14px] transition-all duration-200 hover:scale-[1.015] active:scale-[0.985]"
                 style={tier.is_recommended
                   ? { background: "linear-gradient(135deg,#ff8c38,#e05c00)", color: "#fff", border: "none", boxShadow: "0 8px 30px rgba(249,115,22,0.3)" }
                   : { background: "rgba(249,115,22,0.14)", color: "#fff", border: "1px solid rgba(249,115,22,0.35)" }}>
                 {tier.cta_label || "Get Started"}
-              </button>
+              </a>
             </motion.div>
           ))}
         </div>

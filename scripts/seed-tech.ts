@@ -10,14 +10,17 @@ const schema = new mongoose.Schema(
 );
 const TechItem = mongoose.models.TechItem ?? mongoose.model("TechItem", schema);
 
-const si = (slug: string) => `https://cdn.simpleicons.org/${slug}/ffffff`;
+// Real brand color by default. Pure-black brand marks (Next.js, Vercel) stay
+// white — otherwise they're invisible against the site's near-black background.
+const si      = (slug: string) => `https://cdn.simpleicons.org/${slug}`;
+const siWhite = (slug: string) => `https://cdn.simpleicons.org/${slug}/ffffff`;
 
 const ITEMS = [
   { name: "HTML5",        icon: si("html5"),       row: 1, sort_order: 1 },
   { name: "CSS3",         icon: si("css3"),         row: 1, sort_order: 2 },
   { name: "JavaScript",   icon: si("javascript"),   row: 1, sort_order: 3 },
   { name: "React",        icon: si("react"),        row: 1, sort_order: 4 },
-  { name: "Next.js",      icon: si("nextdotjs"),    row: 1, sort_order: 5 },
+  { name: "Next.js",      icon: siWhite("nextdotjs"), row: 1, sort_order: 5 },
   { name: "Tailwind CSS", icon: si("tailwindcss"),  row: 1, sort_order: 6 },
   { name: "TypeScript",   icon: si("typescript"),   row: 1, sort_order: 7 },
   { name: "WordPress",    icon: si("wordpress"),    row: 2, sort_order: 1 },

@@ -41,7 +41,7 @@ export default async function WorkPage() {
         twitter={settings.twitter} youtube={settings.youtube}
         services={footerServices}
       />
-      <ChatWidget />
+      <ChatWidget whatsapp={settings.whatsapp} />
     </>
   );
 }

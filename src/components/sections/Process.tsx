@@ -42,7 +42,7 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: {
           style={{
             background: "linear-gradient(145deg, #161412 0%, #111010 45%, #0f0e0e 100%)",
             boxShadow: "0 40px 100px rgba(0,0,0,0.7), 0 0 0 0px rgba(249,115,22,0), inset 0 1px 0 rgba(255,255,255,0.07), inset 0 -1px 0 rgba(0,0,0,0.4)",
-            minHeight: "clamp(380px, 58vh, 520px)",
+            minHeight: "clamp(320px, 54vh, 520px)",
           }}
         >
           {/* Top orange accent line — wider, brighter */}
@@ -99,7 +99,7 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: {
           {/* ── Content ─────────────────────────────────────── */}
           <div
             className="relative flex flex-col md:flex-row"
-            style={{ position: "relative", zIndex: 2, padding: "clamp(2rem, 3.5vw, 3.5rem)" }}
+            style={{ position: "relative", zIndex: 2, padding: "clamp(1.25rem, 3.5vw, 3.5rem)" }}
           >
 
             {/* ── Left col: icon + vertical step label ─────── */}
@@ -165,20 +165,20 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: {
             />
 
             {/* ── Right col: text ──────────────────────────── */}
-            <div className="flex-1 flex flex-col mt-6 md:mt-0 md:pl-9">
+            <div className="flex-1 flex flex-col mt-4 md:mt-0 md:pl-9">
 
               <div className="flex-1">
                 {/* Title */}
                 <h3
-                  className="font-heading font-black text-white leading-[0.88] mb-3"
-                  style={{ fontSize: "clamp(2.4rem, 4.2vw, 4rem)" }}
+                  className="font-heading font-black text-white leading-[0.88] mb-2 md:mb-3"
+                  style={{ fontSize: "clamp(2rem, 4.2vw, 4rem)" }}
                 >
                   {title}
                 </h3>
 
                 {/* Subtitle */}
                 <p
-                  className="font-heading font-bold leading-snug mb-4"
+                  className="font-heading font-bold leading-snug mb-2.5 md:mb-4"
                   style={{
                     fontSize: "clamp(0.95rem, 1.5vw, 1.22rem)",
                     color: "rgba(249,115,22,0.95)",
@@ -190,7 +190,7 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: {
 
                 {/* Orange short rule */}
                 <div
-                  className="mb-5 h-px"
+                  className="mb-3 md:mb-5 h-px"
                   style={{
                     width: "clamp(36px, 3vw, 52px)",
                     background: "linear-gradient(to right, rgba(249,115,22,0.8), transparent)",
@@ -199,7 +199,7 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: {
 
                 {/* Main description */}
                 <p
-                  className="font-body mb-4"
+                  className="font-body mb-3 md:mb-4"
                   style={{
                     fontSize: "clamp(14px, 1.1vw, 15px)",
                     lineHeight: 1.85,
@@ -227,21 +227,19 @@ function StepCard({ num, title, subtitle, desc, extraDesc, tags, img }: {
               {/* Tags — pill chips */}
               {tags.length > 0 && (
                 <div
-                  className="flex flex-wrap gap-2 mt-auto pt-6"
+                  className="flex flex-wrap gap-1.5 md:gap-2 mt-auto pt-3 md:pt-6"
                   style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
                 >
                   {tags.map((tag: string) => (
                     <span
                       key={tag}
-                      className="font-body"
+                      className="font-body text-[10px] md:text-[11.5px] px-2.5 py-0.75 md:px-3 md:py-1"
                       style={{
-                        fontSize: "11.5px",
-                        letterSpacing: "0.025em",
+                        letterSpacing: "0.02em",
                         color: "rgba(255,255,255,0.6)",
                         background: "rgba(255,255,255,0.05)",
                         border: "1px solid rgba(255,255,255,0.09)",
                         borderRadius: "999px",
-                        padding: "4px 12px",
                         whiteSpace: "nowrap",
                       }}
                     >
