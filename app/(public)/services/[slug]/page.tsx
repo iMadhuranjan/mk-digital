@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getServicePage, getAllPublishedServiceSlugs } from "@/src/libs/getServicePage";
+import { getServicePage } from "@/src/libs/getServicePage";
 import { getGeneralSettings } from "@/src/libs/getGeneralSettings";
 import { getFooterServices } from "@/src/libs/getServices";
 import { getHero } from "@/src/libs/getHero";
@@ -9,10 +9,15 @@ import { Footer } from "@/src/components/sections/Footer";
 import { ChatWidget } from "@/src/components/ui/ChatWidget";
 import { ServicePageClient } from "@/src/components/sections/ServicePageClient";
 
-export async function generateStaticParams() {
-  const slugs = await getAllPublishedServiceSlugs();
-  return slugs.map((slug) => ({ slug }));
-}
+// Every data fetcher this page uses (getServicePage, getGeneralSettings,
+// getHero, getFooterServices) calls noStore() — content is always fetched
+// fresh per request. Forcing dynamic here avoids Next trying to statically
+// optimize this route via generateStaticParams-style inference, which is
+// fragile in this project's Docker build (the build stage has no DB access,
+// since .env.production is only supplied at container runtime) and can
+// misclassify the route as static, causing a DYNAMIC_SERVER_USAGE error at
+// actual request time.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

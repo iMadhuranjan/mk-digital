@@ -17,14 +17,3 @@ export async function getServicePage(slug: string): Promise<ServicePageData | nu
     return null;
   }
 }
-
-export async function getAllPublishedServiceSlugs(): Promise<string[]> {
-  noStore();
-  try {
-    await dbConnect();
-    const docs = await ServicePage.find({ is_published: true, is_deleted: { $ne: true } }).select("slug").lean();
-    return docs.map((d) => d.slug);
-  } catch {
-    return [];
-  }
-}
